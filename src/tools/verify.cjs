@@ -12,6 +12,15 @@ loaded.nextDay();assert.equal(loaded.s.day,2);assert.equal(loaded.s.harvested.le
 g=make();for(let i=0;i<3;i++)assert(g.sellTraditional().ok);assert(!g.sellTraditional().ok);g.s.taskAccepted=true;assert(!g.claimTask().ok);assert(g.visit('martha').ok);assert(!g.visit('martha').ok);assert(!g.activity().ok);g.nextDay();assert(g.visit('martha').ok);assert.equal(g.s.traditional,3);
 g=make();const rawUid=take(g,'rain');assert(g.putBack(rawUid).ok);assert.equal(g.s.stock.rain,3);for(const id of ['rain','flower','leaf'])assert(g.add(take(g,id)).ok);const fourth=take(g,'berries');assert(!g.add(fourth).ok);assert(g.s.tray.some(i=>i.uid===fourth));
 assert.deepEqual(restore('broken'),fresh());const malformed=fresh();malformed.batch.heat=NaN;assert.deepEqual(restore(JSON.stringify(malformed)),fresh());
-console.log('PASS: three raw-ingredient recipes, each ingredient x1, wrong recipe consumption, coins, tips, customer preferences, municipal task, pavilion threshold, harvest/day reset, persistent intermediates, return materials, max batch, malformed save.');
+g=make();assert.equal(g.summary().quota,3);assert.equal(g.summary().quotaSales,0);assert.equal(g.s.warm,0);
+r=cook(g,['rain','flower']);assert(g.serve(g.s.products[0].uid).ok);assert.equal(g.s.sold,1);assert.equal(g.s.warm,1);assert.equal(g.summary().quotaSales,0);assert.equal(g.nextDay().fine,0);
+g=make();g.sellTraditional();assert.equal(g.summary().quotaSales,1);const d1=g.nextDay();assert.equal(d1.missed,true);assert.equal(d1.fine,0);assert.equal(g.s.day,2);
+const coinsAfterDay1=g.s.coins;const d2=g.nextDay();assert.equal(d2.missed,true);assert.equal(d2.fine,6);assert.equal(g.s.coins,coinsAfterDay1-6);
+const d3=g.nextDay();assert.equal(d3.fine,10);
+g=make();g.s.day=7;assert.equal(g.summary().quota,5);
+g=make();g.s.day=4;for(let i=0;i<3;i++)assert(g.sellTraditional().ok);r=cook(g,['mushroom','feather']);assert(g.serve(g.s.products[0].uid).ok);assert.equal(g.summary().quota,4);assert.equal(g.summary().quotaSales,4);assert.equal(g.nextDay().missed,false);
+g=make();for(let i=0;i<3;i++)assert(g.sellTraditional().ok);const met=g.nextDay();assert.equal(met.missed,false);assert.equal(met.fine,0);
+const legacy=fresh();delete legacy.warm;legacy.sold=2;const lg=make(restore(JSON.stringify(legacy)));assert.equal(lg.s.warm,0);assert.equal(lg.summary().quotaSales,2);
+console.log('PASS: three raw-ingredient recipes, each ingredient x1, wrong recipe consumption, coins, tips, customer preferences, municipal task, pavilion threshold, harvest/day reset, persistent intermediates, return materials, max batch, malformed save, daily quota and fines.');
 
 g=make();r=cook(g,['rain','rain']);assert(r.slime);assert.equal(g.s.stock.rain,1);assert.equal(g.s.products.length,0);
