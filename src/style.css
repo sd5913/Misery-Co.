@@ -16,3 +16,19 @@
 @keyframes shopkeeper-walk{from{background-position:0 0}to{background-position:-368px 0}}@keyframes shopkeeper-collect{from{background-position:0 -123px}to{background-position:-368px -123px}}@keyframes town-sprite{from{background-position:0 0}to{background-position:-172px 0}}
 .sound-wrap{position:relative}#soundPanel{position:absolute;top:calc(100% + 12px);right:0;width:312px;z-index:30;padding:18px 20px 20px;color:#443326;background:linear-gradient(135deg,#ecd3acfa,#cfad7ef5);border:7px double #684932;border-radius:15px 7px 18px 9px;box-shadow:0 12px 32px #101b1e99;text-shadow:none;font-size:19px}#soundPanel h3{font-weight:400;letter-spacing:4px;font-size:21px;margin:0 0 14px;color:#5a4128}.sound-row{margin-top:14px}.sound-row-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.sound-switch{border:0;background:none;color:#443326;font:inherit;font-size:19px;padding:2px 0;cursor:pointer}.sound-switch::before{content:'◉ ';color:#6b8a52}.sound-switch.off{opacity:.5;text-decoration:line-through}.sound-switch.off::before{content:'○ ';color:#8a6b4f}.sound-row input[type=range]{width:100%;height:8px;margin:8px 0 0;accent-color:#8a6b3f;cursor:pointer}.sound-close{position:absolute;right:8px;top:4px;border:0;background:none;color:#68482e;font-size:26px;line-height:1;cursor:pointer}
 .festival-lantern{display:none;position:absolute;left:1420px;top:565px;width:20px;height:30px;border:3px solid #4b3b28;border-radius:30%;background:#edc581;box-shadow:0 0 25px 10px #edc58155;animation:lamp 3s infinite}.festival .festival-lantern{display:block}.warmer .town-glow{width:120px;height:135px;background:radial-gradient(#ffcc8977,transparent 70%)}.festival-guest{display:none;left:1440px;top:625px;transform:scale(.75)}.guest-b{left:1365px;top:648px;transform:scale(.68)}.festival .festival-guest{display:block}
+/* Day clock and the closing-time curtain. */
+#dayClock{font-size:22px;background:#202b2cdd;padding:16px 20px;border:1px solid #ae8b5c;border-radius:4px;min-width:96px;text-align:center;letter-spacing:2px}
+#dayClock.urgent{color:#f2a98a;border-color:#c07a56;animation:clock-pulse 1s ease-in-out infinite}
+@keyframes clock-pulse{50%{background:#4a2420dd}}
+#closing{position:absolute;inset:0;z-index:60;display:grid;place-items:center;overflow:hidden;background:#0d1617e8}
+#closing::before,#closing::after{content:'';position:absolute;top:0;bottom:0;width:52%;background:linear-gradient(90deg,#2b1a16,#4d2b22 35%,#331e19);box-shadow:inset 0 0 60px #000a;animation:curtain .7s cubic-bezier(.55,0,.2,1) both}
+#closing::before{left:0;transform-origin:left}
+#closing::after{right:0;transform-origin:right}
+#closing.out{animation:closing-fade .6s ease-in both}
+.closing-card{position:relative;z-index:2;text-align:center;padding:34px 46px;background:#1a2425e8;border:4px double #b08a58;border-radius:12px;box-shadow:0 18px 60px #0008;animation:closing-rise .7s ease-out both}
+.closing-card small{letter-spacing:5px;font-size:16px;color:#c9a877}
+.closing-card h2{font-size:34px;letter-spacing:6px;margin:14px 0 10px}
+.closing-card p{font-size:20px;color:#e4c79c;margin:0}
+@keyframes curtain{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes closing-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes closing-fade{to{opacity:0}}
