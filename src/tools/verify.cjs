@@ -21,6 +21,9 @@ g=make();g.s.day=7;assert.equal(g.summary().quota,5);
 g=make();g.s.day=4;for(let i=0;i<3;i++)assert(g.sellTraditional().ok);r=cook(g,['mushroom','feather']);assert(g.serve(g.s.products[0].uid).ok);assert.equal(g.summary().quota,4);assert.equal(g.summary().quotaSales,4);assert.equal(g.nextDay().missed,false);
 g=make();for(let i=0;i<3;i++)assert(g.sellTraditional().ok);const met=g.nextDay();assert.equal(met.missed,false);assert.equal(met.fine,0);
 const legacy=fresh();delete legacy.warm;legacy.sold=2;const lg=make(restore(JSON.stringify(legacy)));assert.equal(lg.s.warm,0);assert.equal(lg.summary().quotaSales,2);
-console.log('PASS: three raw-ingredient recipes, each ingredient x1, wrong recipe consumption, coins, tips, customer preferences, municipal task, pavilion threshold, harvest/day reset, persistent intermediates, return materials, max batch, malformed save, daily quota and fines.');
+g=make();const firstName=g.customer().name;assert(g.leave().ok);assert.notEqual(g.customer().name,firstName);assert.equal(g.s.served,0);assert.equal(g.s.customer,1);
+g=make();const firstWant=g.customer().want;r=cook(g,['rain','flower']);assert(g.serve(g.s.products[0].uid).ok);assert.notEqual(g.customer().want,firstWant);assert.equal(g.s.customer,1);
+const legacyNoCustomer=fresh();delete legacyNoCustomer.customer;legacyNoCustomer.served=2;const lc=make(restore(JSON.stringify(legacyNoCustomer)));assert.equal(lc.s.customer,2);assert.equal(lc.customer().want,'butterfly');
+console.log('PASS: three raw-ingredient recipes, each ingredient x1, wrong recipe consumption, coins, tips, customer preferences, municipal task, pavilion threshold, harvest/day reset, persistent intermediates, return materials, max batch, malformed save, daily quota and fines, customer rotation and walk-aways.');
 
 g=make();r=cook(g,['rain','rain']);assert(r.slime);assert.equal(g.s.stock.rain,1);assert.equal(g.s.products.length,0);
