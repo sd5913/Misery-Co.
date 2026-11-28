@@ -32,11 +32,11 @@
 @keyframes curtain{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes closing-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes closing-fade{to{opacity:0}}
-/* Customer patience: face plus a drain bar in the order parchment. */
-#patience{display:flex;align-items:center;gap:12px;margin:0 0 10px}
-#patienceFace{font-size:30px;line-height:1;filter:drop-shadow(0 2px 2px #0002)}
-.patience-bar{position:relative;flex:1;height:12px;background:#3c2b1f55;border:2px solid #6b4b30;border-radius:8px;overflow:hidden}
-.patience-bar i{position:absolute;inset:0;transform-origin:left;transform:scaleX(var(--patience,1));background:linear-gradient(90deg,#a8543c,#d8a05c 60%,#8fae6a);transition:transform .25s linear}
-#patience.low .patience-bar i{background:linear-gradient(90deg,#8d3a2b,#cf7a45)}
-#patience.low #patienceFace{animation:face-shake .5s ease-in-out infinite}
+/* Customer patience: emoji plus percentage, beside the day clock. */
+#patienceHud{display:flex;align-items:center;justify-content:center;gap:8px;font-size:22px;background:#202b2cdd;padding:16px 20px;border:1px solid #ae8b5c;border-radius:4px;min-width:112px}
+#patienceFace{font-size:26px;line-height:1}
+#patienceHud.mid #patiencePct{color:#e8cf9b}
+#patienceHud.low{border-color:#b5694a}
+#patienceHud.low #patiencePct{color:#f0a184}
+#patienceHud.low #patienceFace{animation:face-shake .5s ease-in-out infinite}
 @keyframes face-shake{50%{transform:translateX(3px) rotate(-4deg)}}
