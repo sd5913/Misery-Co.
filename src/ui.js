@@ -7,7 +7,7 @@ const SAVE='misery-icons-v1';
 let raw;try{raw=localStorage.getItem(SAVE)}catch{}
 const game=Misery.make(Misery.restore(raw)),s=game.s;
 let scene='shop',selected=null,filterOn=true,pluckCount=0,prepEffort=0,heating=false,activeHold=null,drag=null,lastPointer=null,collecting=false,collectToken=0,slime=false,finished=null,toastTimer,suppressClick=false,reply='';
-const DAY_SECONDS=180,PATIENCE_SECONDS=30;let dayLeft=DAY_SECONDS,dayClockText='',closing=false,patienceLeft=PATIENCE_SECONDS,lastCustomer=-1;
+const DAY_SECONDS=180,PATIENCE_SECONDS=50;let dayLeft=DAY_SECONDS,dayClockText='',closing=false,patienceLeft=PATIENCE_SECONDS,lastCustomer=-1;
 const titles={shop:'The Rainy-Day Shop',craft:'Alchemy Workbench',pantry:'Ingredient Cabinet',town:'Rainy Town',gather:'Old Orchard'};
 function art(name,alt='',cls=''){return `<img src="${asset('assets/sprites/'+(name==='material-feather'?'material-feather-clean.svg':name+'.png'))}" alt="${alt}" class="${cls} asset-${name}" draggable="false">`}
 function name(item){return materials[item.id].name+(item.form==='raw'?'':' · '+forms[item.form])}
@@ -53,8 +53,8 @@ function settlement(){heating=false;renderProgress();const r=game.summary();moda
 function clockText(n){return Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0')}
 function renderClock(){const el=$('#dayClock');if(!el)return;const t=clockText(Math.max(0,dayLeft));if(t!==dayClockText){dayClockText=t;el.textContent=t}el.classList.toggle('urgent',dayLeft<=30)}
 function patienceRatio(){return Math.max(0,Math.min(1,patienceLeft/PATIENCE_SECONDS))}
-function patienceHappy(){return patienceRatio()>=.7}
-function renderPatience(){const box=$('#patienceHud'),face=$('#patienceFace'),pct=$('#patiencePct');if(!box)return;const ratio=patienceRatio();const f=ratio>=.7?'🙂':ratio>=.4?'😐':'😠';if(face.textContent!==f)face.textContent=f;const t=Math.round(ratio*100)+'%';if(pct.textContent!==t)pct.textContent=t;box.classList.toggle('mid',ratio>=.4&&ratio<.7);box.classList.toggle('low',ratio<.4);box.setAttribute('aria-label','Customer patience '+t)}
+function patienceHappy(){return patienceRatio()>=.6}
+function renderPatience(){const box=$('#patienceHud'),face=$('#patienceFace'),pct=$('#patiencePct');if(!box)return;const ratio=patienceRatio();const f=ratio>=.6?'🙂':ratio>=.3?'😐':'😠';if(face.textContent!==f)face.textContent=f;const t=Math.round(ratio*100)+'%';if(pct.textContent!==t)pct.textContent=t;box.classList.toggle('mid',ratio>=.3&&ratio<.6);box.classList.toggle('low',ratio<.3);box.setAttribute('aria-label','Customer patience '+t)}
 function customerLeaves(){const r=game.leave();patienceLeft=PATIENCE_SECONDS;act(r)}
 function resetClock(){dayLeft=DAY_SECONDS;dayClockText='';patienceLeft=PATIENCE_SECONDS;lastCustomer=s.customer;renderClock();renderPatience()}
 function closeDay(){if(closing)return;closing=true;heating=false;cancelInput();save();const r=game.summary();$('#closingLedger').textContent=`Day ${r.day} · ${r.income} coins · quota ${r.quotaSales}/${r.quota} · warmth ${r.warmth}%`;const box=$('#closing');box.hidden=false;box.classList.remove('out');setTimeout(()=>{box.classList.add('out');setTimeout(()=>{box.hidden=true;box.classList.remove('out');$('#modal').close();act(game.nextDay());setScene('shop');resetClock();closing=false},620)},5000)}
