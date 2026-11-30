@@ -49,3 +49,13 @@
 .ledger .neg b{color:#8c3b2a}
 .ledger .total{border-top:2px solid #8a6a43;border-bottom:0;margin-top:4px;padding-top:12px;font-size:21px}
 .ledger .total b{color:#4a3524}
+
+/* Lantern night: a warm wash plus a field of drifting lights over the town. */
+#lanternNight{display:none;position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(circle at 50% 55%,#ffcf8a33,#ff9d4a14 45%,transparent 72%)}
+#townScene.festival #lanternNight{display:block}
+#lanternNight b{position:absolute;left:50%;top:118px;transform:translateX(-50%);font:400 30px Georgia;letter-spacing:12px;color:#ffe3ae;text-shadow:0 0 20px #ffb15a,0 2px 8px #0009}
+#lanternNight::before,#lanternNight::after{content:'';position:absolute;inset:0}
+#lanternNight::before{background-image:radial-gradient(circle,#ffd591 0 3px,transparent 4px),radial-gradient(circle,#ffc77a 0 2px,transparent 3px);background-size:190px 165px,260px 220px;animation:lantern-twinkle 6s ease-in-out infinite}
+#lanternNight::after{background-image:radial-gradient(circle,#ffb968 0 4px,transparent 5px);background-size:340px 300px;animation:lantern-drift 11s ease-in-out infinite}
+@keyframes lantern-twinkle{0%,100%{opacity:.35}50%{opacity:.9}}
+@keyframes lantern-drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-22px)}}
