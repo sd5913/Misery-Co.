@@ -14,6 +14,26 @@ Open `4-LATEST-Start-Game.html` in desktop Chrome. It contains the game code, st
 
 Recipes: **Evening Bellflower + Collected Rainwater → Blooming Shower**; **Spotted Mushroom + Raven Feather → Moonlit Rest**; **Lantern Berries + Rust Maple Leaf + Collected Rainwater → Butterfly Lantern**. Incorrect combinations consume their ingredients and produce green sludge.
 
+## Time, patience and money
+
+A day lasts **3:00**. The clock in the top bar pauses while a dialog is open, while you are in the gesture garden and while the tab is hidden. When it reaches zero the shop closes itself: the curtain falls, the day ledger appears, and you press **Start day** to continue. You can also close early with the *Close Shop* button; the same ledger appears.
+
+Each customer waits **50 seconds**. The top bar shows a face and a percentage: 🙂 from 100% down to 60%, 😐 down to 30%, 😠 below that. When it reaches zero the customer leaves and the next one steps in. A customer who leaves counts as no sale and no quota credit. Delivering the item they asked for while the face is still 🙂 pays **2 extra coins**.
+
+The ledger lists income, items sold, custom deliveries, **municipal quota**, **municipal subsidy**, **daily rent**, **quota fine** and the net purse. The quota counts **custom deliveries only** — traditional rain bottles pay 4 coins each but do not count. Meeting the quota pays **+8 coins**; missing it costs **6**, or **10** after a day you also missed (day one is free). Rent is **5 coins** every day.
+
+## Warmth, tea and the wardrobe
+
+Town warmth starts at 65% and fades by **3 every morning**. It rises when you deliver what a customer asked for (+2) and when you visit a resident (+1 each, once a day).
+
+Spend it at the **Riverside Pavilion**:
+
+* **A cup of tea — 10 warmth.** Carried in the pantry, not drunk on the spot. On the workbench the *Tea* button spends one cup and raises the current customer's patience by 30%.
+* **Cover today's rent — 20 warmth.** One night of rent, waived.
+* **Light the lanterns — 15 warmth.** The square glows for the day, and the next day every customer waits 10 seconds longer.
+
+The **🐈‍⬛ button** in the top bar opens the cat's wardrobe: a red collar (12 coins), a pointed hat (20) and a green scarf (16). Buying an outfit puts it on; owned outfits can be worn or taken off at any time.
+
 ## Orchard and garden
 
 In town, select the orchard. Click a resource and the girl walks toward it. Snip three flowers, pick and deposit ripe berries, or brush leaves aside to reveal mushrooms. Feathers and fallen leaves are gathered on arrival. Click the orchard sky to catch rain in a bottle. Resources replenish on the next game day.
@@ -29,4 +49,6 @@ The **✿** entry in town, orchard or cabinet opens the six-bed garden. Enable t
 - Orchard animation now selects whole sprite cells explicitly; collecting holds a stable pose with a subtle breath, with no sliding atlas offsets or brightness pulse.
 - Mechanics, recipe requirements and save key remain compatible with the previous integrated demo.
 
-No new procurement, risk/fine system or narrative campaign is added in this revision.
+**30 November 2026 — daily economy.** Added the 3:00 day clock and closing curtain, customer patience with walk-aways, the deliveries-only quota with subsidy and fines, daily rent, warmth as spendable currency with overnight decay, the tea item, the lantern night bonus and the cat wardrobe. The old opt-in municipal task was removed: its reward is now the quota subsidy. Save data from earlier builds still loads; new counters default to zero.
+
+Still not implemented: a narrative campaign, weekly suspicion or shop-closure rules, and any ending state.

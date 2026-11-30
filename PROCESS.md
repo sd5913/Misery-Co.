@@ -13,6 +13,19 @@ The author requested the approved English team preview on `main`, with editable 
 | Collector flashed during gathering | Replace interpolated atlas positions and brightness cycling with discrete cells and a stable collection pose | Mocked animation checks pass; repeated real-browser gathering still pending |
 | Evidence mixed automated and human checks | Report each category separately and leave unperformed participant tests pending | Independent full-day playtest is next |
 
+## Daily economy — 30 November 2026
+
+Playtesting on 28–30 November produced a run of changes to the day loop. They were kept as small, single-purpose commits on `main` so teammates could rebase against them; `ui.js` was avoided until the audio work landed.
+
+| Observation | Decision and change | Evidence / next action |
+| --- | --- | --- |
+| A tenant could not tell when a day ended and wandered through day one indefinitely | Add a 3:00 clock with pause rules, a closing curtain and a ledger; the next day starts only on *Start day* | Constant is `DAY_SECONDS` in `ui.js`; pacing never playtested outside the team |
+| Closing early had no consequence, so the quota–warmth dilemma did not exist in play | Count only custom deliveries toward the quota, add an 8-coin subsidy, 6/10-coin fines and 5-coin daily rent | `verify.cjs` covers the curve, both fine steps and the rent; balance unvalidated |
+| Customers waited forever, so leaving the counter cost nothing | 50-second patience with a face and percentage, walk-aways that never count as sales, and a 2-coin tip while the face is happy | Automated checks cover rotation and walk-aways; feel needs a browser |
+| Warmth only ever rose, so it stopped meaning anything | Make it spendable (tea 10, rent 20, lanterns 15), decay it 3 per morning, and give lantern night a next-day patience bonus | Save format unchanged; older saves default the new counters |
+| The Town Hall task was free money and duplicated the quota | Remove accept/claim and fold the reward into the quota subsidy | `claimTask` and both task fields deleted; tests updated |
+| The published `Start-Game.html` no longer matches `src/` | Leave the distribution alone while iterating, but record the drift in the README and feature status | Rebuild and republish before the next review |
+
 ## Next team actions
 
 - Project lead: assign an independent playtest facilitator and tester on the [team board](https://github.com/orgs/sd5913/projects/30/views/1). No owner has been assigned by this publication.

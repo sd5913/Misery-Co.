@@ -7,7 +7,7 @@
 
 ## 1. Play the current version
 
-**Current version: Iteration 04 — English integrated garden demo, 26 November 2026.**
+**Published build: Iteration 04 — English integrated garden demo, 26 November 2026.** The source on `main` has since gained a full daily economy (see [Current scope](#current-scope)); `Start-Game.html` is regenerated from `src/` when a revision is published, so the download above still shows the 26 November rules.
 
 **[Download the playable English ZIP](https://github.com/sd5913/Misery-Co./raw/refs/heads/main/Misery-Co-English-Team-Preview.zip)**
 
@@ -55,7 +55,7 @@ The game utilizes mouse-based **Point-and-Click** and **Drag-and-Drop** interact
    * **Ingredient Tray (Bottom):** Use the left and right arrows to browse and switch between available materials.
    * **Glass Jar (Top Right):** Drag 2–3 ingredients into the glass jar and click to craft. If the recipe is correct, the target item is generated; if incorrect, it generates "Green Vomit" (a failed product), consuming the materials and requiring you to re-craft.
 3. **Town View (2.5D Isometric Map)**
-   * **Town Hall (Business Objectives):** Check weekly inspection requirements (minimum gloomy goods sold and maximum suspicious items allowed) and submit reports for subsidies.
+   * **Town Hall (Daily Quota):** A quota counts custom deliveries only. Meeting it pays a coin subsidy; missing it costs coins. The weekly inspection and suspicion rules from the original brief are design intent, not implemented.
    * **Residential Area & Town Changes:** Unlock resident stories and observe visual feedback across the town as its warmth increases—transforming from a dark, cold, and isolated environment into a lively street filled with flowers, warm lights, and rekindled human bonds.
    
 ### Game screenshots
@@ -114,14 +114,25 @@ The packager creates `dist/4-LATEST-Start-Game.html`, a play guide and editable-
 
 ## Current scope
 
-Shop sales, inventory, three recipes, hold-to-heat/stir/pour crafting, orchard gathering, municipal tasks, resident interactions, daily settlement, save/restore and a six-plot gesture garden are connected. This is a prototype, not a claim of a fully balanced final game. Automated tests exercise state and mocked interfaces; they do not establish visual quality, camera reliability or first-time player understanding. In particular, the intended quota-versus-warmth dilemma still needs an independent full-day playtest. See the linked status and test records.
+Shop sales, inventory, three recipes, hold-to-heat/stir/pour crafting, orchard gathering, resident interactions, save/restore and a six-plot gesture garden are connected.
+
+The 30 November source also runs a complete daily economy:
+
+* **A three-minute day** with a visible clock. Opening a dialog, entering the gesture garden or hiding the tab pauses it; when it runs out the shop closes itself, the curtain falls and the day ledger appears. The next day starts only when the player presses *Start day*.
+* **Customer patience** of 50 seconds, shown in the top bar as a face plus a percentage. Happy (100–60%), flat (59–30%) and angry (29–0%); a customer who waits too long walks out and the next one steps up. Delivering while the face is happy pays 2 extra coins.
+* **A deliveries-only quota** of 2, growing every four days. Meeting it pays an 8-coin subsidy; missing it costs 6, or 10 after a missed day. Traditional rain bottles still sell for 4 coins but no longer count toward the quota.
+* **Daily rent** of 5 coins, and **warmth** as a spendable currency that fades by 3 each morning: buy tea (10) to raise the current customer's patience by 30%, cover the rent (20), or light the lanterns (15) for a festive town and 10 extra seconds of patience the following day.
+* **A cat wardrobe** in the top bar selling three outfits for coins.
+
+This is a prototype, not a claim of a fully balanced final game. Automated tests exercise state and mocked interfaces; they do not establish visual quality, camera reliability, balance or first-time player understanding. In particular the quota-versus-warmth tension is now mechanically real but has not been playtested by anyone outside the team. See the linked status and test records.
 
 ## Iteration order
 
 1. **Orchard Demo** — earlier gathering prototype.
 2. **Residents and Cat Demo** — earlier residents and cat interactions.
 3. **Visual UI Demo** — earlier icon-led UI and workbench refinements.
-4. **LATEST: English integrated garden demo** — use the root download above. Includes English runtime UI, the feather viewport correction and stable collection animation.
+4. **English integrated garden demo** — the published download above. Includes English runtime UI, the feather viewport correction and stable collection animation.
+5. **Daily economy update** — source only, on `main`. Adds the day clock, customer patience, quota with subsidy and fines, daily rent, spendable warmth, tea, lantern night and the cat wardrobe. Not yet in the published HTML.
 
 Earlier builds are retained on [demo/orchard-animation](https://github.com/sd5913/Misery-Co./tree/demo/orchard-animation); they are historical versions, not the current presentation download.
 

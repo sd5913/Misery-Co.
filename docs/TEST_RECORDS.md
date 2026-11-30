@@ -16,6 +16,21 @@ Build under review: English Iteration 04, feather-fixed standalone distribution.
 
 Machine-readable output: [publication-checks.json](publication-checks.json).
 
+## Economy update — 30 November 2026
+
+Automated checks rerun on the daily-economy source (`40d81fb`). These are state and substring checks, not browser runs.
+
+| Check | Result | What it establishes |
+| --- | --- | --- |
+| `node src/tools/verify.cjs` | PASS | Quota base and growth, subsidy, single and repeat fines, day-one grace, rent deduction, warmth spending (tea, rent cover, lanterns), patience tip, cat wardrobe purchase and load filtering |
+| `node src/tools/verify-garden.cjs` | PASS | Garden route still completes with the task removed and the subsidy added |
+| `node src/tools/verify-bridge.cjs` | PASS | Iframe handshake unaffected |
+| `node src/tools/verify-presentation.cjs` | PASS | English runtime text and animation rules unaffected |
+| `python3 src/tools/package_complete.py` | PASS | Packager still rebuilds after the economy changes |
+| Rebuilt HTML vs published `Start-Game.html` | DIFFERENT (expected) | The distribution has not been regenerated since Iteration 04 |
+
+Nothing above was executed in a browser by the team or a participant. Day pacing, patience feel, ledger readability, lantern visuals, outfit alignment and the cat wardrobe were only inspected structurally.
+
 ## Observed author feedback
 
 The author reported a stray shell fragment beside the feather and collection flicker. The first CSS-only crop was rejected because the fragment remained visible. The revised intrinsic SVG crop was accepted for team preview (author: “我觉得可以”). This is author acceptance, not a new participant study or proof of all gameplay routes.
@@ -32,5 +47,10 @@ Ask someone who did not build the game to play one whole day without guidance. R
 6. Close/reopen the same browser and check progress.
 7. Gather repeatedly: watch the character for flashes and check feather artwork in cabinet, tray and recipe view.
 8. Test camera loading, recognition, plot selection, harvest and camera shutdown on return.
+9. Play one full 3:00 day: check that the clock pauses in dialogs and the garden, that the curtain and ledger appear at zero, and that *Start day* is the only way forward.
+10. Let a customer's patience run to zero and confirm they leave without a sale; then deliver while the face is 🙂 and confirm the +2 tip.
+11. Miss the quota twice in a row and confirm 6 then 10 coins are deducted, and that rent is also taken.
+12. Buy tea, cover the rent and light the lanterns; confirm the costs, the +30% patience from tea, the festive town and the next day's longer patience.
+13. Buy and wear each cat outfit and check that it sits on the cat rather than floating.
 
 No tester identity, satisfaction score, browser pass, live-camera success or team contribution is invented in this record. Teacher Issue #2 remains open until evidence supports its playtest questions.
