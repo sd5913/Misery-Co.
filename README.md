@@ -14,7 +14,7 @@
 1. Download and extract the ZIP.
 2. Open **Start-Game.html** in desktop Chrome. No installation or build is needed.
 3. Allow camera access only if you want to try the gesture garden. Its recognition engine/model needs an internet connection; a demonstration mode is also available.
-4. If system is Windows，git clone https://github.com/sd5913/Misery-Co. Misery-Co
+4. If system is Windows，git clone https://github.com/sd5913/Misery-Co. 
 
 Alternatively, [download the standalone HTML](https://github.com/sd5913/Misery-Co./raw/refs/heads/main/Start-Game.html). GitHub's code preview does not run HTML. The package is the English feather-fix revision approved by the project author for team review.
 
