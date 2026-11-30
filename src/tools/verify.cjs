@@ -9,7 +9,7 @@ assert.equal(g.s.warmth,71);for(const id of ['a','b','c','d'])assert(g.visit(id)
 g=make();r=cook(g,['mushroom','flower']);assert(r.slime);assert.equal(g.s.failed,1);assert.equal(g.s.stock.mushroom,1);assert.equal(g.s.products.length,0);assert.equal(g.s.coins,42);
 g=make();for(const id of ['rain','flower'])assert(g.harvest(id).ok);assert(!g.harvest('rain').ok);assert.equal(g.s.stock.rain,6);const u=take(g,'leaf');assert(g.prepare(u).ok);assert(g.process('grind').ok);assert(g.unprep().ok);assert(!g.putBack(u).ok);assert(g.add(u).ok);const v=take(g,'berries');assert(g.add(v).ok);g.warm(.45);let loaded=make(restore(JSON.stringify(g.s)));assert.equal(loaded.s.batch.heat,.45);assert.equal(loaded.s.batch.items[0].form,'powder');assert(loaded.clear().ok);assert.equal(loaded.s.tray[0].form,'powder');
 loaded.nextDay();assert.equal(loaded.s.day,2);assert.equal(loaded.s.harvested.length,0);assert(loaded.harvest('rain').ok);assert.equal(loaded.s.tray.length,2);assert.equal(loaded.s.history.length,1);
-g=make();for(let i=0;i<3;i++)assert(g.sellTraditional().ok);assert(!g.sellTraditional().ok);assert(g.visit('martha').ok);assert(!g.visit('martha').ok);assert(!g.activity().ok);g.nextDay();assert(g.visit('martha').ok);assert.equal(g.s.traditional,3);
+g=make();for(let i=0;i<3;i++)assert(g.sellTraditional().ok);assert(!g.sellTraditional().ok);assert(g.visit('martha').ok);assert(!g.visit('martha').ok);g.s.warmth=5;assert(!g.activity().ok);g.s.warmth=66;g.nextDay();assert(g.visit('martha').ok);assert.equal(g.s.traditional,3);
 g=make();const rawUid=take(g,'rain');assert(g.putBack(rawUid).ok);assert.equal(g.s.stock.rain,3);for(const id of ['rain','flower','leaf'])assert(g.add(take(g,id)).ok);const fourth=take(g,'berries');assert(!g.add(fourth).ok);assert(g.s.tray.some(i=>i.uid===fourth));
 assert.deepEqual(restore('broken'),fresh());const malformed=fresh();malformed.batch.heat=NaN;assert.deepEqual(restore(JSON.stringify(malformed)),fresh());
 g=make();assert.equal(g.summary().quota,2);assert.equal(g.summary().quotaSales,0);assert.equal(g.s.warm,0);
@@ -27,6 +27,10 @@ g=make();const firstWant=g.customer().want;r=cook(g,['rain','flower']);assert(g.
 const legacyNoCustomer=fresh();delete legacyNoCustomer.customer;legacyNoCustomer.served=2;const lc=make(restore(JSON.stringify(legacyNoCustomer)));assert.equal(lc.s.customer,2);assert.equal(lc.customer().want,'butterfly');
 g=make();r=cook(g,['rain','flower']);const beforeTip=g.s.coins;assert(g.serve(g.s.products[0].uid,2).ok);assert.equal(g.s.coins,beforeTip+3+1+2);
 g=make();g.s.day=2;g.s.served=2;g.s.sold=2;const beforeSub=g.s.coins;const sub=g.nextDay();assert.equal(sub.missed,false);assert.equal(sub.subsidy,8);assert.equal(g.s.coins,beforeSub+8-5);
+g=make();g.s.warmth=15;assert(g.tea().ok);assert.equal(g.s.warmth,5);assert(!g.tea().ok);
+g=make();g.s.warmth=20;const coinBase=g.s.coins;assert(g.gift().ok);assert.equal(g.s.coins,coinBase+8);assert.equal(g.s.warmth,2);assert(!g.gift().ok);
+g=make();g.s.warmth=20;assert(g.activity().ok);assert.equal(g.s.warmth,5);assert(!g.activity().ok);
+g=make();g.s.warmth=20;g.nextDay();assert.equal(g.s.warmth,17);
 console.log('PASS: three raw-ingredient recipes, each ingredient x1, wrong recipe consumption, coins, tips, customer preferences, municipal task, pavilion threshold, harvest/day reset, persistent intermediates, return materials, max batch, malformed save, daily quota and fines, customer rotation and walk-aways, patience tip.');
 
 g=make();r=cook(g,['rain','rain']);assert(r.slime);assert.equal(g.s.stock.rain,1);assert.equal(g.s.products.length,0);
