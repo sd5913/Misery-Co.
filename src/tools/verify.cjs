@@ -27,7 +27,7 @@ g=make();const firstWant=g.customer().want;r=cook(g,['rain','flower']);assert(g.
 const legacyNoCustomer=fresh();delete legacyNoCustomer.customer;legacyNoCustomer.served=2;const lc=make(restore(JSON.stringify(legacyNoCustomer)));assert.equal(lc.s.customer,2);assert.equal(lc.customer().want,'butterfly');
 g=make();r=cook(g,['rain','flower']);const beforeTip=g.s.coins;assert(g.serve(g.s.products[0].uid,2).ok);assert.equal(g.s.coins,beforeTip+3+1+2);
 g=make();g.s.day=2;g.s.served=2;g.s.sold=2;const beforeSub=g.s.coins;const sub=g.nextDay();assert.equal(sub.missed,false);assert.equal(sub.subsidy,8);assert.equal(g.s.coins,beforeSub+8-5);
-g=make();g.s.warmth=15;assert(g.tea().ok);assert.equal(g.s.warmth,5);assert(!g.tea().ok);
+g=make();g.s.warmth=15;assert(g.buyTea().ok);assert.equal(g.s.warmth,5);assert.equal(g.s.tea,1);assert(!g.buyTea().ok);const teaRes=g.useTea();assert.equal(teaRes.boost,.3);assert.equal(g.s.tea,0);assert(!g.useTea().ok);g.s.warmth=20;assert(g.buyTea().ok);g.nextDay();assert.equal(g.s.tea,1);
 g=make();g.s.warmth=20;const coinBase=g.s.coins;assert(g.gift().ok);assert.equal(g.s.coins,coinBase+8);assert.equal(g.s.warmth,2);assert(!g.gift().ok);
 g=make();g.s.warmth=20;assert(g.activity().ok);assert.equal(g.s.warmth,5);assert(!g.activity().ok);
 g=make();g.s.warmth=20;g.nextDay();assert.equal(g.s.warmth,17);
