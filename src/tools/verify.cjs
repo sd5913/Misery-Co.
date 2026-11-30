@@ -17,8 +17,9 @@ r=cook(g,['rain','flower']);assert(g.serve(g.s.products[0].uid).ok);assert.equal
 g=make();for(let i=0;i<3;i++)assert(g.sellTraditional().ok);assert.equal(g.summary().quotaSales,0);const coinsBeforeDay1=g.s.coins;const d1=g.nextDay();assert.equal(d1.missed,true);assert.equal(d1.fine,0);assert.equal(d1.rent,5);assert.equal(g.s.coins,coinsBeforeDay1-5);assert.equal(g.s.day,2);
 const coinsAfterDay1=g.s.coins;const d2=g.nextDay();assert.equal(d2.missed,true);assert.equal(d2.fine,6);assert.equal(g.s.coins,coinsAfterDay1-6-5);
 const d3=g.nextDay();assert.equal(d3.fine,10);
-g=make();g.s.day=7;assert.equal(g.summary().quota,4);
-g=make();g.s.day=4;g.s.sold=3;g.s.served=3;g.s.warm=0;assert.equal(g.summary().quota,3);assert.equal(g.summary().quotaSales,3);assert.equal(g.nextDay().missed,false);
+g=make();g.s.day=7;assert.equal(g.summary().quota,3);
+g=make();g.s.day=5;g.s.sold=3;g.s.served=3;g.s.warm=0;assert.equal(g.summary().quota,3);assert.equal(g.summary().quotaSales,3);assert.equal(g.nextDay().missed,false);
+g=make();g.s.day=3;g.s.served=1;assert.equal(g.pendingFine().fine,6);g.s.served=2;assert.equal(g.pendingFine().fine,0);assert.equal(g.pendingFine().missed,false);
 g=make();for(let i=0;i<3;i++)assert(g.sellTraditional().ok);const tradOnly=g.nextDay();assert.equal(tradOnly.missed,true);
 const legacy=fresh();delete legacy.warm;legacy.sold=2;legacy.served=2;const lg=make(restore(JSON.stringify(legacy)));assert.equal(lg.s.warm,0);assert.equal(lg.summary().quotaSales,2);
 g=make();const firstName=g.customer().name;assert(g.leave().ok);assert.notEqual(g.customer().name,firstName);assert.equal(g.s.served,0);assert.equal(g.s.customer,1);
