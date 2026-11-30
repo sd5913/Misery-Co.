@@ -10,7 +10,7 @@ Open `4-LATEST-Start-Game.html` in desktop Chrome. It contains the game code, st
 4. Light the burner. When warm, hold the stir control. Then hold the pour control, or drag the kettle toward the receiving bottle.
 5. A finished product appears automatically after pouring. The green return control goes to the counter. Click the finished product to deliver it.
 6. The rain-bottle sale control sells a traditional bottle for four coins, up to three per day.
-7. Visit Town Hall to accept the daily task: sell three items, including one custom delivery. Claim its reward, close the shop for settlement, then start the next day.
+7. Town Hall shows today's quota. Only custom deliveries count toward it, so meet the quota for an +8 coin subsidy; miss it and pay a fine. Close the shop for the ledger, then start the next day.
 
 Recipes: **Evening Bellflower + Collected Rainwater → Blooming Shower**; **Spotted Mushroom + Raven Feather → Moonlit Rest**; **Lantern Berries + Rust Maple Leaf + Collected Rainwater → Butterfly Lantern**. Incorrect combinations consume their ingredients and produce green sludge.
 
