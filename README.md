@@ -150,6 +150,4 @@ Deployment and documentation upkeep: @kiki457-ai.
 
 ## 8. Concept art, credits and AI assistance
 
-[Storyboard](storyboard.jpg) · [Workflow](workflow.jpg)
-
 The team directs the concept, supplied character references, visual choices, feedback and acceptance. HTML/CSS/JavaScript and visual iterations used generative AI assistance (ChatGPT/Gemini), as disclosed in the preserved original brief. The runtime uses MediaPipe for hand tracking; see [asset and dependency notes](docs/CREDITS.md). Tests run by an assistant are labeled automated and are not presented as participant testing.
