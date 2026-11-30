@@ -31,6 +31,8 @@ g=make();g.s.warmth=15;assert(g.buyTea().ok);assert.equal(g.s.warmth,5);assert.e
 g=make();g.s.warmth=25;assert(g.waiveRent().ok);assert.equal(g.s.warmth,5);assert.equal(g.summary().rent,0);assert(!g.waiveRent().ok);const coinsBeforeWaivedDay=g.s.coins;g.nextDay();assert.equal(g.s.coins,coinsBeforeWaivedDay);
 g=make();g.s.warmth=20;assert(g.activity().ok);assert.equal(g.s.warmth,5);assert(!g.activity().ok);
 g=make();g.s.warmth=20;g.nextDay();assert.equal(g.s.warmth,17);
+g=make();g.s.coins=30;assert(g.buyCat('collar').ok);assert.equal(g.s.coins,18);assert.equal(g.s.catWearing,'collar');assert(!g.buyCat('collar').ok);assert(!g.buyCat('hat').ok);assert(g.wearCat('').ok);assert.equal(g.s.catWearing,'');assert(!g.wearCat('hat').ok);g.s.coins=40;assert(g.buyCat('hat').ok);assert.equal(g.s.catWearing,'hat');
+const catSave=make(restore(JSON.stringify(g.s)));assert.equal(catSave.s.catWearing,'hat');assert.deepEqual(catSave.s.catOwned,['collar','hat']);catSave.s.catOwned.push('bogus');const catSan=make(restore(JSON.stringify(catSave.s)));assert.deepEqual(catSan.s.catOwned,['collar','hat']);
 console.log('PASS: three raw-ingredient recipes, each ingredient x1, wrong recipe consumption, coins, tips, customer preferences, municipal task, pavilion threshold, harvest/day reset, persistent intermediates, return materials, max batch, malformed save, daily quota and fines, customer rotation and walk-aways, patience tip.');
 
 g=make();r=cook(g,['rain','rain']);assert(r.slime);assert.equal(g.s.stock.rain,1);assert.equal(g.s.products.length,0);

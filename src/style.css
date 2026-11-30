@@ -59,3 +59,13 @@
 #lanternNight::after{background-image:radial-gradient(circle,#ffb968 0 4px,transparent 5px);background-size:340px 300px;animation:lantern-drift 11s ease-in-out infinite}
 @keyframes lantern-twinkle{0%,100%{opacity:.35}50%{opacity:.9}}
 @keyframes lantern-drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-22px)}}
+/* The cat's wardrobe: a small shop button plus three CSS-drawn outfits. */
+.cat-shop{position:absolute;left:1440px;top:832px;font-size:17px;padding:9px 14px;z-index:8}
+#catOutfit{position:absolute;inset:0;pointer-events:none}
+#catOutfit::before,#catOutfit::after{content:'';position:absolute}
+#catOutfit.outfit-collar::before{left:62px;top:104px;width:70px;height:14px;border-radius:8px;background:linear-gradient(#d9544a,#a6322c);box-shadow:0 1px 3px #0006}
+#catOutfit.outfit-collar::after{left:92px;top:114px;width:12px;height:12px;border-radius:50%;background:#e8c46a;box-shadow:0 1px 3px #0006}
+#catOutfit.outfit-hat::before{left:58px;top:0;width:0;height:0;border-left:36px solid transparent;border-right:36px solid transparent;border-bottom:46px solid #3c4c5c;transform:rotate(-5deg)}
+#catOutfit.outfit-hat::after{left:50px;top:44px;width:94px;height:12px;border-radius:50%;background:#2c3a47}
+#catOutfit.outfit-scarf::before{left:60px;top:100px;width:76px;height:16px;border-radius:9px;background:linear-gradient(#7fa06a,#4e6f44)}
+#catOutfit.outfit-scarf::after{left:104px;top:112px;width:16px;height:52px;border-radius:6px;background:linear-gradient(#7fa06a,#4e6f44);transform:rotate(6deg)}
