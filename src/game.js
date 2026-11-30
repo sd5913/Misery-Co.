@@ -37,7 +37,7 @@ function syncGarden(snapshot){
  return result(true,deposited?'Evening Bellflower +'+deposited:'Garden saved',{deposited,pending:s.gardenPending});
 }
 function visit(id){if(s.stories.includes(id))return result(false,'Already visited today. ');s.stories.push(id);s.warmth=Math.min(100,s.warmth+1);return result(true,'Your visit brings a little warmth. Warmth +1. ')}
-function activity(){if(s.warmth<LANTERN)return result(false,`Lighting the lanterns costs ${LANTERN} warmth. `);if(s.activityDay===s.day)return result(false,`The lanterns are already lit today. `);s.activityDay=s.day;s.warmth-=LANTERN;return result(true,`The pavilion lanterns glow. The square stays bright until tomorrow. `)}
+function activity(){if(s.warmth<LANTERN)return result(false,`Lighting the lanterns costs ${LANTERN} warmth. `);if(s.activityDay===s.day)return result(false,`The lanterns are already lit today. `);s.activityDay=s.day;s.warmth-=LANTERN;return result(true,`The pavilion lanterns glow. The square stays bright, and tomorrow the queue starts calmer. `)}
 function buyTea(){if(s.warmth<TEA)return result(false,`A cup of tea costs ${TEA} warmth. `);s.warmth-=TEA;s.tea=(s.tea||0)+1;return result(true,`A cup of tea is wrapped up for later. `)}
 function useTea(){if((s.tea||0)<1)return result(false,`No tea left. Buy one at the pavilion. `);s.tea--;return result(true,`The customer sips the tea. Patience rises by 30%. `,{boost:.3})}
 function waiveRent(){if(s.rentWaived)return result(false,`Today’s rent is already covered. `);if(s.warmth<WAIVE)return result(false,`Covering the rent takes ${WAIVE} warmth. `);s.warmth-=WAIVE;s.rentWaived=true;return result(true,`The neighbours cover today’s rent. `)}
