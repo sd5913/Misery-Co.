@@ -1,11 +1,26 @@
-# Misery & Co.
+ # Misery & Co.
 > A Dark & Whimsical 2D Narrative Management Game  
 > **Course Project:** [SD5913 Group Project](https://canvas.polyu.edu.hk/courses/4750)  
 > **Repository:** [https://github.com/sd5913/Misery-Co.](https://github.com/sd5913/Misery-Co.)
 
 ---
 
-## 1. Project Concept & Purpose
+## 1. Play the current version
+
+**Current version: Iteration 04 — English integrated garden demo, 26 November 2026.**
+
+**[Download the playable English ZIP](https://github.com/sd5913/Misery-Co./raw/refs/heads/main/Misery-Co-English-Team-Preview.zip)**
+
+1. Download and extract the ZIP.
+2. Open **Start-Game.html** in desktop Chrome. No installation or build is needed.
+3. Allow camera access only if you want to try the gesture garden. Its recognition engine/model needs an internet connection; a demonstration mode is also available.
+4. If system is Windows，git clone https://github.com/sd5913/Misery-Co. 
+
+Alternatively, [download the standalone HTML](https://github.com/sd5913/Misery-Co./raw/refs/heads/main/Start-Game.html). GitHub's code preview does not run HTML. The package is the English feather-fix revision approved by the project author for team review.
+
+---
+
+## 2. Project Concept & Purpose
 
 In a town of endless rain, misery is seen as rational, while happiness is treated as an unwelcome illusion. After receiving a letter from a deceased relative, the player inherits the long-standing family business—**Misery & Co.**, a shop renowned for selling disheartening goods such as *Personal Rainclouds*, *Sorrow Music Boxes*, and *Unbudding Pots* that help maintain the town's orderly gloom.
 
@@ -16,7 +31,7 @@ Yet, while sorting through stock, you accidentally discover that combining and a
 
 ---
 
-## 2. Target Audience
+## 3. Target Audience
 
 * **Core Players:** Fans of 2D indie narrative games, shop management simulations, and story-driven interactive experiences.
 * **Aesthetic Appeal:** Players drawn to dark fairy tales, hand-drawn illustrations, and minimalist gothic/whimsical art styles.
@@ -24,7 +39,7 @@ Yet, while sorting through stock, you accidentally discover that combining and a
 
 ---
 
-## 3. Interaction & Core Gameplay
+## 4. Interaction & Core Gameplay
 
 The game utilizes mouse-based **Point-and-Click** and **Drag-and-Drop** interactions, revolving around a daily management loop (`Manage → Earn → Meet Quotas → Raise Warmth → Unlock Content`) across three main scenes:
 
@@ -42,28 +57,85 @@ The game utilizes mouse-based **Point-and-Click** and **Drag-and-Drop** interact
 3. **Town View (2.5D Isometric Map)**
    * **Town Hall (Business Objectives):** Check weekly inspection requirements (minimum gloomy goods sold and maximum suspicious items allowed) and submit reports for subsidies.
    * **Residential Area & Town Changes:** Unlock resident stories and observe visual feedback across the town as its warmth increases—transforming from a dark, cold, and isolated environment into a lively street filled with flowers, warm lights, and rekindled human bonds.
+   
+### Game screenshots
+
+Captured from the English Iteration 04 playable build on 26 November 2026.
+
+| Shop — meet customers | Workbench — craft products |
+| --- | --- |
+| ![Shop and customer dialogue](docs/screenshots/shop.jpg) | ![Alchemy workbench and recipe book](docs/screenshots/workbench.jpg) |
+| **Rainy town — visit residents** | **Old Orchard — gather ingredients** |
+| ![Rainy town with interactive buildings and residents](docs/screenshots/town.jpg) | ![Old Orchard gathering area](docs/screenshots/orchard.jpg) |
+
+These are actual in-game captures, not concept art. [Capture details](docs/screenshots/README.md).
+
+### Reviewer and teammate entry points
+
+| Need | Open |
+| --- | --- |
+| Controls, recipes, garden | [Player guide](src/PLAY_GUIDE_EN.md) |
+| Implemented features and limitations | [Feature status](docs/FEATURE_STATUS.md) |
+| Actual checks and pending playtests | [Test record](docs/TEST_RECORDS.md) |
+| Development decisions and next actions | [Process](PROCESS.md) |
+| Editable implementation | [Source directory](src/) · [Source map](src/README.md) |
+| Team task board | [Scrum board](https://github.com/orgs/sd5913/projects/30/views/1) |
+| Original concept and credits | [Original project brief](docs/ORIGINAL_PROJECT_BRIEF.md) |
 
 ---
 
-## 4. Prerequisites, Setup & How to Run
+## 5. Run editable source
 
-### Current Playable Download
-* **Latest test version:** [Iteration 04 — Integrated Garden Demo](https://github.com/sd5913/Misery-Co./blob/demo/orchard-animation/00-START-HERE.md). Download **4-LATEST-Start-Game.html** and open it in Chrome. This is a downloadable build; GitHub file preview does not play it.
+Python 3 serves the source; Node.js runs the automated checks. No npm dependencies are required for these checks.
 
-### Prerequisites
-* A modern desktop web browser (latest version of Google Chrome, Firefox, Microsoft Edge, or Safari recommended).
-* A lightweight local static server for local execution (e.g., VS Code `Live Server` extension, Node.js `http-server`, or Python `http.server`).
+```sh
+git clone https://github.com/sd5913/Misery-Co. misery-co
+cd misery-co
+python3 -m http.server 8776 --bind 127.0.0.1 --directory src
+```
 
-### Local Setup & Execution
-1. **Clone the repository:**
-   ```bash
-   git clone --branch demo/orchard-animation https://github.com/sd5913/Misery-Co..git
-   cd Misery-Co.
-   ```
+Open **http://localhost:8776/** in Chrome. HTTPS or localhost is recommended for camera use. Camera permission and model loading are separate from the core shop game.
 
 ---
 
-## 5. Team Collaboration
+## 6. Check and reproduce the package
+
+From the repository root:
+
+```sh
+node src/tools/verify.cjs
+node src/tools/verify-garden.cjs
+node src/tools/verify-bridge.cjs
+node src/tools/verify-presentation.cjs
+python3 src/tools/package_complete.py
+```
+
+The packager creates `dist/4-LATEST-Start-Game.html`, a play guide and editable-source ZIP. Its playable HTML corresponds to root `Start-Game.html`; the latter is the generated distribution, not the editing entry point. The downloaded team ZIP contains that same playable HTML and a short guide. Edit `src/`, rebuild, and replace the distribution when publishing a new revision.
+
+## Current scope
+
+Shop sales, inventory, three recipes, hold-to-heat/stir/pour crafting, orchard gathering, municipal tasks, resident interactions, daily settlement, save/restore and a six-plot gesture garden are connected. This is a prototype, not a claim of a fully balanced final game. Automated tests exercise state and mocked interfaces; they do not establish visual quality, camera reliability or first-time player understanding. In particular, the intended quota-versus-warmth dilemma still needs an independent full-day playtest. See the linked status and test records.
+
+## Iteration order
+
+1. **Orchard Demo** — earlier gathering prototype.
+2. **Residents and Cat Demo** — earlier residents and cat interactions.
+3. **Visual UI Demo** — earlier icon-led UI and workbench refinements.
+4. **LATEST: English integrated garden demo** — use the root download above. Includes English runtime UI, the feather viewport correction and stable collection animation.
+
+Earlier builds are retained on [demo/orchard-animation](https://github.com/sd5913/Misery-Co./tree/demo/orchard-animation); they are historical versions, not the current presentation download.
+
+---
+
+## 7. Team Collaboration
+
+This prototype is built and maintained by the SD5913 course-project team:
+- Yang Shuhan(Baqidiguadacangshu🐹)
+- Luo Yadan(59Yadan)
+- Yan Xiyuan(xy-art-web)
+- Tang Siqi(kiki457-ai)
+
+Deployment and documentation upkeep: @kiki457-ai.
 
 📊 Track weekly task status, deadlines, and deliverables via the **[Team Scrum Board](https://github.com/orgs/sd5913/projects/30/views/1)**
 
@@ -74,24 +146,8 @@ The game utilizes mouse-based **Point-and-Click** and **Drag-and-Drop** interact
 | **Phase 3 (Polishing)** | Weeks 5–6 | Conduct user playtesting, refine UI/UX interactions, integrate 2.5D Town View visual progression, sound effects, and Town Hall weekly inspection events. |
 | **Phase 4 (Delivery)** | Week 7 | Final QA debugging, balance adjustments, live web build deployment, and final documentation review. |
 
-### Weekly Tutorial Log & Progress
-
-| Course Week | Delivery Focus | Weekly Goals & Completed Work | Playtest Feedback & Blockers | Next Steps & Adjustments |
-| :--- | :--- | :--- | :--- | :--- |
-| **Nov 5, 2026** | First Working Interaction | Finalized game concept, 10-panel Game Storyboard, and core System Workflow; initialized `sd5913` repository and Team Scrum Board. | Need to balance the tension between Public Quotas and Hidden Warmth so players feel meaningful risk. | Build the foundational scene switching prototype and UI layout. |
-| **Nov 12, 2026** | Core Experience Integration | *(To be updated)* | *(To be updated)* | *(To be updated)* |
-| **Nov 19, 2026** | Playtest & Feedback | *(To be updated)* | *(To be updated)* | *(To be updated)* |
-| **Nov 26, 2026** | Release Candidate | *(To be updated)* | *(To be updated)* | *(To be updated)* |
-| **Dec 3, 2026** | Final Assessment | *(To be updated)* | *(To be updated)* | *(To be updated)* |
-
 ---
 
-## 6. Credits, Assets & AI Usage Disclosure
+## 8. Concept art, credits and AI assistance
 
-In accordance with course guidelines on academic integrity and asset attribution, the tools, assets, and AI assistance used in this project are documented below:
-
-* **Development Stack:** HTML5, CSS3, JavaScript, Git & GitHub.
-* **AI-Assisted Code Generation:** Generative AI tools (ChatGPT / Gemini) were used to generate and iterate on the HTML, CSS, and JavaScript code for the web application, under the team's prompt direction, testing, and debugging.
-* **Visual Art & Concept Assets:**
-  * The game concept, storyboard, character designs, and UI mockups were conceived by the team and generated/stylized using AI image generation tools (ChatGPT / Gemini).
-  * The System Workflow diagram was created by the team and translated with AI assistance.
+The team directs the concept, supplied character references, visual choices, feedback and acceptance. HTML/CSS/JavaScript and visual iterations used generative AI assistance (ChatGPT/Gemini), as disclosed in the preserved original brief. The runtime uses MediaPipe for hand tracking; see [asset and dependency notes](docs/CREDITS.md). Tests run by an assistant are labeled automated and are not presented as participant testing.
