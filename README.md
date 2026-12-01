@@ -5,18 +5,23 @@
 
 ---
 
-## 1. Play the current version
+## 1. Play the game
 
-**Published build: Iteration 04 — English integrated garden demo, 26 November 2026.** The source on `main` has since gained a full daily economy (see [Current scope](#current-scope)); `Start-Game.html` is regenerated from `src/` when a revision is published, so the download above still shows the 26 November rules.
+### Current version — run from source (recommended)
 
-**[Download the playable English ZIP](https://github.com/sd5913/Misery-Co./raw/refs/heads/main/Misery-Co-English-Team-Preview.zip)**
+The latest game is the editable source in [`src/`](src/), including the day clock, customer patience, full daily economy, cat wardrobe and gesture garden. Start a local server from the repository root:
 
-1. Download and extract the ZIP.
-2. Open **Start-Game.html** in desktop Chrome. No installation or build is needed.
-3. Allow camera access only if you want to try the gesture garden. Its recognition engine/model needs an internet connection; a demonstration mode is also available.
-4. If system is Windows，git clone https://github.com/sd5913/Misery-Co. 
+```sh
+python3 -m http.server 8776 --bind 127.0.0.1 --directory src
+```
 
-Alternatively, [download the standalone HTML](https://github.com/sd5913/Misery-Co./raw/refs/heads/main/Start-Game.html). GitHub's code preview does not run HTML. The package is the English feather-fix revision approved by the project author for team review.
+Open **http://localhost:8776/** in Chrome. Double-clicking the HTML file will not load the gesture garden — a local server is required. Camera access and an internet connection are only needed for the gesture garden; the core shop game works offline in the browser.
+
+### Published single-file build
+
+[Download `Start-Game.html`](https://github.com/sd5913/Misery-Co./raw/refs/heads/main/Start-Game.html) and open it in desktop Chrome; GitHub's file preview does not run HTML. This is the packaged single-file build for the 26 November iteration. It does **not** include the newer daily-economy features from `src/`.
+
+> Older iterations (01–04), their source ZIPs, guides and the old `00-START-HERE.md` are kept in [`archive/`](archive/) as development history. They are not the current game.
 
 ---
 
@@ -134,7 +139,7 @@ This is a prototype, not a claim of a fully balanced final game. Automated tests
 4. **English integrated garden demo** — the published download above. Includes English runtime UI, the feather viewport correction and stable collection animation.
 5. **Daily economy update** — source only, on `main`. Adds the day clock, customer patience, quota with subsidy and fines, daily rent, spendable warmth, tea, lantern night and the cat wardrobe. Not yet in the published HTML.
 
-Earlier builds are retained on [demo/orchard-animation](https://github.com/sd5913/Misery-Co./tree/demo/orchard-animation); they are historical versions, not the current presentation download.
+The earlier builds (01–04) and their source ZIPs are retained under [`archive/`](archive/) and on the [demo/orchard-animation](https://github.com/sd5913/Misery-Co./tree/demo/orchard-animation) branch. They are historical development evidence, not the current game.
 
 ---
 
