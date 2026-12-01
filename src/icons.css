@@ -1,5 +1,5 @@
 .ink-icon{width:36px;height:36px;vertical-align:middle;flex:none;filter:drop-shadow(0 1px 0 #0002)}
-#hud{gap:25px;padding:12px 20px}#hud span{display:flex;align-items:center;gap:10px;font-size:25px}#hud .ink-icon{color:#dfba78}#header>.paper{width:62px;height:62px;padding:10px}
+#hud{gap:12px;padding:12px 20px;flex:none;width:340px}#hud span{display:flex;align-items:center;justify-content:center;gap:6px;flex:0 0 92px;width:92px;overflow:hidden;font-size:25px;font-variant-numeric:tabular-nums}#hud .ink-icon{color:#dfba78}#header>.paper{width:62px;height:62px;padding:10px}
 .brand{visibility:hidden}.brand small{display:none}#saveStatus{font-size:0}#saveStatus:after{content:'✓';font-size:17px}
 #mainNav{left:580px;right:580px;gap:28px}#mainNav button{padding:14px 20px}#mainNav .ink-icon{width:43px;height:43px}
 #shopCat{left:1420px;top:616px;width:190px;height:230px}#catSprite{top:-30px}#shopCat:before{content:'';position:absolute;bottom:20px;left:25px;width:140px;height:16px;background:#27241a66;border-radius:50%;filter:blur(4px)}#catStatus{display:none!important}
