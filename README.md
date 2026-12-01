@@ -7,19 +7,21 @@
 
 ## 1. Play the game
 
-### Current version — run from source (recommended)
+### Play now — single-file build (easiest)
 
-The latest game is the editable source in [`src/`](src/), including the day clock, customer patience, full daily economy, cat wardrobe and gesture garden. Start a local server from the repository root:
+**[Download `Start-Game.html`](https://github.com/sd5913/Misery-Co./raw/refs/heads/main/Start-Game.html)** and open it in desktop Chrome — no installation or server needed. GitHub's file preview does not run HTML, so use **Download raw file** first.
+
+This is the current build, generated from [`src/`](src/). It includes the day clock, customer patience, full daily economy, cat wardrobe, music, and the gesture garden. Camera access and an internet connection are only needed for the gesture garden; the core shop game works offline in the browser.
+
+### Editable source
+
+To inspect or modify the code, start a local server from the repository root:
 
 ```sh
 python3 -m http.server 8776 --bind 127.0.0.1 --directory src
 ```
 
-Open **http://localhost:8776/** in Chrome. Double-clicking the HTML file will not load the gesture garden — a local server is required. Camera access and an internet connection are only needed for the gesture garden; the core shop game works offline in the browser.
-
-### Published single-file build
-
-[Download `Start-Game.html`](https://github.com/sd5913/Misery-Co./raw/refs/heads/main/Start-Game.html) and open it in desktop Chrome; GitHub's file preview does not run HTML. This is the packaged single-file build for the 26 November iteration. It does **not** include the newer daily-economy features from `src/`.
+Open **http://localhost:8776/** in Chrome. A local server is also required if you want to open the gesture garden from the source version.
 
 > Older iterations (01–04), their source ZIPs, guides and the old `00-START-HERE.md` are kept in [`archive/`](archive/) as development history. They are not the current game.
 
