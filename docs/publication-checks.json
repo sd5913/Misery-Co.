@@ -1,38 +1,49 @@
 {
-  "date": "2026-11-26",
-  "scope": "English Iteration 04 author-approved team preview",
+  "date": "2026-12-05",
+  "baseline": "262c905b78b96d170d63db8dc94b654d622d3dee",
+  "scope": "Ordinary-bottle quota fix and source/distribution alignment",
   "checks": [
     {
       "command": "node src/tools/verify.cjs",
-      "passed": true,
-      "output": "PASS: three raw-ingredient recipes, each ingredient x1, wrong recipe consumption, coins, tips, customer preferences, municipal task, pavilion threshold, harvest/day reset, persistent intermediates, return materials, max batch, malformed save.\n"
+      "pass": true,
+      "output": "PASS: three raw-ingredient recipes, each ingredient x1, wrong recipe consumption, coins, tips, customer preferences, warmth spending, ordinary-bottle quota, harvest/day reset, persistent intermediates, return materials, max batch, malformed save, daily quota and fines, customer rotation and walk-aways, patience tip.\n"
+    },
+    {
+      "command": "node src/tools/verify-quota.cjs",
+      "pass": true,
+      "output": "PASS: warm and wrong gifts excluded, ordinary quota credit, subsidy/rent, repeat fines, reset, save migration, achievable late-day quota\n"
     },
     {
       "command": "node src/tools/verify-garden.cjs",
-      "passed": true,
+      "pass": true,
       "output": "PASS: garden -> stock -> crafting -> customer -> municipal task -> next day; replay protection, full-stock pending, restore and old saves\n"
     },
     {
       "command": "node src/tools/verify-bridge.cjs",
-      "passed": true,
+      "pass": true,
       "output": "PASS: iframe handshake, source validation, inventory sync, duplicate messages, save-and-return, DOM order\n"
     },
     {
       "command": "node src/tools/verify-presentation.cjs",
-      "passed": true,
+      "pass": true,
       "output": "PASS: English runtime text, feather viewport rule, discrete walk frames, stable collecting pose, cancel-to-idle, unchanged inventory\n"
+    },
+    {
+      "command": "python3 src/tools/verify-release.py",
+      "pass": true,
+      "output": "Packaged root Start-Game.html, matching dist HTML, guide, editable source and ZIP.\nPASS: published Start-Game.html matches source rebuild byte for byte\n"
     }
   ],
   "distribution": {
-    "sha256": "5c215858e930ad312f22fc7858aa35865f8411bd9944be48a75e437916f1b67b",
-    "bytes": 21352270,
-    "rebuild_matches": true,
-    "inline_scripts_parse": 8,
-    "team_zip_matches": true
+    "sha256": "71fc66a841f1dba114365af4dcfe23008aa1ce806823c1cc7badc5d88b85ba64",
+    "bytes": 25736857,
+    "source_rebuild_matches": true,
+    "packaged_scripts_parse": 9,
+    "runtime_Han_characters": 0
   },
   "limits": [
-    "No independent participant full-day playtest recorded",
-    "No live-camera verification in this publication",
-    "Node/mocked DOM checks are not browser visual verification"
+    "State/mocked-interface checks and syntax validation are not a browser playtest",
+    "Independent full-day participant test not performed",
+    "Live camera and real-time pacing not certified"
   ]
 }
