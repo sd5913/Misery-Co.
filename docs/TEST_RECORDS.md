@@ -1,4 +1,111 @@
-# Current tests — 5 December 2026 quota release
+# Tests — current timer/order release, 5 December 2026
+
+Current runtime: [`06eb99b5e7f97fb2324eb2c854e7c3db704ce8cf`](https://github.com/sd5913/Misery-Co./commit/06eb99b5e7f97fb2324eb2c854e7c3db704ce8cf). Source: [src/](../src/); build: [Start-Game.html](../Start-Game.html); [play online](https://sd5913.github.io/Misery-Co./). Documentation-only updates do not change this runtime identifier.
+
+## Evidence index
+
+| Session | Tested version | Method | What it establishes |
+| --- | --- | --- | --- |
+| A — three game days | `1f0c1cd9184e45859e4734572022eb1a983d31c8` (before timer/order fix) | Assistant-operated desktop Chrome, actual visible controls | Connected recipes, failure/recovery, gathering, deliveries and three settlements; exposed reload clock reset and missing workbench order |
+| B — fix regression | Current runtime code/build above, tested locally before publication | Six Node suites + rebuild comparison; focused assistant-operated Chrome | Saved time/patience, partial stirring, finished bottle, order change, ledger reload and one-time settlement |
+| C — cat wardrobe | Same pre-fix runtime as A; wardrobe code unchanged in current release | Assistant-operated desktop Chrome | Red collar purchase, visible wear and saved ownership; not all outfits |
+| D — online entry | Current Pages site, observed 5 December | Assistant-operated desktop Chrome | Public entry loaded and current workbench order card appeared; entry check, not a full online route |
+| E — independent player session | To be selected by team | **Not performed / no result recorded** | Team will test comprehension, motivation and unaided failure recovery |
+
+A and B are different sessions/versions: the three-day run must not be presented as a new three-day pass after the fix. No camera success, participant identity, satisfaction score or tutor meeting is invented.
+
+## A. Three-day browser run — before fix
+
+Started a new game with 42 coins and 65% warmth. Days 1 and 2 ended automatically; Day 3 used Close Shop. Day 4 was opened only to check the Day 3 deduction.
+
+| Day | Ordinary sales | Correct warm deliveries | Crafts / failed | Income | Subsidy | Rent | Fine | Coins after starting next day |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 2 | 0 | 1 / 0 | +15 | +8 | -5 | 0 | 60 |
+| 2 | 0 | 1 | 3 / 1 | +17 | 0 | -5 | -6 | 66 |
+| 3 | 0 | 2 | 1 / 0 | +20 | 0 | -5 | -10 | 71 |
+
+Day 1 included spending 25 warmth on tea/lanterns. Day 3 included an intentional reload, which extended its clock because of the then-existing bug.
+
+Observed:
+- Made all three valid recipes through heat, hold-to-stir and hold-to-pour; product art appeared automatically.
+- Flower + mushroom failed into green sludge, consumed both materials and paid nothing. Clearing the bottle allowed another recipe without refunding consumed materials.
+- Correct warm gifts raised warmth. A wrong gift gave only 1 coin and no warmth. Neither changed the ordinary quota.
+- Zero-stock material was disabled. Gathering restored flowers 0 → 2, mushrooms 0 → 2 and rainwater 0 → 3. Collected resources were unavailable again that day and returned next day.
+- A finished Day 2 product carried into Day 3 and could be delivered.
+- Tea use worked; a second same-day lantern purchase was disabled.
+- Six-bed garden demo reached growth/harvest. Demo harvest count did not increase real flower stock on return.
+- Cat click responded. End-of-run console inspection captured no errors.
+
+| Finding | Observed reproduction | Current disposition |
+| --- | --- | --- |
+| Clock reset on reload | Day 3 at 2:13, coins 80, warmth 38%; refresh kept resources but time returned to 2:55 | Fixed; see session B |
+| Missing workbench order | Customer expired during crafting; return revealed a different requested product | Order card and departure notice added; see B |
+| Failure/empty-stock next step could be clearer | Recovery worked, but its clarity to a new player was not tested | Usability question for team; not labeled a confirmed blocking bug |
+
+Tool interaction overhead contributed to elapsed crafting time. This does not establish timeout frequency for ordinary players.
+
+## B. Current fix regression
+
+Detailed observed steps and fix scope: [PLAYTEST_FIXES.md](../src/PLAYTEST_FIXES.md). Machine-readable results: [publication-checks.json](publication-checks.json).
+
+| Check | Result | Actual evidence |
+| --- | --- | --- |
+| Reload during business | Passed in Chrome | 2:46 → 2:44; patience 78% → 74%, with no reset |
+| Partial stirring | Passed in Chrome | Stir progress stayed 0.375 after refresh; heat and ingredients preserved |
+| Complete restored recipe | Passed in Chrome | Continuing stir/pour made one product, coins 42 → 48 |
+| Finished bottle reload | Passed in Chrome | Product art, coins 48 and workbench scene preserved |
+| Customer leaves at workbench | Passed in Chrome | Herald departed; Grandma / Moonlit Rest appeared in card and notice |
+| Ledger reload | Passed in Chrome | Same Day 1 summary reopened |
+| Next-day deduction | Passed in Chrome | Day 2 deducted rent once, 48 → 43; another refresh retained day and balance |
+| Order/control spacing | Checked in Chrome | Order card did not overlap cabinet/tea buttons |
+| Runtime errors | None captured in final inspection | Not a performance or cross-device guarantee |
+| Natural expiry, partial pour, funnel, legacy/malformed session, modal/garden pauses | Automated UI lifecycle coverage | Not all repeated through Chrome in this fix session |
+
+Automated commands (from repository root):
+
+```sh
+node src/tools/verify.cjs
+node src/tools/verify-garden.cjs
+node src/tools/verify-bridge.cjs
+node src/tools/verify-presentation.cjs
+node src/tools/verify-quota.cjs
+node src/tools/verify-session.cjs
+python3 src/tools/verify-release.py
+```
+
+The suites test game state and mocked interfaces. A passing rebuild means source and packaged runtime match; it does not prove camera recognition, visual quality or enjoyment.
+
+## C. Wardrobe and D. online entry
+
+Red collar purchase charged 12 coins (71 → 59), wore it on the cat and persisted on refresh. Hat and scarf were present in the menu but were not both purchased/visually tested. Food/feeding is not implemented.
+
+The Pages entry redirected to `/Misery-Co./Start-Game.html`, loaded the HUD and showed the current order card at the workbench. No errors were captured during that short check. Full online playthrough and live-camera recognition remain unverified.
+
+## E. Participant playtest — team to conduct
+
+**Status: not performed / no result recorded.** The team will arrange and report it; assistant-run sessions above are not participant evidence.
+
+Record actual date, tester role (an anonymous participant ID is sufficient), device/browser, runtime commit, steps, observations, assistance given, problems and next action. Do not prefill a pass or a satisfaction score.
+
+Ask a person who did not build the game to:
+1. Start without coaching; explain ordinary sales versus warm orders.
+2. Make a warm product and explain why they would choose it.
+3. Make a wrong recipe and recover.
+4. Run out of one material and find a way to continue.
+5. Finish one day and explain quota, warmth and settlement.
+6. Reopen the game and verify progress.
+7. If using the camera feature, separately check permission, loading, gestures and camera shutdown.
+
+Not certified here: independent-player comprehension/enjoyment, live camera, mobile/touch, every harvest/drag route, every outfit, full performance review or a fresh post-fix three-day browser run.
+
+## Historical records
+
+<details>
+<summary>Earlier dated records — retained for provenance, superseded as current status</summary>
+
+The original sections below refer to their own dates and builds. Their old quota, packaging-drift and “pending browser” statements do not override the current evidence above.
+
+### Earlier quota-release record
 
 Current source: `src/`. Distribution: root `Start-Game.html`. Baseline: `262c905b78b96d170d63db8dc94b654d622d3dee` (after repository cleanup).
 
@@ -86,3 +193,6 @@ Executed in desktop Chrome against the published HTML at commit `16d4c11607c90df
 - Browser reload retained day 2, 53 coins and the restored inventory/quota display.
 
 This is a focused assistant-run browser smoke check, not an independent player session, a full three-minute timing test, a camera test or complete crafting-input coverage. Correct/wrong product quota exclusion and late-day reachability are covered by the automated state tests, not claimed as browser-played here.
+
+
+</details>
