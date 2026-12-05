@@ -174,6 +174,18 @@ This prototype is built and maintained by the SD5913 course-project team:
 
 Deployment and documentation upkeep: @kiki457-ai.
 
+The following are examples evidenced by repository commits, not a complete division of authorship. Commit ownership records implementation/integration work; uploading a reference image does not establish who originally drew it.
+
+| Team member | Work evidenced in this repository | Examples |
+| --- | --- | --- |
+| Yang Shuhan / [Baqidiguadacangshu](https://github.com/Baqidiguadacangshu) | Timer/save and workbench-order fixes; release/test documentation | [UI persistence and order fix](https://github.com/sd5913/Misery-Co./commit/e6780200d09736c6c40332142b420621746943e0), [current runtime release](https://github.com/sd5913/Misery-Co./commit/06eb99b5e7f97fb2324eb2c854e7c3db704ce8cf) |
+| Luo Yadan / [59Yadan](https://github.com/59Yadan) | Cat wardrobe and daily-economy interactions | [Wardrobe model/UI/tests](https://github.com/sd5913/Misery-Co./commit/8d3747ece4914f3035b3576b5f574f18119ff6cc), [carried tea and patience](https://github.com/sd5913/Misery-Co./commit/522f8739e9584d762f093892c6c70ccafc1fb019) |
+| Yan Xiyuan / [xy-art-web](https://github.com/xy-art-web) | Project concept/gameplay README and supplied character-reference integration | [Project description](https://github.com/sd5913/Misery-Co./commit/7555a88c750e342c26c13885bb624e6ff478cf41), [character-reference upload](https://github.com/sd5913/Misery-Co./commit/a1bfee26f58ba911dbebfd08a66a9e1aeae53a00) |
+| Tang Siqi / [kiki457-ai](https://github.com/kiki457-ai) | Audio integration, scene-based music and stirring sound | [Orchard music switching](https://github.com/sd5913/Misery-Co./commit/5a4825e0d6760ca4035ebbb7402ec12a31498448), [stirring sound](https://github.com/sd5913/Misery-Co./commit/650a60132bf9cf4f069782038c231651c6d5c989) |
+
+AI assistance remains disclosed below. Further design, artwork and testing contributions can be added with the team's actual evidence.
+
+
 📊 Track weekly task status, deadlines, and deliverables via the **[Team Scrum Board](https://github.com/orgs/sd5913/projects/30/views/1)**
 
 | Stage | Timeline | Core Deliverables |
@@ -186,5 +198,7 @@ Deployment and documentation upkeep: @kiki457-ai.
 ---
 
 ## 8. Concept art, credits and AI assistance
+
+The team reports sourcing music from Jianying (剪映) material selected as commercially usable. Exact track identities and item-specific permission for web-game/repository distribution remain to be confirmed; sound-effect sources are not yet individually recorded. See the [audio source register and verification notes](docs/CREDITS.md).
 
 The team directs the concept, supplied character references, visual choices, feedback and acceptance. HTML/CSS/JavaScript and visual iterations used generative AI assistance (ChatGPT/Gemini), as disclosed in the preserved original brief. The runtime uses MediaPipe for hand tracking; see [asset and dependency notes](docs/CREDITS.md). Tests run by an assistant are labeled automated and are not presented as participant testing.
