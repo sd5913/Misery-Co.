@@ -34,6 +34,7 @@ for n in ['icons.js','game.js','orchard.js','ui.js','motion.js','residents.js','
  if n=='garden-bridge.js':script='const FIELD_HTML='+json.dumps(field).replace('<','\\u003c')+';\n'+script
  html=html.replace(f'<script src="{n}"></script>','<script>'+script+'</script>')
 (out/'4-LATEST-Start-Game.html').write_text(html,encoding='utf-8')
+(root.parent/'Start-Game.html').write_text(html,encoding='utf-8')
 (out/'4-LATEST-Play-Guide.txt').write_text((root/'PLAY_GUIDE_EN.md').read_text(encoding='utf-8'),encoding='utf-8')
 with zipfile.ZipFile(out/'4-LATEST-Source.zip','w',zipfile.ZIP_DEFLATED) as z:
  for p in sorted(root.rglob('*')):
@@ -44,4 +45,4 @@ with zipfile.ZipFile(root.parent/'Misery-Co-English-Complete.zip','w',zipfile.ZI
  for p in out.iterdir():
   if p.is_file():z.write(p,out.name+'/'+p.name)
 with zipfile.ZipFile(root.parent/'Misery-Co-English-Complete.zip') as z:assert z.testzip() is None
-print('Packaged full game, guide, editable source and ZIP.')
+print('Packaged root Start-Game.html, matching dist HTML, guide, editable source and ZIP.')
