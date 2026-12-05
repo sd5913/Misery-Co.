@@ -45,5 +45,35 @@
     "State/mocked-interface checks and syntax validation are not a browser playtest",
     "Independent full-day participant test not performed",
     "Live camera and real-time pacing not certified"
-  ]
+  ],
+  "browser_smoke": {
+    "type": "Assistant-run desktop Chrome, not participant playtest",
+    "html_commit": "16d4c11607c90df7cd0fb112804fd0d5031ba2cb",
+    "ordinary_sale_progress": [
+      "0/2",
+      "1/2",
+      "2/2"
+    ],
+    "settlement": {
+      "income": 8,
+      "subsidy": 8,
+      "rent": 5,
+      "fine": 0,
+      "net": 11
+    },
+    "next_day": {
+      "day": 2,
+      "coins": 53,
+      "warmth": 62,
+      "bottles": 3,
+      "quotaSales": 0
+    },
+    "reload_preserved_progress": true,
+    "not_covered": [
+      "Independent player comprehension",
+      "Live camera",
+      "Full real-time day expiry",
+      "Full browser crafting flow"
+    ]
+  }
 }
