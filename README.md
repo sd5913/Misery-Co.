@@ -1,6 +1,8 @@
 # Misery & Co.
 
-**Current release: 5 December 2026 — ordinary-bottle quota fix.**
+**Current release: 5 December 2026 — timer persistence and workbench order fixes.**
+
+Reload preserves remaining business time, customer patience, partial crafting and the ledger. The workbench/cabinet now show the current order and notify customer departures. Cat rewards and quota rules are unchanged. [Fix details and test evidence](src/PLAYTEST_FIXES.md).
 > A Dark & Whimsical 2D Narrative Management Game  
 > **Course Project:** [SD5913 Group Project](https://canvas.polyu.edu.hk/courses/4750)  
 > **Repository:** [https://github.com/sd5913/Misery-Co.](https://github.com/sd5913/Misery-Co.)
@@ -119,10 +121,11 @@ node src/tools/verify-garden.cjs
 node src/tools/verify-bridge.cjs
 node src/tools/verify-presentation.cjs
 node src/tools/verify-quota.cjs
+node src/tools/verify-session.cjs
 python3 src/tools/verify-release.py
 ```
 
-For a deliberate rebuild after editing, run `python3 src/tools/package_complete.py`. It writes root `Start-Game.html` and identical `dist/4-LATEST-Start-Game.html`, a play guide and editable-source ZIP. `verify-release.py` compares the existing published HTML with a source rebuild; a mismatch must be reviewed before publication. Edit `src/`, then publish source and generated HTML together. [Current automated evidence](docs/publication-checks.json).
+For a deliberate rebuild after editing, run `python3 src/tools/package_complete.py`. It writes root `Start-Game.html` and identical `dist/4-LATEST-Start-Game.html`, a play guide and editable-source ZIP. `verify-release.py` compares the existing published HTML with a source rebuild; a mismatch must be reviewed before publication. Edit `src/`, then publish source and generated HTML together. [Earlier quota release checks](docs/publication-checks.json). [Current timer/order regression checks and observed Chrome results](src/PLAYTEST_FIXES.md).
 
 ## Current scope
 
@@ -145,7 +148,9 @@ This is a prototype, not a claim of a fully balanced final game. Automated tests
 3. **Visual UI Demo** — earlier icon-led UI and workbench refinements.
 4. **English integrated garden demo** — earlier English runtime UI, feather viewport correction and stable collection animation.
 5. **Daily economy update** — day clock, patience, subsidy/fines, rent, warmth purchases, tea, lantern night and wardrobe; included in the current download.
-6. **CURRENT — 5 December 2026 quota fix** — ordinary bottles complete the public quota, wrong gifts cannot; quota capped at daily supply. Source and standalone HTML are rebuilt and verified together.
+6. **5 December 2026 quota fix** — ordinary bottles complete the public quota, wrong gifts cannot; quota capped at daily supply. Source and standalone HTML are rebuilt and verified together.
+
+7. **CURRENT — 5 December 2026 playtest fixes** — reload preserves remaining day time, patience, scene and crafting presentation; ended days reopen their ledger, settlement runs once, and the workbench/cabinet show the active order and a customer-departure notice.
 
 Earlier iterations remain in [the pre-cleanup archive snapshot](https://github.com/sd5913/Misery-Co./tree/a1bfee26f58ba911dbebfd08a66a9e1aeae53a00/archive) and on the [demo/orchard-animation](https://github.com/sd5913/Misery-Co./tree/demo/orchard-animation) branch. Current source is in `src/`; the current playable file is `Start-Game.html`.
 
