@@ -196,6 +196,8 @@ All four members share discussion, asset selection, playtest feedback and iterat
 
 ## 8. Concept art, credits and AI assistance
 
+The [visual asset inventory](docs/CREDITS.md#visual-assets-and-ai-assistance) identifies the supplied alchemy/book artwork and character references, production backgrounds/atlases, code-drawn interface and cat clothing, and earlier game screenshots. It records verified crop/reuse relationships and distinguishes project-level AI disclosure from unavailable per-image generation or licence records.
+
 Background music now uses **Spooky Waltz** and **Sad Tune** from Aureolus_Omicron's *4 Music Box Tracks* (CC0). Click and stirring effects are generated without third-party recordings. The earlier audio of unconfirmed provenance has been replaced. See [audio sources, licence and processing details](docs/CREDITS.md).
 
 The team directs the concept, supplied character references, visual choices, feedback and acceptance. HTML/CSS/JavaScript and visual iterations used generative AI assistance (ChatGPT/Gemini), as disclosed in the preserved original brief. The runtime uses MediaPipe for hand tracking; see [asset and dependency notes](docs/CREDITS.md). Automated checks, assistant-operated browser sessions and author reports are labeled separately; none is presented as independent participant testing.

@@ -1,5 +1,9 @@
 # Development process
 
+## Visual source inventory — 6 December 2026
+
+Expanded [CREDITS.md](docs/CREDITS.md#visual-assets-and-ai-assistance) to map supplied references and project-production artwork to the current asset files. Local pixel comparisons verified 12 alchemy-atlas crops and the open recipe-book crop; garden image copies were byte-matched to their existing sources. The inventory separates character references from runtime atlases, records code-drawn icons/cat clothing and labels the earlier screenshots. The original brief's project-level ChatGPT/Gemini disclosure is retained without inventing per-image model versions or visual-asset licences. Missing original generation/creator/licence records remain stated explicitly. This documentation update changes no runtime files, gameplay or test outcomes; runtime remains `80abc37` (Iteration 09).
+
 ## Current delivery — 80abc37, 5 December 2026 — wardrobe motion fix
 
 Before the motion fix, assistant-operated Chrome checks found that hats and scarves stayed at the original sitting-pose position and floated away during Stretch. Hat purchase charged 38 → 18 coins; scarf purchase charged 18 → 2. The scarf and 2-coin balance survived reload. At 1366×768 all wardrobe actions fit in the viewport. At 1024×768 the wardrobe, workbench, cabinet and town had no observed blocked controls or out-of-viewport buttons; all six cabinet items were visible and the visible town images had no broken loads.
