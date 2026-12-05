@@ -12,11 +12,35 @@ The runtime is **timer persistence and workbench order fixes**, following the or
 | Different documents described different releases/check counts | Align README, feature table, test index, player/source guides and JSON to runtime 06eb99b | This is documentation-only; game code/build unchanged |
 | Automated/assistant checks do not establish player motivation | Leave participant test explicitly pending | Team will conduct the real-player test and record actual results |
 
-Current next actions:
-- Team: conduct the independent full-day playtest and decide the actual facilitator/tester; existing board assignments can be used or confirmed by the team.
-- Team: record genuine tutor feedback, participant observations and follow-up owners in the linked board/process record; no new feedback is invented here.
-- Developers: respond to reproducible findings and rerun affected checks.
-- Camera/device testing and asset-source confirmation remain separate pending work.
+## Tutor feedback and iteration summary
+
+The tutor's written [formative review in Issue #2](https://github.com/sd5913/Misery-Co./issues/2), dated **15 November 2026**, praised the tension between selling gloomy products and helping residents with warm products. It asked us to make the current demo easy to find, expose editable source, test the core choice with another player, and record decisions and follow-up owners. The tutor did not run the game during that review. The later entries below describe team development work, rather than additional tutor evaluations.
+
+| Date | Feedback or observed problem | Team response | Remaining follow-up |
+| --- | --- | --- | --- |
+| 15 November 2026 | The current playable version was unclear; source was difficult to inspect; the quota–warmth choice needed player evidence. | Use the review to prioritize a clear entry point, browsable source and a short full-day playtest. | Check whether a new player understands ordinary sales, warm products and their consequences. |
+| 26 November 2026 | Multiple versions caused confusion; the presentation needed English; the feather showed an extra fragment and the gathering character flickered. | Deliver the selected English preview with editable source; correct the feather crop and gathering animation. | Continue checking display and gathering behavior on actual devices. |
+| 28–30 November 2026 | The business loop lacked clear time pressure and end-of-day consequences. | Add the day clock, customer patience, rent, quota rewards and penalties, and uses for warmth. The quota was corrected again on 5 December, as recorded below. | Use participant feedback to judge pacing, difficulty and the value of the two product choices. |
+| 5 December 2026 | Refresh restored time; the workbench hid the current order; quota rules and release descriptions were inconsistent. | Persist timer and scene state, add an order reference, correct the ordinary-sales quota, and align the entry point and release documentation. | Collect participant observations before deciding on further gameplay changes. |
+
+### Validation status
+
+Automated checks and assistant browser sessions have examined crafting, sales, settlement and save/reload behavior. The earlier three-day assistant run found issues; the current fixes received focused regression checks, not a new complete three-day run. Detailed versions, observations and limitations remain in [TEST_RECORDS.md](docs/TEST_RECORDS.md).
+
+**Independent participant testing is still pending.** Live-camera gesture control also needs actual-device validation. Additional tutorial feedback and player results will be recorded when collected.
+
+### Agreed follow-up responsibilities
+
+These are the next responsibilities agreed by the team, rather than claims that these checks are already complete. The broader role summary remains in [README.md](README.md#7-team-collaboration).
+
+| Team member | Next responsibility |
+| --- | --- |
+| Yang Shuhan | Collect playtest issues and follow up on operation flow and interaction fixes. |
+| Luo Yadan | Check whether quotas, coins, warmth and rewards create understandable choices and reasonable pacing. |
+| Yan Xiyuan | Review visual guidance, icons and short prompts for clarity and consistency. |
+| Tang Siqi | Check audio, startup instructions and presentation files; help organize test results. |
+
+All four members will discuss the findings and prioritize problems that prevent normal play. The team will identify the actual participant-test facilitator and tester, record the tested version and observations, and rerun affected checks after fixes. Asset-source confirmation remains a separate follow-up task.
 
 The sections below preserve earlier dates and decisions. Their references to a deliveries-only quota, an unmatched build or pending browser work describe earlier versions.
 
