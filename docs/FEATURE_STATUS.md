@@ -1,8 +1,8 @@
-# Feature status — 5 December 2026 — CC0 audio refresh
+# Feature status — 5 December 2026 — wardrobe motion fix (Iteration 09)
 
-Runtime source/build: [`45aec5b`](https://github.com/sd5913/Misery-Co./commit/45aec5b63bbd166eec8a5810678bc3042cce2a9c), with unchanged gameplay from [`06eb99b`](https://github.com/sd5913/Misery-Co./commit/06eb99b5e7f97fb2324eb2c854e7c3db704ce8cf); editable files in [src/](../src/), playable file [Start-Game.html](../Start-Game.html), [online entry](https://sd5913.github.io/Misery-Co./). Later documentation-only commits retain this runtime identifier.
+Runtime source/build: [`80abc37`](https://github.com/sd5913/Misery-Co./commit/80abc37a46546cc6f20e2c557cf92977f6610644). Outfit motion is corrected; purchase/wear/save rules, PNG artwork, audio and camera code are unchanged. Audio remains [`45aec5b`](https://github.com/sd5913/Misery-Co./commit/45aec5b63bbd166eec8a5810678bc3042cce2a9c), with timer/order behavior from [`06eb99b`](https://github.com/sd5913/Misery-Co./commit/06eb99b5e7f97fb2324eb2c854e7c3db704ce8cf); editable files in [src/](../src/), playable file [Start-Game.html](../Start-Game.html), [online entry](https://sd5913.github.io/Misery-Co./). Later documentation-only commits retain this runtime identifier.
 
-Evidence types are separate: automated state/mock tests, assistant-operated Chrome checks, and independent participant playtests. The team will conduct the participant test; no participant result is claimed. See [test record](TEST_RECORDS.md), [machine-readable checks](publication-checks.json) and [release/fix notes](../src/PLAYTEST_FIXES.md).
+Evidence types are separate: automated state/mock tests, assistant-operated Chrome checks, author reports and independent participant playtests. The team will conduct the independent full-day participant test; no participant result is claimed. See [test record](TEST_RECORDS.md), [machine-readable checks](publication-checks.json) and [release/fix notes](../src/PLAYTEST_FIXES.md).
 
 | Feature | Current implementation | Actual evidence and remaining work |
 | --- | --- | --- |
@@ -23,13 +23,14 @@ Evidence types are separate: automated state/mock tests, assistant-operated Chro
 | Collector flicker correction | Implemented | Discrete cells and stable collecting pose pass mocked animation checks; dedicated frame-by-frame browser/performance review remains pending |
 | Feather fragment correction | Implemented | SVG viewport/state checks pass; author accepted earlier preview. No new exhaustive crop review claimed |
 | Cat clicks | Implemented | Assistant observed a response; every pose/transition has not been independently reviewed |
-| Cat wardrobe | Implemented | Collar 12, hat 20, scarf 16 coins. Chrome collar purchase deducted 71 → 59, appeared on cat and survived refresh; hat/scarf visual checks pending |
+| Cat wardrobe | Motion fix; focused Chrome regression passed | Collar 12, hat 20, scarf 16 coins. Post-fix hat/scarf Yawn, Stretch and Nuzzle aligned in observed screenshots; sampled layer frames/opacity targets and computed transforms/origins matched. Free scarf wear/remove/rewear kept 5 coins; scarf scene return and separate scarf/hat reloads retained the outfit and two layers. All 20 frames have VM coverage; Chrome did not sample every frame |
+| Desktop interface layout | Focused Chrome checks | Before the fix, at 1366×768 all wardrobe actions fit; at 1024×768 wardrobe/workbench/cabinet/town had no observed blocked controls or out-of-viewport buttons, all six cabinet items were visible and visible town images had zero broken loads. Current build recheck at 1024×768 found all wardrobe buttons inside the viewport and the full shop visible. No broad responsive guarantee |
 | Cat food / feeding | Not implemented | No food exchange or feeding action in current menu/model |
 | Six-bed gesture garden / inventory bridge | Implemented | State and mocked bridge checks cover deposits, duplicates and overflow. Browser demo reached growth/harvest and did not add real stock |
-| Live camera hand tracking | Implemented, device-dependent | Not verified in these sessions; team must check camera/model loading, recognition and shutdown on their device |
+| Live camera hand tracking | Implemented; author-reported check passed | The project author reports camera and gesture controls working without issues. Device, browser, exact build and individual actions were not specified. Not independently reproduced by the assistant or certified across devices |
 | Music and sound controls | Implemented; audio replaced | Two documented CC0 music-box tracks and procedural click/stir effects. Four MP3s decode, with no clipped samples; packaged audio matches source. Published Chrome verified shop/orchard switching, mute, saved settings and stirring playback/stop. Broad device/listening review is not certified |
 | English runtime | Implemented | Runtime text scan passes; supplied illustrated assets retained |
-| Source/build match | Verified for current runtime | Six Node suites and source rebuild comparison pass; playable blob SHA recorded in JSON |
+| Source/build match | Verified for current runtime | Seven Node suites, including `verify-cat-outfits.cjs`, and source rebuild comparison pass; playable blob SHA recorded in JSON |
 | Online entry | Available | Pages redirected to Start-Game.html, loaded HUD and current order card in Chrome; no full online-route/camera claim |
 | Quota/warmth choice understood by a new player | Pending team participant test | Assistant checks cannot establish motivation, comprehension or enjoyment |
 | Campaign, endings, weekly suspicion/enforcement | Not implemented | Remain concept scope; not required additions from the teacher feedback |

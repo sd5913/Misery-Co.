@@ -1,6 +1,14 @@
 # Development process
 
-## Current delivery — 45aec5b, 5 December 2026 — audio refresh
+## Current delivery — 80abc37, 5 December 2026 — wardrobe motion fix
+
+Before the motion fix, assistant-operated Chrome checks found that hats and scarves stayed at the original sitting-pose position and floated away during Stretch. Hat purchase charged 38 → 18 coins; scarf purchase charged 18 → 2. The scarf and 2-coin balance survived reload. At 1366×768 all wardrobe actions fit in the viewport. At 1024×768 the wardrobe, workbench, cabinet and town had no observed blocked controls or out-of-viewport buttons; all six cabinet items were visible and the visible town images had no broken loads.
+
+Iteration 09 changes the outfit renderer to use 20-frame head/neck anchors, two layers that crossfade with the cat and the same pivot for Nuzzle. Purchase, wear and save logic, original PNG artwork, audio and camera code are unchanged. Runtime: [`80abc37`](https://github.com/sd5913/Misery-Co./commit/80abc37a46546cc6f20e2c557cf92977f6610644). Seven Node suites, including `verify-cat-outfits.cjs`, and `verify-release.py` passed.
+
+Post-fix assistant-operated Chrome checks passed for both outfits during Yawn, Stretch and Nuzzle: screenshots showed the hat following the head, scarf following the neck and both rotating with Nuzzle. Sampled layer frames/opacity targets and computed transforms/origins matched the cat. Free scarf wear/remove/rewear kept 5 coins; scene return and separate scarf/hat reloads retained the outfit and two layers. All wardrobe buttons fit at 1024×768, the full shop interface was visible and final console inspection captured no error entries. Day 3 also expired naturally to its ledger and Start day continued to Day 4. This was a focused regression, not a new three-day pass or independent participant test; browser sampling did not cover every animation frame. [Wardrobe/layout record](docs/TEST_RECORDS.md#g-wardrobe-and-layout--5-december-2026).
+
+## Earlier audio delivery — 45aec5b, 5 December 2026
 
 The team could not recover reliable identities and permissions for the earlier audio and requested replacements matching the rainy dark-fairytale setting. We selected two music-box loops by Aureolus_Omicron under CC0: *Spooky Waltz* for the shop/workbench/town and *Sad Tune* for the orchard. Short click and liquid-stir effects were synthesized with Codex assistance, without third-party samples. [Sources and licence](docs/CREDITS.md).
 
@@ -33,7 +41,7 @@ The tutor's written [formative review in Issue #2](https://github.com/sd5913/Mis
 
 Automated checks and assistant browser sessions have examined crafting, sales, settlement and save/reload behavior. The earlier three-day assistant run found issues; the current fixes received focused regression checks, not a new complete three-day run. Detailed versions, observations and limitations remain in [TEST_RECORDS.md](docs/TEST_RECORDS.md).
 
-**Independent participant testing is still pending.** Live-camera gesture control also needs actual-device validation. Additional tutorial feedback and player results will be recorded when collected.
+The project author reports that camera and gesture controls worked without issues in their check. The device, browser, exact build and individual actions were not specified; this is author-reported evidence, separate from assistant-operated Chrome checks. **Independent full-day participant testing is still pending.** Additional tutorial feedback and player results will be recorded when collected.
 
 ### Agreed follow-up responsibilities
 

@@ -1,6 +1,6 @@
 # Misery & Co. — English Garden Edition
 
-Current runtime: **5 December 2026 — CC0 soundtrack and procedural sound effects**, [`45aec5b`](https://github.com/sd5913/Misery-Co./commit/45aec5b63bbd166eec8a5810678bc3042cce2a9c). Gameplay and controls retain the timer/order fixes from [`06eb99b`](https://github.com/sd5913/Misery-Co./commit/06eb99b5e7f97fb2324eb2c854e7c3db704ce8cf). [Play online](https://sd5913.github.io/Misery-Co./) · [Current test scope](../docs/TEST_RECORDS.md).
+Current runtime: **Iteration 9 — 5 December 2026 — wardrobe motion fix**, [`80abc37`](https://github.com/sd5913/Misery-Co./commit/80abc37a46546cc6f20e2c557cf92977f6610644). The hat and scarf follow the cat's animation; purchase, wear and save rules are unchanged. Iteration 8's [CC0 audio refresh](https://github.com/sd5913/Misery-Co./commit/45aec5b63bbd166eec8a5810678bc3042cce2a9c) and the [timer/order fixes](https://github.com/sd5913/Misery-Co./commit/06eb99b5e7f97fb2324eb2c854e7c3db704ce8cf) are retained. [Play online](https://sd5913.github.io/Misery-Co./) · [Current test scope](../docs/TEST_RECORDS.md).
 
 Open `Start-Game.html` in desktop Chrome. It contains the game code, styles and artwork; the camera model/engine still need a network connection. Camera video is processed locally.
 
@@ -48,7 +48,7 @@ The **✿** entry in town, orchard or cabinet opens the six-bed garden. Enable t
 
 Refreshing keeps the remaining business time, customer patience, scene, partial crafting and finished/failed bottle appearance. Reload stops the active hold gesture; continue from saved progress. Keep the same browser and origin: Pages, another host and a downloaded file do not share the same browser save. Older saves without session timing keep their inventory but initialize timing once when migrated.
 
-Cat food/feeding is not implemented. The three clothing purchases are the current cat rewards. Independent-player and camera tests remain for the team to perform.
+Cat food/feeding is not implemented. The three clothing purchases are the current cat rewards. Post-fix assistant-operated Chrome checks covered hat/scarf motion, scarf wear/take-off without another charge and scene persistence, and reload persistence for both outfits; no floating was observed in the sampled views. The project author separately reports that camera and gesture controls worked without issues in their check; device, browser and exact tested build were not specified. An independent full-day participant test remains pending.
 
 ## Earlier revision notes
 
@@ -64,4 +64,8 @@ Still not implemented: a narrative campaign, weekly suspicion or shop-closure ru
 **5 December 2026 — earlier quota correction.** Ordinary-bottle quota restored and capped at daily supply; warm and wrong gifts never count toward that quota. Root Start-Game.html is regenerated from current source. Existing inventory, coins, warmth and garden saves are retained; ordinary sales in an existing day are inferred from the remaining daily bottles.
 
 
-**5 December 2026 — current timer/order release.** Saved day time/patience, partial work and ledger state; persistent current-order card and customer-change notice. Quota, recipes, income and cat reward rules are unchanged. See [release details](PLAYTEST_FIXES.md) and the [shared test record](../docs/TEST_RECORDS.md).
+**5 December 2026 — earlier timer/order release.** Saved day time/patience, partial work and ledger state; persistent current-order card and customer-change notice. Quota, recipes, income and cat reward rules are unchanged.
+
+**Iteration 8 — 5 December 2026 — earlier audio refresh.** Replaced unidentified audio with two documented CC0 music-box tracks and procedural click/stir effects.
+
+**Iteration 9 — 5 December 2026 — current wardrobe motion fix.** Corrected hat/scarf placement as the cat stretches and nuzzles. Existing purchases, save data, artwork, sound and camera code are retained. Focused post-fix Chrome checks passed for the observed motion, wardrobe controls and persistence; this was not exhaustive frame or device testing. See [release details](PLAYTEST_FIXES.md) and the [shared test record](../docs/TEST_RECORDS.md).

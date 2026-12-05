@@ -1,6 +1,34 @@
 # Playtest fixes — 5 December 2026
 
-These gameplay fixes were introduced in [`06eb99b`](https://github.com/sd5913/Misery-Co./commit/06eb99b5e7f97fb2324eb2c854e7c3db704ce8cf). The current audio/build refresh is [`45aec5b`](https://github.com/sd5913/Misery-Co./commit/45aec5b63bbd166eec8a5810678bc3042cce2a9c); gameplay code and sound controls are unchanged. [Play online](https://sd5913.github.io/Misery-Co./) · [Canonical test/version index](../docs/TEST_RECORDS.md) · [Feature status](../docs/FEATURE_STATUS.md). The observations below belong to the timer/order fix session; they are not a new playthrough of the audio refresh.
+Current runtime: **Iteration 9 — wardrobe motion fix**, [`80abc37`](https://github.com/sd5913/Misery-Co./commit/80abc37a46546cc6f20e2c557cf92977f6610644). [Play online](https://sd5913.github.io/Misery-Co./) · [Canonical test/version index](../docs/TEST_RECORDS.md) · [Feature status](../docs/FEATURE_STATUS.md).
+
+## Current wardrobe fix
+
+The hat and scarf previously stayed at their sitting-pose coordinates and floated away from the cat during Stretch. They now use head/neck anchors for all 20 frames, with two outfit layers crossfading in sync with the cat and the same pivot during nuzzle. Purchase, wear and save logic, original PNGs, audio and camera code are unchanged. Iteration 8's [audio refresh](https://github.com/sd5913/Misery-Co./commit/45aec5b63bbd166eec8a5810678bc3042cce2a9c) is retained.
+
+### G — wardrobe and layout evidence
+
+These assistant-operated Chrome observations were made **before the motion fix**:
+
+- Buying the hat deducted 38 → 18 coins; buying the scarf deducted 18 → 2. The scarf remained worn after refresh, with 2 coins retained. Both outfits were misaligned during Stretch.
+- At 1366 × 768, all wardrobe-dialog actions were within the viewport.
+- At 1024 × 768, no obstruction or out-of-viewport buttons were observed in the wardrobe, workbench, cabinet or town. Six cabinet materials were visible; none of the town's visible images was broken.
+
+Post-fix assistant-operated Chrome checks used runtime `80abc37`:
+
+- Triggered Yawn, Stretch and Nuzzle with each of the hat and scarf. Screenshots showed the hat following the head and the scarf following the neck, with no floating observed during Stretch; both rotated with the cat during Nuzzle.
+- Samples of both cat/outfit layer pairs matched their frame indices and opacity targets. Computed transforms and transform origins matched as well. Browser sampling was not exhaustive across all frames; all 20 frame anchors have automated VM coverage.
+- On Day 4 with 5 coins, the owned scarf could be worn, taken off and worn again without a charge; the displayed outfit changed scarf → none → scarf. The scarf survived Craft → Shop and reload, with both outfit layers present. Switching to the owned hat and reloading also retained the hat and two layers. The wardrobe still showed 5 coins, the hat as worn and the scarf as owned.
+- At 1024 × 768, every wardrobe button was inside the viewport and the full shop was visible. No error-level console entries were captured at final inspection.
+- Day 3 reached zero naturally, opened the ledger and continued through Start day to Day 4. This was not a new complete three-day run.
+
+All seven Node suites, including `node src/tools/verify-cat-outfits.cjs` from the repository root, and `python3 src/tools/verify-release.py` passed for this runtime. Automated behavior checks and the focused Chrome observations are separate evidence; they do not certify every animation frame, device or interaction route.
+
+The project author separately reports camera and gesture controls working without issues. Device, browser, exact tested build and individual actions were not specified. This report is not an assistant camera check or an independent full-day participant playtest; that participant session remains pending.
+
+## Earlier timer/order fixes — 06eb99b
+
+The gameplay fixes below were introduced in [`06eb99b`](https://github.com/sd5913/Misery-Co./commit/06eb99b5e7f97fb2324eb2c854e7c3db704ce8cf). Their Chrome observations belong to that earlier session, rather than a new playthrough of Iteration 9.
 
 This release follows the quota build tested from main commit `1f0c1cd9184e45859e4734572022eb1a983d31c8`. The reward design, recipes, income and quota rules are unchanged.
 

@@ -1,6 +1,6 @@
-# Tests — current audio refresh, 5 December 2026
+# Tests — current wardrobe motion fix, 5 December 2026
 
-Current runtime: [`45aec5b`](https://github.com/sd5913/Misery-Co./commit/45aec5b63bbd166eec8a5810678bc3042cce2a9c). Audio and standalone packaging are updated; gameplay is unchanged from [`06eb99b`](https://github.com/sd5913/Misery-Co./commit/06eb99b5e7f97fb2324eb2c854e7c3db704ce8cf). Source: [src/](../src/); build: [Start-Game.html](../Start-Game.html); [play online](https://sd5913.github.io/Misery-Co./). Documentation-only updates do not change this runtime identifier.
+Current runtime: [`80abc37`](https://github.com/sd5913/Misery-Co./commit/80abc37a46546cc6f20e2c557cf92977f6610644), Iteration 09. Outfit motion is corrected; purchase/wear/save rules, PNG artwork, audio and camera code are unchanged. Audio remains [`45aec5b`](https://github.com/sd5913/Misery-Co./commit/45aec5b63bbd166eec8a5810678bc3042cce2a9c), with timer/order behavior from [`06eb99b`](https://github.com/sd5913/Misery-Co./commit/06eb99b5e7f97fb2324eb2c854e7c3db704ce8cf). Source: [src/](../src/); build: [Start-Game.html](../Start-Game.html); [play online](https://sd5913.github.io/Misery-Co./). Documentation-only updates do not change this runtime identifier.
 
 ## Evidence index
 
@@ -8,12 +8,14 @@ Current runtime: [`45aec5b`](https://github.com/sd5913/Misery-Co./commit/45aec5b
 | --- | --- | --- | --- |
 | A — three game days | `1f0c1cd9184e45859e4734572022eb1a983d31c8` (before timer/order fix) | Assistant-operated desktop Chrome, actual visible controls | Connected recipes, failure/recovery, gathering, deliveries and three settlements; exposed reload clock reset and missing workbench order |
 | B — fix regression | `06eb99b` timer/order release; gameplay unchanged in the audio refresh | Six Node suites + rebuild comparison; focused assistant-operated Chrome | Saved time/patience, partial stirring, finished bottle, order change, ledger reload and one-time settlement |
-| C — cat wardrobe | Same pre-fix runtime as A; wardrobe code unchanged in current release | Assistant-operated desktop Chrome | Red collar purchase, visible wear and saved ownership; not all outfits |
+| C — earlier cat wardrobe | Same pre-timer-fix runtime as A; before the wardrobe motion fix | Assistant-operated desktop Chrome | Red collar purchase, visible wear and saved ownership; not all outfits in that session |
 | D — online entry | Timer/order Pages build, observed 5 December before the audio refresh | Assistant-operated desktop Chrome | Public entry loaded and current workbench order card appeared; entry check, not a full online route |
 | F — audio refresh | `45aec5b` | MP3 decoding/peak inspection, six Node suites, rebuilt-file comparison and assistant-operated published Chrome | Four replacements decode; source/package match; shop/orchard switching, mute, saved settings and stir start/stop observed. Does not establish subjective quality or cross-device playback |
+| G — wardrobe/layout | Pre-fix observations and post-fix `80abc37` regression | Assistant-operated desktop Chrome; seven Node suites and release comparison | Hat/scarf motion, free wear/remove/rewear, scene return, reload and 1024×768 layout passed focused checks; browser animation samples are not exhaustive |
+| H — author camera/gesture report | Exact tested build not specified | Project author's report | Author reports camera and gesture controls working without issues; no device/browser or per-action detail supplied |
 | E — independent player session | To be selected by team | **Not performed / no result recorded** | Team will test comprehension, motivation and unaided failure recovery |
 
-A and B are different sessions/versions: the three-day run must not be presented as a new three-day pass after the fix. No camera success, participant identity, satisfaction score or tutor meeting is invented.
+A and B are different sessions/versions: the three-day run must not be presented as a new three-day pass after the fix. Camera evidence is attributed separately to the project author. No participant identity, satisfaction score or tutor meeting is invented.
 
 ## A. Three-day browser run — before fix
 
@@ -45,7 +47,7 @@ Observed:
 
 Tool interaction overhead contributed to elapsed crafting time. This does not establish timeout frequency for ordinary players.
 
-## B. Current fix regression
+## B. Timer/order fix regression — 06eb99b
 
 Detailed observed steps and fix scope: [PLAYTEST_FIXES.md](../src/PLAYTEST_FIXES.md). Machine-readable results: [publication-checks.json](publication-checks.json).
 
@@ -62,7 +64,7 @@ Detailed observed steps and fix scope: [PLAYTEST_FIXES.md](../src/PLAYTEST_FIXES
 | Runtime errors | None captured in final inspection | Not a performance or cross-device guarantee |
 | Natural expiry, partial pour, funnel, legacy/malformed session, modal/garden pauses | Automated UI lifecycle coverage | Not all repeated through Chrome in this fix session |
 
-Automated commands (from repository root):
+Automated commands used for the timer/order baseline (six suites, from repository root; the current release adds the outfit suite in G):
 
 ```sh
 node src/tools/verify.cjs
@@ -78,9 +80,9 @@ The suites test game state and mocked interfaces. A passing rebuild means source
 
 ## C. Wardrobe and D. online entry
 
-Red collar purchase charged 12 coins (71 → 59), wore it on the cat and persisted on refresh. Hat and scarf were present in the menu but were not both purchased/visually tested. Food/feeding is not implemented.
+Red collar purchase charged 12 coins (71 → 59), wore it on the cat and persisted on refresh. Hat and scarf were present in the menu but were not both purchased/visually tested in that earlier session; later observations are in G. Food/feeding is not implemented.
 
-The Pages entry redirected to `/Misery-Co./Start-Game.html`, loaded the HUD and showed the current order card at the workbench. No errors were captured during that short check. Full online playthrough and live-camera recognition remain unverified.
+The Pages entry redirected to `/Misery-Co./Start-Game.html`, loaded the HUD and showed the current order card at the workbench. No errors were captured during that short check. That entry session did not verify a full online playthrough or live-camera recognition; the author's separate camera report is in H.
 
 ## Audio refresh — 5 December 2026
 
@@ -105,6 +107,58 @@ Published desktop Chrome checks on 5 December (audio runtime `45aec5b`):
 
 Six existing Node suites and `verify-release.py` passed again. Embedded MP3 data matches all four source files exactly. The gameplay JavaScript, audio controls and main source HTML were compared with the previous main snapshot and are unchanged. No independent-player or live-camera result is added by this update.
 
+## G. Wardrobe and layout — 5 December 2026
+
+### Before the motion fix — assistant-operated desktop Chrome
+
+| Check | Observed result |
+| --- | --- |
+| Hat purchase | 38 → 18 coins; hat could be worn |
+| Scarf purchase | 18 → 2 coins; scarf could be worn |
+| Scarf reload | Scarf remained worn and balance remained 2 coins |
+| Stretch motion | Both hat and scarf stayed at the original sitting-pose position and became misaligned |
+| Wardrobe at 1366×768 | All wardrobe operations were within the viewport |
+| Layout at 1024×768 | No observed blocked controls or out-of-viewport buttons in wardrobe, workbench, cabinet and town; all six cabinet items were visible; zero broken visible town images |
+
+### Current motion fix — 80abc37
+
+Iteration 09 uses 20-frame head/neck anchors, two outfit layers that crossfade with the cat and the same pivot for Nuzzle. Existing purchase/wear/save logic, original PNG artwork, audio and camera code are unchanged.
+
+Seven Node suites and the source/build comparison passed:
+
+```sh
+node src/tools/verify.cjs
+node src/tools/verify-garden.cjs
+node src/tools/verify-bridge.cjs
+node src/tools/verify-presentation.cjs
+node src/tools/verify-quota.cjs
+node src/tools/verify-session.cjs
+node src/tools/verify-cat-outfits.cjs
+python3 src/tools/verify-release.py
+```
+
+`verify-cat-outfits.cjs` checks outfit behavior in mocked interfaces, including all 20 anchor frames. It does not establish browser geometry or visual appearance by itself.
+
+### Post-fix regression — assistant-operated desktop Chrome, 80abc37
+
+| Check | Observed result |
+| --- | --- |
+| Hat and scarf reactions | Each outfit was checked during Yawn, Stretch and Nuzzle. Screenshots showed no floating during Stretch: the hat followed the head and scarf followed the neck. Outfits rotated with the cat during Nuzzle |
+| Layer synchronization | Both sampled cat/outfit layer pairs had matching `dataset.frame` and `style.opacity` targets. Browser-computed `transform` and `transformOrigin` matched |
+| Free owned-outfit controls | On Day 4 with 5 coins, Wear scarf → Take off → Rewear kept the balance at 5 and changed the outfit class scarf → empty → scarf |
+| Scene return | Scarf remained worn after Craft → Shop |
+| Scarf reload | Scarf class remained and the outfit layer count was 2 |
+| Hat reload | After switching to the hat and refreshing, `outfit-hat` remained with 2 layers. Wardrobe showed 5 coins, hat wearing and scarf owned |
+| Current layout at 1024×768 | Every wardrobe button was inside the viewport; a full-shop screenshot showed the interface visible. The viewport was reset after inspection |
+| Day transition | Day 3 naturally reached zero and opened the ledger; Start day continued to Day 4 |
+| Console | Final error-level console inspection returned no entries (`[]`) |
+
+**Focused post-fix browser regression: passed for the observations above.** Chrome sampled reactions and layer states, not every animation frame; all 20 frames have VM coverage. Reduced-motion behavior, every transition, broad responsive/device support and an independent participant's understanding remain outside this pass. The observed Day 3 transition is not a new complete three-day browser run.
+
+## H. Project-author camera/gesture report
+
+The project author reports that camera and gesture controls worked without issues in their check. The device, browser, exact tested build and individual actions were not specified. This is author-reported evidence, separate from assistant-operated checks and the pending independent full-day participant test. It does not certify every gesture, shutdown path or device.
+
 ## E. Participant playtest — team to conduct
 
 **Status: not performed / no result recorded.** The team will arrange and report it; assistant-run sessions above are not participant evidence.
@@ -120,7 +174,7 @@ Ask a person who did not build the game to:
 6. Reopen the game and verify progress.
 7. If using the camera feature, separately check permission, loading, gestures and camera shutdown.
 
-Not certified here: independent-player comprehension/enjoyment, live camera, mobile/touch, every harvest/drag route, every outfit, full performance review or a fresh post-fix three-day browser run.
+Not certified here: independent-player comprehension/enjoyment, assistant reproduction or broad-device certification of live camera, mobile/touch, every harvest/drag route, all outfit animation transitions, full performance review or a fresh post-fix three-day browser run. The author's camera report is recorded in H; the scope of the focused post-fix outfit browser pass is recorded in G.
 
 ## Historical records
 

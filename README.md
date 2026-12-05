@@ -2,9 +2,9 @@
 
 **[▶ Play online — desktop Chrome](https://sd5913.github.io/Misery-Co./)** · [Source code — for developers](src/)
 
-**Current release: 5 December 2026 — CC0 music-box soundtrack and original sound effects.**
+**Current release: 5 December 2026 — wardrobe motion fix (Iteration 09).**
 
-Runtime release: [`45aec5b`](https://github.com/sd5913/Misery-Co./commit/45aec5b63bbd166eec8a5810678bc3042cce2a9c). The audio and standalone build are updated; gameplay and sound controls retain the timer/order fixes from [`06eb99b`](https://github.com/sd5913/Misery-Co./commit/06eb99b5e7f97fb2324eb2c854e7c3db704ce8cf). Later documentation-only commits do not create a new runtime version. [Current test record](docs/TEST_RECORDS.md) · [Feature status](docs/FEATURE_STATUS.md).
+Runtime release: [`80abc37`](https://github.com/sd5913/Misery-Co./commit/80abc37a46546cc6f20e2c557cf92977f6610644). Hat and scarf rendering now follows the cat's animation; purchase/wear/save rules and the original PNGs are retained. Audio remains the CC0 refresh from [`45aec5b`](https://github.com/sd5913/Misery-Co./commit/45aec5b63bbd166eec8a5810678bc3042cce2a9c), with timer/order behavior from [`06eb99b`](https://github.com/sd5913/Misery-Co./commit/06eb99b5e7f97fb2324eb2c854e7c3db704ce8cf). Later documentation-only commits do not create a new runtime version. [Current test record](docs/TEST_RECORDS.md) · [Feature status](docs/FEATURE_STATUS.md).
 
 Reload preserves remaining business time, customer patience, partial crafting and the ledger. The workbench/cabinet now show the current order and notify customer departures. Cat rewards and quota rules are unchanged. [Fix details and test evidence](src/PLAYTEST_FIXES.md).
 > A Dark & Whimsical 2D Narrative Management Game  
@@ -129,6 +129,7 @@ node src/tools/verify-bridge.cjs
 node src/tools/verify-presentation.cjs
 node src/tools/verify-quota.cjs
 node src/tools/verify-session.cjs
+node src/tools/verify-cat-outfits.cjs
 python3 src/tools/verify-release.py
 ```
 
@@ -144,13 +145,15 @@ The current release includes the daily economy introduced on 30 November, the or
 * **Customer patience** with a 50-second base and a conditional lantern bonus, shown in the top bar as a face plus a percentage. Happy (100–60%), flat (59–30%) and angry (29–0%); a customer who waits too long walks out and the next one steps up. Delivering while the face is happy pays 2 extra coins.
 * **An ordinary-bottle quota:** sell 2 bottles on days 1–4, then 3 per day. Three bottles restock each morning. Each sale pays 4 coins and one quota credit. Meeting the quota pays an 8-coin subsidy; missing it costs 6, or 10 after a consecutive missed day, with no fine on day one. Warm deliveries and wrong gifts do not count toward the public quota.
 * **Daily rent** of 5 coins, and **warmth** as a spendable currency that fades by 3 each morning: buy tea (10) to raise the current customer's patience by 30%, cover the rent (20), or light the lanterns (15) for a festive town and 10 extra seconds of patience the following day.
-* **A cat wardrobe** in the top bar selling three outfits for coins. Red-collar purchase, wear and reload persistence were checked in Chrome; hat/scarf visual checks remain pending. Cat food/feeding is not implemented.
+* **A cat wardrobe** in the top bar selling three outfits for coins. Chrome checks found and reproduced hat/scarf misalignment during Stretch. The current fix follows 20-frame head/neck anchors, crossfades two outfit layers with the cat and shares its Nuzzle pivot. Post-fix Chrome checks covered both outfits during Yawn/Stretch/Nuzzle; free scarf wear/remove/rewear and scene return passed, and both outfits survived reload. Seven Node suites and the release comparison pass; browser observations cover sampled animation states, not every frame. Cat food/feeding is not implemented.
 
 This is a prototype, not a claim of a fully balanced final game. Automated tests exercise state and mocked interfaces; they do not establish visual quality, camera reliability, balance or first-time player understanding. In particular the ordinary-sales versus warm-products loop still needs an independent full-day playtest and balance review. See the linked status and test records.
 
+The project author reports that camera and gesture controls worked without issues in their check. The device, browser, exact build and individual actions were not specified. This author report is separate from assistant-operated Chrome checks and the pending independent full-day participant test. Focused desktop layout checks at 1366×768 and 1024×768 found no observed blocked controls in the inspected views. The current build was rechecked at 1024×768: all wardrobe buttons were inside the viewport and the full shop interface was visible. These observations do not certify every device or screen size.
+
 ## Iteration order
 
-Runtime release 8 is the current playable/source version; the test record identifies which older release each observation used.
+Runtime release 9 is the current playable/source version; the test record identifies which older release each observation used.
 
 1. **Orchard Demo** — earlier gathering prototype.
 2. **Residents and Cat Demo** — earlier residents and cat interactions.
@@ -160,7 +163,8 @@ Runtime release 8 is the current playable/source version; the test record identi
 6. **5 December 2026 quota fix** — ordinary bottles complete the public quota, wrong gifts cannot; quota capped at daily supply. Source and standalone HTML are rebuilt and verified together.
 7. **5 December 2026 playtest fixes** — reload preserves remaining day time, patience, scene and crafting presentation; ended days reopen their ledger, settlement runs once, and the workbench/cabinet show the active order and a customer-departure notice.
 
-8. **CURRENT — 5 December 2026 audio refresh** — replace unidentified music with two CC0 music-box loops and replace click/stir effects with procedural audio. Source and standalone HTML contain the same new files; controls, saves and gameplay are unchanged.
+8. **5 December 2026 audio refresh** — replace unidentified music with two CC0 music-box loops and replace click/stir effects with procedural audio. Source and standalone HTML contain the same new files; controls, saves and gameplay are unchanged.
+9. **CURRENT — 5 December 2026 wardrobe motion fix** — anchor hats/scarves to the cat's animation frames and synchronize crossfades and Nuzzle motion. Purchase/wear/save rules, PNG artwork, audio and camera code are unchanged. Automated checks and focused post-fix Chrome regression pass; observations and limits are recorded in the test record.
 
 Earlier iterations remain in [the pre-cleanup archive snapshot](https://github.com/sd5913/Misery-Co./tree/a1bfee26f58ba911dbebfd08a66a9e1aeae53a00/archive) and on the [demo/orchard-animation](https://github.com/sd5913/Misery-Co./tree/demo/orchard-animation) branch. Current source is in `src/`; the current playable file is `Start-Game.html`.
 
@@ -194,4 +198,4 @@ All four members share discussion, asset selection, playtest feedback and iterat
 
 Background music now uses **Spooky Waltz** and **Sad Tune** from Aureolus_Omicron's *4 Music Box Tracks* (CC0). Click and stirring effects are generated without third-party recordings. The earlier audio of unconfirmed provenance has been replaced. See [audio sources, licence and processing details](docs/CREDITS.md).
 
-The team directs the concept, supplied character references, visual choices, feedback and acceptance. HTML/CSS/JavaScript and visual iterations used generative AI assistance (ChatGPT/Gemini), as disclosed in the preserved original brief. The runtime uses MediaPipe for hand tracking; see [asset and dependency notes](docs/CREDITS.md). Tests run by an assistant are labeled automated and are not presented as participant testing.
+The team directs the concept, supplied character references, visual choices, feedback and acceptance. HTML/CSS/JavaScript and visual iterations used generative AI assistance (ChatGPT/Gemini), as disclosed in the preserved original brief. The runtime uses MediaPipe for hand tracking; see [asset and dependency notes](docs/CREDITS.md). Automated checks, assistant-operated browser sessions and author reports are labeled separately; none is presented as independent participant testing.
