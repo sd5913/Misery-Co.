@@ -23,7 +23,7 @@ python3 -m http.server 8776 --bind 127.0.0.1 --directory src
 
 Open **http://localhost:8776/** in Chrome. A local server is also required if you want to open the gesture garden from the source version.
 
-> Older iterations (01–04), their source ZIPs, guides and the old `00-START-HERE.md` are kept in [`archive/`](archive/) as development history. They are not the current game.
+> Earlier downloads and their source packages are retained in [Git history](https://github.com/sd5913/Misery-Co./tree/a1bfee26f58ba911dbebfd08a66a9e1aeae53a00/archive). They have been removed from the current file tree so there is one presentation entry point: `Start-Game.html`.
 
 ---
 
@@ -141,7 +141,7 @@ This is a prototype, not a claim of a fully balanced final game. Automated tests
 4. **English integrated garden demo** — the published download above. Includes English runtime UI, the feather viewport correction and stable collection animation.
 5. **Daily economy update** — source only, on `main`. Adds the day clock, customer patience, quota with subsidy and fines, daily rent, spendable warmth, tea, lantern night and the cat wardrobe. Not yet in the published HTML.
 
-The earlier builds (01–04) and their source ZIPs are retained under [`archive/`](archive/) and on the [demo/orchard-animation](https://github.com/sd5913/Misery-Co./tree/demo/orchard-animation) branch. They are historical development evidence, not the current game.
+Earlier iterations remain in [the pre-cleanup archive snapshot](https://github.com/sd5913/Misery-Co./tree/a1bfee26f58ba911dbebfd08a66a9e1aeae53a00/archive) and on the [demo/orchard-animation](https://github.com/sd5913/Misery-Co./tree/demo/orchard-animation) branch. Current source is in `src/`; the current playable file is `Start-Game.html`.
 
 ---
 
