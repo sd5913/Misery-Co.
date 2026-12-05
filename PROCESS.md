@@ -47,3 +47,14 @@ ChatGPT/Codex assisted with implementation, translation, packaging, automated ch
 Removed duplicate historical builds, source ZIPs and copied assets from the current `archive/` folder. The exact pre-cleanup files remain in [Git history](https://github.com/sd5913/Misery-Co./tree/a1bfee26f58ba911dbebfd08a66a9e1aeae53a00/archive). Removed obsolete `package.py` / `package_github.py`, an unused translation lookup, and the superseded source validation note; the source README now links the shared test record. Current game code, assets, audio, character design sheets, screenshots, storyboard, workflow, Pages redirect and playable HTML are retained. No gameplay change is included.
 
 Validation: existing four Node checks and `package_complete.py` passed on the cleaned source snapshot. This was source/build validation, not a new browser or participant playtest. The deployed `Start-Game.html` is unchanged.
+
+
+## Quota and version alignment — 5 December 2026
+
+The author requested a tested quota fix and consistent release documentation directly on `main`, without a new branch. This revision follows the repository cleanup; it does not include the earlier unconfirmed review-document expansion.
+
+- Corrected public quota to ordinary rain-bottle sales. Matching warm orders still give warmth and tips; wrong gifts cannot satisfy a quota.
+- Capped the quota at the three-bottle daily supply (2 on days 1–4, then 3). The current-day count can be restored from remaining bottles without clearing inventory or garden saves.
+- Updated Town Hall, sale tooltip/progress, help, ledger, player guide, README and feature status. Removed the obsolete municipal-task ledger row; labeled daily profit as Net income.
+- Rebuilt root `Start-Game.html` from the current source. Added quota regression and repeatable source/distribution comparison. Current results are in `docs/publication-checks.json`; historical test statements remain dated.
+- Independent participant testing and real-time/live-camera checks remain separate pending work. No new participant feedback or tutor meeting is claimed.
