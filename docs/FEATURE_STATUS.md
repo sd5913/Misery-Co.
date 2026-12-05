@@ -1,15 +1,15 @@
-# Feature status — English build
+# Feature status — 5 December 2026 English release
 
-Sources: `src/` on `main`, updated 30 November 2026. The published `Start-Game.html` still corresponds to Iteration 04 (26 November); it has not been rebuilt since the daily-economy work. These descriptions distinguish implementation from validation.
+Current source: `src/` on `main`. Current playable distribution: root `Start-Game.html`. The 5 December quota revision is rebuilt and compared byte for byte with source; see [current evidence](publication-checks.json). Historical drift notes in the test record belong to older builds.
 
 | Feature | Implementation | Evidence / remaining work |
 | --- | --- | --- |
 | Shop, workbench and town navigation | Implemented | UI handlers present; browser regression pending |
-| Inventory and traditional sales | Implemented | State checks pass; bottles pay coins but no longer count toward the quota |
+| Inventory and traditional sales | Implemented | State checks pass; each ordinary bottle pays 4 coins and adds one public quota credit |
 | Three raw-ingredient recipes, one of each | Implemented | Recipe and batch checks pass |
 | Heat, stir, pour and finished products | Implemented | Burner fills in about 2s; drag/hold feel still needs browser testing |
 | Failed recipe consumes ingredients | Implemented | Automated failure/recovery state checks pass |
-| Daily quota, subsidy and fines | Implemented | Quota counts deliveries only, 2 + one per four days; subsidy +8, fine -6/-10; balance unplaytested |
+| Daily quota, subsidy and fines | Implemented | Ordinary-bottle quota: 2 on days 1–4, then 3; three supplied daily. Warm and wrong gifts excluded. Subsidy +8, fine -6/-10; day-one grace; balance unplaytested |
 | Three-minute day clock and closing curtain | Implemented | Pauses on dialogs, garden and hidden tab; ledger requires Start day; real-device pacing untested |
 | Customer patience and walk-aways | Implemented | 50s, face plus percentage in the HUD, happy deliveries pay +2; walk-aways never count as deliveries |
 | Warmth as a currency | Implemented | Fades 3 per day; buys tea (10), rent cover (20) and lantern night (15); tea raises patience +30% and persists across days |
@@ -25,6 +25,6 @@ Sources: `src/` on `main`, updated 30 November 2026. The published `Start-Game.h
 | English runtime interface | Implemented | Runtime Han-character scan passes; illustrated source art retained |
 | Quota–warmth choice understood by new player | Not validated | No playtest with anyone outside the team yet |
 | Full enforcement of every concept rule | Not claimed | Weekly suspicion/closure mechanics in the original brief remain design intent |
-| Published distribution matches `src/` | Not current | Root `Start-Game.html` predates the economy update; rebuild before publishing |
+| Published distribution matches `src/` | Verified for 5 December release | Root HTML equals a source rebuild; all five Node suites pass. This is not browser or participant testing |
 
 Do not interpret a successful logic test as a completed visual, touch, camera, balance or usability test.
