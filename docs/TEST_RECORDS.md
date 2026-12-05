@@ -1,15 +1,16 @@
-# Tests — current timer/order release, 5 December 2026
+# Tests — current audio refresh, 5 December 2026
 
-Current runtime: [`06eb99b5e7f97fb2324eb2c854e7c3db704ce8cf`](https://github.com/sd5913/Misery-Co./commit/06eb99b5e7f97fb2324eb2c854e7c3db704ce8cf). Source: [src/](../src/); build: [Start-Game.html](../Start-Game.html); [play online](https://sd5913.github.io/Misery-Co./). Documentation-only updates do not change this runtime identifier.
+Current runtime: [`45aec5b`](https://github.com/sd5913/Misery-Co./commit/45aec5b63bbd166eec8a5810678bc3042cce2a9c). Audio and standalone packaging are updated; gameplay is unchanged from [`06eb99b`](https://github.com/sd5913/Misery-Co./commit/06eb99b5e7f97fb2324eb2c854e7c3db704ce8cf). Source: [src/](../src/); build: [Start-Game.html](../Start-Game.html); [play online](https://sd5913.github.io/Misery-Co./). Documentation-only updates do not change this runtime identifier.
 
 ## Evidence index
 
 | Session | Tested version | Method | What it establishes |
 | --- | --- | --- | --- |
 | A — three game days | `1f0c1cd9184e45859e4734572022eb1a983d31c8` (before timer/order fix) | Assistant-operated desktop Chrome, actual visible controls | Connected recipes, failure/recovery, gathering, deliveries and three settlements; exposed reload clock reset and missing workbench order |
-| B — fix regression | Current runtime code/build above, tested locally before publication | Six Node suites + rebuild comparison; focused assistant-operated Chrome | Saved time/patience, partial stirring, finished bottle, order change, ledger reload and one-time settlement |
+| B — fix regression | `06eb99b` timer/order release; gameplay unchanged in the audio refresh | Six Node suites + rebuild comparison; focused assistant-operated Chrome | Saved time/patience, partial stirring, finished bottle, order change, ledger reload and one-time settlement |
 | C — cat wardrobe | Same pre-fix runtime as A; wardrobe code unchanged in current release | Assistant-operated desktop Chrome | Red collar purchase, visible wear and saved ownership; not all outfits |
-| D — online entry | Current Pages site, observed 5 December | Assistant-operated desktop Chrome | Public entry loaded and current workbench order card appeared; entry check, not a full online route |
+| D — online entry | Timer/order Pages build, observed 5 December before the audio refresh | Assistant-operated desktop Chrome | Public entry loaded and current workbench order card appeared; entry check, not a full online route |
+| F — audio refresh | `45aec5b` | MP3 decoding/peak inspection, six Node suites and rebuilt-file comparison | Four replacements decode; no clipped samples; standalone embeds the exact source audio. Does not establish subjective quality or cross-device playback |
 | E — independent player session | To be selected by team | **Not performed / no result recorded** | Team will test comprehension, motivation and unaided failure recovery |
 
 A and B are different sessions/versions: the three-day run must not be presented as a new three-day pass after the fix. No camera success, participant identity, satisfaction score or tutor meeting is invented.
@@ -80,6 +81,21 @@ The suites test game state and mocked interfaces. A passing rebuild means source
 Red collar purchase charged 12 coins (71 → 59), wore it on the cat and persisted on refresh. Hat and scarf were present in the menu but were not both purchased/visually tested. Food/feeding is not implemented.
 
 The Pages entry redirected to `/Misery-Co./Start-Game.html`, loaded the HUD and showed the current order card at the workbench. No errors were captured during that short check. Full online playthrough and live-camera recognition remain unverified.
+
+## Audio refresh — 5 December 2026
+
+Replaced four unidentified audio assets with two documented CC0 music-box tracks and two procedural effects. [Sources and processing](CREDITS.md). MP3 decoding checked all samples; all four had zero clipped samples. Music retains its melody and speed, with level matching, a gentle low-pass filter and 8 ms edge fades to reduce clicks.
+
+| File | Decoded duration | Peak amplitude | RMS level | End/start sample jump |
+| --- | --- | --- | --- | --- |
+| BGM.MP3 | 106.667 s | 0.7205 | -23.49 dBFS | 0.00083 |
+| garden.MP3 | 156.000 s | 0.4569 | -23.44 dBFS | 0.00027 |
+| UI.MP3 | 0.210 s | 0.4387 | -26.14 dBFS | Not a loop |
+| bottle.MP3 | 6.000 s | 0.3319 | -23.22 dBFS | 0.00643 |
+
+The UI sound contains a 90 ms tap followed by short silence for reliable MP3 decoding. Sample-boundary measurements do not establish perceptually seamless looping. The effects can be regenerated with `python3 src/tools/make_sound_effects.py --output-dir /tmp/misery-sfx`; MP3 conversion requires FFmpeg separately. No third-party audio samples are used by that script.
+
+Six existing Node suites and `verify-release.py` passed again. Embedded MP3 data matches all four source files exactly. The gameplay JavaScript, audio controls and main source HTML were compared with the previous main snapshot and are unchanged. No independent-player or live-camera result is added by this update.
 
 ## E. Participant playtest — team to conduct
 

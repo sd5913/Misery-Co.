@@ -1,6 +1,6 @@
 # Playtest fixes — 5 December 2026
 
-Current runtime: [`06eb99b`](https://github.com/sd5913/Misery-Co./commit/06eb99b5e7f97fb2324eb2c854e7c3db704ce8cf). [Play online](https://sd5913.github.io/Misery-Co./) · [Canonical test/version index](../docs/TEST_RECORDS.md) · [Feature status](../docs/FEATURE_STATUS.md). Later documentation-only commits do not change this runtime version.
+These gameplay fixes were introduced in [`06eb99b`](https://github.com/sd5913/Misery-Co./commit/06eb99b5e7f97fb2324eb2c854e7c3db704ce8cf). The current audio/build refresh is [`45aec5b`](https://github.com/sd5913/Misery-Co./commit/45aec5b63bbd166eec8a5810678bc3042cce2a9c); gameplay code and sound controls are unchanged. [Play online](https://sd5913.github.io/Misery-Co./) · [Canonical test/version index](../docs/TEST_RECORDS.md) · [Feature status](../docs/FEATURE_STATUS.md). The observations below belong to the timer/order fix session; they are not a new playthrough of the audio refresh.
 
 This release follows the quota build tested from main commit `1f0c1cd9184e45859e4734572022eb1a983d31c8`. The reward design, recipes, income and quota rules are unchanged.
 

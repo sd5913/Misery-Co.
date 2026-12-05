@@ -2,9 +2,9 @@
 
 **[▶ Play online — desktop Chrome](https://sd5913.github.io/Misery-Co./)** · [Source code — for developers](src/)
 
-**Current release: 5 December 2026 — timer persistence and workbench order fixes.**
+**Current release: 5 December 2026 — CC0 music-box soundtrack and original sound effects.**
 
-Runtime release: [`06eb99b`](https://github.com/sd5913/Misery-Co./commit/06eb99b5e7f97fb2324eb2c854e7c3db704ce8cf). This identifies the game code/build; later documentation-only commits do not create a new gameplay version. [Current test record](docs/TEST_RECORDS.md) · [Feature status](docs/FEATURE_STATUS.md).
+Runtime release: [`45aec5b`](https://github.com/sd5913/Misery-Co./commit/45aec5b63bbd166eec8a5810678bc3042cce2a9c). The audio and standalone build are updated; gameplay and sound controls retain the timer/order fixes from [`06eb99b`](https://github.com/sd5913/Misery-Co./commit/06eb99b5e7f97fb2324eb2c854e7c3db704ce8cf). Later documentation-only commits do not create a new runtime version. [Current test record](docs/TEST_RECORDS.md) · [Feature status](docs/FEATURE_STATUS.md).
 
 Reload preserves remaining business time, customer patience, partial crafting and the ledger. The workbench/cabinet now show the current order and notify customer departures. Cat rewards and quota rules are unchanged. [Fix details and test evidence](src/PLAYTEST_FIXES.md).
 > A Dark & Whimsical 2D Narrative Management Game  
@@ -150,7 +150,7 @@ This is a prototype, not a claim of a fully balanced final game. Automated tests
 
 ## Iteration order
 
-Runtime release 7 is the current playable/source version; the test record identifies which older release each observation used.
+Runtime release 8 is the current playable/source version; the test record identifies which older release each observation used.
 
 1. **Orchard Demo** — earlier gathering prototype.
 2. **Residents and Cat Demo** — earlier residents and cat interactions.
@@ -158,7 +158,9 @@ Runtime release 7 is the current playable/source version; the test record identi
 4. **English integrated garden demo** — earlier English runtime UI, feather viewport correction and stable collection animation.
 5. **Daily economy update** — day clock, patience, subsidy/fines, rent, warmth purchases, tea, lantern night and wardrobe; included in the current download.
 6. **5 December 2026 quota fix** — ordinary bottles complete the public quota, wrong gifts cannot; quota capped at daily supply. Source and standalone HTML are rebuilt and verified together.
-7. **CURRENT — 5 December 2026 playtest fixes** — reload preserves remaining day time, patience, scene and crafting presentation; ended days reopen their ledger, settlement runs once, and the workbench/cabinet show the active order and a customer-departure notice.
+7. **5 December 2026 playtest fixes** — reload preserves remaining day time, patience, scene and crafting presentation; ended days reopen their ledger, settlement runs once, and the workbench/cabinet show the active order and a customer-departure notice.
+
+8. **CURRENT — 5 December 2026 audio refresh** — replace unidentified music with two CC0 music-box loops and replace click/stir effects with procedural audio. Source and standalone HTML contain the same new files; controls, saves and gameplay are unchanged.
 
 Earlier iterations remain in [the pre-cleanup archive snapshot](https://github.com/sd5913/Misery-Co./tree/a1bfee26f58ba911dbebfd08a66a9e1aeae53a00/archive) and on the [demo/orchard-animation](https://github.com/sd5913/Misery-Co./tree/demo/orchard-animation) branch. Current source is in `src/`; the current playable file is `Start-Game.html`.
 
@@ -190,6 +192,6 @@ All four members share discussion, asset selection, playtest feedback and iterat
 
 ## 8. Concept art, credits and AI assistance
 
-The team reports sourcing music from Jianying (剪映) material selected as commercially usable. Exact track identities and item-specific permission for web-game/repository distribution remain to be confirmed; sound-effect sources are not yet individually recorded. See the [audio source register and verification notes](docs/CREDITS.md).
+Background music now uses **Spooky Waltz** and **Sad Tune** from Aureolus_Omicron's *4 Music Box Tracks* (CC0). Click and stirring effects are generated without third-party recordings. The earlier audio of unconfirmed provenance has been replaced. See [audio sources, licence and processing details](docs/CREDITS.md).
 
 The team directs the concept, supplied character references, visual choices, feedback and acceptance. HTML/CSS/JavaScript and visual iterations used generative AI assistance (ChatGPT/Gemini), as disclosed in the preserved original brief. The runtime uses MediaPipe for hand tracking; see [asset and dependency notes](docs/CREDITS.md). Tests run by an assistant are labeled automated and are not presented as participant testing.

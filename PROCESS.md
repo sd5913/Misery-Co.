@@ -1,6 +1,12 @@
 # Development process
 
-## Current delivery — 06eb99b, 5 December 2026
+## Current delivery — 45aec5b, 5 December 2026 — audio refresh
+
+The team could not recover reliable identities and permissions for the earlier audio and requested replacements matching the rainy dark-fairytale setting. We selected two music-box loops by Aureolus_Omicron under CC0: *Spooky Waltz* for the shop/workbench/town and *Sad Tune* for the orchard. Short click and liquid-stir effects were synthesized with Codex assistance, without third-party samples. [Sources and licence](docs/CREDITS.md).
+
+All four source MP3s were replaced and the standalone HTML rebuilt. Volume matching, a mild low-pass filter and short edge fades were applied to the music. Existing sound controls, scene switching, save data and gameplay code were retained. Six Node suites, decoding/peak checks and source/build comparison passed; this does not establish subjective listening quality or cross-device reliability. [Current validation](docs/TEST_RECORDS.md#audio-refresh--5-december-2026).
+
+## Gameplay baseline — 06eb99b, 5 December 2026
 
 The runtime is **timer persistence and workbench order fixes**, following the ordinary-bottle quota correction. [Play online](https://sd5913.github.io/Misery-Co./) · [current tests](docs/TEST_RECORDS.md) · [feature status](docs/FEATURE_STATUS.md) · [release details](src/PLAYTEST_FIXES.md).
 
@@ -40,7 +46,7 @@ These are the next responsibilities agreed by the team, rather than claims that 
 | Yan Xiyuan | Review visual guidance, icons and short prompts for clarity and consistency. |
 | Tang Siqi | Check audio, startup instructions and presentation files; help organize test results. |
 
-All four members will discuss the findings and prioritize problems that prevent normal play. The team will identify the actual participant-test facilitator and tester, record the tested version and observations, and rerun affected checks after fixes. Asset-source confirmation remains a separate follow-up task.
+All four members will discuss the findings and prioritize problems that prevent normal play. The team will identify the actual participant-test facilitator and tester, record the tested version and observations, and rerun affected checks after fixes. Audio provenance has now been resolved by replacement; final visual-asset rights remain for the team to confirm.
 
 The sections below preserve earlier dates and decisions. Their references to a deliveries-only quota, an unmatched build or pending browser work describe earlier versions.
 

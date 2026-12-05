@@ -1,6 +1,6 @@
-# Feature status — 5 December 2026 — timer persistence and workbench order fixes
+# Feature status — 5 December 2026 — CC0 audio refresh
 
-Runtime source/build: [`06eb99b`](https://github.com/sd5913/Misery-Co./commit/06eb99b5e7f97fb2324eb2c854e7c3db704ce8cf); editable files in [src/](../src/), playable file [Start-Game.html](../Start-Game.html), [online entry](https://sd5913.github.io/Misery-Co./). Later documentation-only commits retain this runtime identifier.
+Runtime source/build: [`45aec5b`](https://github.com/sd5913/Misery-Co./commit/45aec5b63bbd166eec8a5810678bc3042cce2a9c), with unchanged gameplay from [`06eb99b`](https://github.com/sd5913/Misery-Co./commit/06eb99b5e7f97fb2324eb2c854e7c3db704ce8cf); editable files in [src/](../src/), playable file [Start-Game.html](../Start-Game.html), [online entry](https://sd5913.github.io/Misery-Co./). Later documentation-only commits retain this runtime identifier.
 
 Evidence types are separate: automated state/mock tests, assistant-operated Chrome checks, and independent participant playtests. The team will conduct the participant test; no participant result is claimed. See [test record](TEST_RECORDS.md), [machine-readable checks](publication-checks.json) and [release/fix notes](../src/PLAYTEST_FIXES.md).
 
@@ -27,7 +27,7 @@ Evidence types are separate: automated state/mock tests, assistant-operated Chro
 | Cat food / feeding | Not implemented | No food exchange or feeding action in current menu/model |
 | Six-bed gesture garden / inventory bridge | Implemented | State and mocked bridge checks cover deposits, duplicates and overflow. Browser demo reached growth/harvest and did not add real stock |
 | Live camera hand tracking | Implemented, device-dependent | Not verified in these sessions; team must check camera/model loading, recognition and shutdown on their device |
-| Music and sound controls | Implemented | Code/UI present; no new systematic listening or cross-device audio test |
+| Music and sound controls | Implemented; audio replaced | Two documented CC0 music-box tracks and procedural click/stir effects. Four MP3s decode, with no clipped samples; packaged audio matches source. Controls retain their existing implementation. Broad device/listening review is not certified |
 | English runtime | Implemented | Runtime text scan passes; supplied illustrated assets retained |
 | Source/build match | Verified for current runtime | Six Node suites and source rebuild comparison pass; playable blob SHA recorded in JSON |
 | Online entry | Available | Pages redirected to Start-Game.html, loaded HUD and current order card in Chrome; no full online-route/camera claim |

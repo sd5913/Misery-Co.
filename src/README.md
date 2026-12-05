@@ -1,6 +1,6 @@
 # Misery & Co. — English presentation source
 
-Current runtime: **5 December 2026 — timer persistence and workbench order fixes**, [`06eb99b`](https://github.com/sd5913/Misery-Co./commit/06eb99b5e7f97fb2324eb2c854e7c3db704ce8cf). [Play online](https://sd5913.github.io/Misery-Co./).
+Current runtime: **5 December 2026 — CC0 soundtrack and procedural sound effects**, [`45aec5b`](https://github.com/sd5913/Misery-Co./commit/45aec5b63bbd166eec8a5810678bc3042cce2a9c). Gameplay retains the timer/order fixes from [`06eb99b`](https://github.com/sd5913/Misery-Co./commit/06eb99b5e7f97fb2324eb2c854e7c3db704ce8cf). [Play online](https://sd5913.github.io/Misery-Co./).
 
 This is the integrated garden prototype localized for the class presentation. See [PLAY_GUIDE_EN.md](PLAY_GUIDE_EN.md) for controls and [the shared test record](../docs/TEST_RECORDS.md) for the scope of checks.
 
@@ -23,6 +23,8 @@ Open http://localhost:8776/ in desktop Chrome. Camera tracking needs permission 
 - `residents.js`: town residents and the shop cat.
 - `garden-bridge.js`: shared inventory and garden messaging.
 - `field/*.mjs`: garden state, gestures and camera loading.
+- `audio.js`: scene music, click/stir effects and saved sound controls.
+- `tools/make_sound_effects.py`: reproduce the original CC0 click/stir WAVs; see [audio credits](../docs/CREDITS.md).
 - `tools/package_complete.py`: build the English standalone game and editable source ZIP.
 
 Run the six Node suites from this directory:

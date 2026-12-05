@@ -1,12 +1,12 @@
 {
   "date": "2026-12-05",
   "timezone": "Asia/Hong_Kong",
-  "release": "Timer persistence and workbench order fixes",
-  "runtime_commit": "06eb99b5e7f97fb2324eb2c854e7c3db704ce8cf",
+  "release": "CC0 music-box soundtrack and procedural sound effects",
+  "runtime_commit": "45aec5b63bbd166eec8a5810678bc3042cce2a9c",
   "source": "src/",
   "playable": "Start-Game.html",
   "online_url": "https://sd5913.github.io/Misery-Co./",
-  "documentation_scope": "Documentation reconciliation only; no runtime/build changes in this publication",
+  "documentation_scope": "Audio replacement, source/build regeneration and accompanying source/validation records; gameplay code unchanged",
   "checks": [
     {
       "command": "node src/tools/verify.cjs",
@@ -52,10 +52,11 @@
     }
   ],
   "distribution": {
-    "sha256": "6abd514bd6bc270a0bddbcbea18daf891843e2b30c9e2f4f83069d49f93ab6cc",
-    "git_blob_sha": "b7a2dff73a775eca3b48aa13c36e9f43d3cdeea7",
-    "bytes": 25740268,
-    "source_rebuild_matches": true
+    "sha256": "4ab3105484daf1fadc3c3c75548a548d7d1a6ed6a0b57cad5334e109b44582d7",
+    "git_blob_sha": "ca46cc7cdcfdc864300f98915482422b5bba4615",
+    "bytes": 27088344,
+    "source_rebuild_matches": true,
+    "embedded_audio_matches_source": true
   },
   "browser_sessions": [
     {
@@ -210,5 +211,60 @@
         "Full browser crafting flow"
       ]
     }
+  },
+  "gameplay_base_commit": "06eb99b5e7f97fb2324eb2c854e7c3db704ce8cf",
+  "audio_validation": {
+    "date": "2026-12-05",
+    "files": [
+      {
+        "file": "src/BGM.MP3",
+        "duration_seconds": 106.66700680272109,
+        "peak": 0.7204511761665344,
+        "rms_dbfs": -23.489173889160156,
+        "loop_boundary_jump": 0.0008263288764283061,
+        "clipped_samples": 0,
+        "decoded": true
+      },
+      {
+        "file": "src/garden.MP3",
+        "duration_seconds": 156.0,
+        "peak": 0.4568648338317871,
+        "rms_dbfs": -23.441631317138672,
+        "loop_boundary_jump": 0.00027271261205896735,
+        "clipped_samples": 0,
+        "decoded": true
+      },
+      {
+        "file": "src/UI.MP3",
+        "duration_seconds": 0.2100453514739229,
+        "peak": 0.43872493505477905,
+        "rms_dbfs": -26.13734245300293,
+        "loop_boundary_jump": 0.0020876845810562372,
+        "clipped_samples": 0,
+        "sha256": "742274979ac5304438c6e4457163dc09b514d04d327ce03d19d902b0e6fdd54b",
+        "bytes": 3699,
+        "decoded": true
+      },
+      {
+        "file": "src/bottle.MP3",
+        "duration_seconds": 6.0,
+        "peak": 0.3318837583065033,
+        "rms_dbfs": -23.2216854095459,
+        "loop_boundary_jump": 0.006426610983908176,
+        "clipped_samples": 0,
+        "sha256": "1065307a5181d15ed3a7bfa5827def60d15f834c47245922c6c0543ca5fbee37",
+        "bytes": 72977,
+        "decoded": true
+      }
+    ],
+    "music_source": "https://opengameart.org/content/4-music-box-tracks",
+    "music_licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "effects_source": "src/tools/make_sound_effects.py",
+    "gameplay_and_audio_controls_unchanged": true,
+    "limits": [
+      "Not an independent participant test",
+      "No subjective listening or broad device reliability claim",
+      "Sample-boundary measurements do not certify perceptually seamless looping"
+    ]
   }
 }

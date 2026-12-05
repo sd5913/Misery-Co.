@@ -1,6 +1,6 @@
 # Misery & Co. — English Garden Edition
 
-Current runtime: **5 December 2026 — timer persistence and workbench order fixes**, [`06eb99b`](https://github.com/sd5913/Misery-Co./commit/06eb99b5e7f97fb2324eb2c854e7c3db704ce8cf). [Play online](https://sd5913.github.io/Misery-Co./) · [Current test scope](../docs/TEST_RECORDS.md).
+Current runtime: **5 December 2026 — CC0 soundtrack and procedural sound effects**, [`45aec5b`](https://github.com/sd5913/Misery-Co./commit/45aec5b63bbd166eec8a5810678bc3042cce2a9c). Gameplay and controls retain the timer/order fixes from [`06eb99b`](https://github.com/sd5913/Misery-Co./commit/06eb99b5e7f97fb2324eb2c854e7c3db704ce8cf). [Play online](https://sd5913.github.io/Misery-Co./) · [Current test scope](../docs/TEST_RECORDS.md).
 
 Open `Start-Game.html` in desktop Chrome. It contains the game code, styles and artwork; the camera model/engine still need a network connection. Camera video is processed locally.
 
