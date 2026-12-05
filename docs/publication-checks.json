@@ -1,38 +1,587 @@
 {
-  "date": "2026-11-26",
-  "scope": "English Iteration 04 author-approved team preview",
+  "date": "2026-12-05",
+  "timezone": "Asia/Hong_Kong",
+  "release": "Cat outfit motion alignment and wardrobe/layout checks",
+  "runtime_commit": "80abc37a46546cc6f20e2c557cf92977f6610644",
+  "source": "src/",
+  "playable": "Start-Game.html",
+  "online_url": "https://sd5913.github.io/Misery-Co./",
+  "documentation_scope": "Wardrobe presentation fix, matched source/build, author camera report and focused UI evidence; economy, recipe, audio and camera implementations unchanged",
   "checks": [
     {
       "command": "node src/tools/verify.cjs",
-      "passed": true,
-      "output": "PASS: three raw-ingredient recipes, each ingredient x1, wrong recipe consumption, coins, tips, customer preferences, municipal task, pavilion threshold, harvest/day reset, persistent intermediates, return materials, max batch, malformed save.\n"
+      "pass": true,
+      "output": "PASS: three raw-ingredient recipes, each ingredient x1, wrong recipe consumption, coins, tips, customer preferences, warmth spending, ordinary-bottle quota, harvest/day reset, persistent intermediates, return materials, max batch, malformed save, daily quota and fines, customer rotation and walk-aways, patience tip.\n",
+      "stderr": ""
     },
     {
       "command": "node src/tools/verify-garden.cjs",
-      "passed": true,
-      "output": "PASS: garden -> stock -> crafting -> customer -> municipal task -> next day; replay protection, full-stock pending, restore and old saves\n"
+      "pass": true,
+      "output": "PASS: garden -> stock -> crafting -> customer -> municipal task -> next day; replay protection, full-stock pending, restore and old saves\n",
+      "stderr": ""
     },
     {
       "command": "node src/tools/verify-bridge.cjs",
-      "passed": true,
-      "output": "PASS: iframe handshake, source validation, inventory sync, duplicate messages, save-and-return, DOM order\n"
+      "pass": true,
+      "output": "PASS: iframe handshake, source validation, inventory sync, duplicate messages, save-and-return, DOM order\n",
+      "stderr": ""
     },
     {
       "command": "node src/tools/verify-presentation.cjs",
-      "passed": true,
-      "output": "PASS: English runtime text, feather viewport rule, discrete walk frames, stable collecting pose, cancel-to-idle, unchanged inventory\n"
+      "pass": true,
+      "output": "PASS: English runtime text, feather viewport rule, discrete walk frames, stable collecting pose, cancel-to-idle, unchanged inventory\n",
+      "stderr": ""
+    },
+    {
+      "command": "node src/tools/verify-quota.cjs",
+      "pass": true,
+      "output": "PASS: warm and wrong gifts excluded, ordinary quota credit, subsidy/rent, repeat fines, reset, save migration, achievable late-day quota\n",
+      "stderr": ""
+    },
+    {
+      "command": "node src/tools/verify-session.cjs",
+      "pass": true,
+      "output": "PASS: passive timer saves, reload, patience, customer change, partial stir/pour, funnel, finished/sludge, expired ledger, one-time settlement, legacy migration, order card and pauses\n",
+      "stderr": ""
+    },
+    {
+      "command": "node src/tools/verify-cat-outfits.cjs",
+      "pass": true,
+      "output": "PASS: 20 paired outfit poses, synchronized layers, cancellation/reset, independent head/neck movement, unique DOM layers and wardrobe save state; computed CSS and visual QA remain separate.\n",
+      "stderr": ""
+    },
+    {
+      "command": "python3 src/tools/verify-release.py",
+      "pass": true,
+      "output": "Packaged root Start-Game.html, matching dist HTML, guide, editable source and ZIP.\nPASS: published Start-Game.html matches source rebuild byte for byte\n",
+      "stderr": ""
     }
   ],
   "distribution": {
-    "sha256": "5c215858e930ad312f22fc7858aa35865f8411bd9944be48a75e437916f1b67b",
-    "bytes": 21352270,
-    "rebuild_matches": true,
-    "inline_scripts_parse": 8,
-    "team_zip_matches": true
+    "sha256": "3b29494e87a9b7e0bc4a8fe20fcca6988d7f9bdb4234fe460c472e1d22ee56d4",
+    "git_blob_sha": "d27bfd036be98614708980f846d63c4c434a1f01",
+    "bytes": 27091366,
+    "source_rebuild_matches": true,
+    "deployed_html_matches_source_build": true,
+    "deployed_html_sha256": "3b29494e87a9b7e0bc4a8fe20fcca6988d7f9bdb4234fe460c472e1d22ee56d4"
+  },
+  "browser_sessions": [
+    {
+      "id": "A",
+      "runtime_commit": "1f0c1cd9184e45859e4734572022eb1a983d31c8",
+      "type": "Assistant-operated desktop Chrome, pre-fix three-day run",
+      "day_end_methods": [
+        "automatic expiry",
+        "automatic expiry",
+        "Close Shop"
+      ],
+      "day4_opened_for_deduction_only": true,
+      "days": [
+        {
+          "day": 1,
+          "ordinary_sales": 2,
+          "warm_deliveries": 0,
+          "crafted": 1,
+          "failed": 0,
+          "income": 15,
+          "subsidy": 8,
+          "rent": 5,
+          "fine": 0,
+          "next_day_coins": 60
+        },
+        {
+          "day": 2,
+          "ordinary_sales": 0,
+          "warm_deliveries": 1,
+          "crafted": 3,
+          "failed": 1,
+          "income": 17,
+          "subsidy": 0,
+          "rent": 5,
+          "fine": 6,
+          "next_day_coins": 66
+        },
+        {
+          "day": 3,
+          "ordinary_sales": 0,
+          "warm_deliveries": 2,
+          "crafted": 1,
+          "failed": 0,
+          "income": 20,
+          "subsidy": 0,
+          "rent": 5,
+          "fine": 10,
+          "next_day_coins": 71
+        }
+      ],
+      "limits": [
+        "Day 3 intentionally refreshed and was extended by the then-existing timer bug",
+        "Not a participant session or post-fix three-day pass"
+      ],
+      "findings": [
+        "Reload reset remaining day time",
+        "Workbench did not show the current order"
+      ]
+    },
+    {
+      "id": "B",
+      "runtime_commit": "06eb99b5e7f97fb2324eb2c854e7c3db704ce8cf",
+      "type": "Assistant-operated local Chrome, focused post-fix regression before publication",
+      "observations": [
+        "Clock 2:46 to 2:44 across refresh; patience 78% to 74%",
+        "Partial stirring retained 0.375",
+        "Continued recipe produced one product, coins 42 to 48",
+        "Finished product, coins and scene survived refresh",
+        "Herald departure and Grandma/Moonlit Rest order displayed",
+        "Ledger survived refresh; next-day rent applied once, 48 to 43",
+        "Order card and cabinet/tea rectangles did not overlap"
+      ],
+      "console_errors_captured": 0,
+      "limits": [
+        "Post-fix natural expiry covered by UI lifecycle test, not a fresh full timed browser run",
+        "Partial pour/funnel/legacy/malformed session covered by automated lifecycle tests"
+      ]
+    },
+    {
+      "id": "C",
+      "runtime_commit": "1f0c1cd9184e45859e4734572022eb1a983d31c8",
+      "type": "Assistant-operated Chrome, unchanged wardrobe code",
+      "observations": [
+        "Red collar cost 12, coins 71 to 59",
+        "Visible collar and worn/owned state persisted on refresh"
+      ],
+      "limits": [
+        "Hat and scarf not both visually tested",
+        "No food or feeding feature in current runtime"
+      ]
+    },
+    {
+      "id": "D",
+      "type": "Assistant-operated Chrome, public Pages entry check",
+      "observations": [
+        "Root redirected to /Misery-Co./Start-Game.html",
+        "HUD loaded and current workbench order card appeared"
+      ],
+      "limits": [
+        "No full online route or live-camera claim",
+        "Exact deployed blob was not hash-verified during entry check"
+      ]
+    },
+    {
+      "id": "F",
+      "runtime_commit": "45aec5b63bbd166eec8a5810678bc3042cce2a9c",
+      "type": "Assistant-operated desktop Chrome, published Pages audio check",
+      "observations": [
+        "Four replacement MP3s decoded with no media errors; shop 106.667s and orchard 156s",
+        "Shop track played after interaction; orchard paused shop and played its own track; workshop restored shop track",
+        "Music off paused and muted playback; volume setting 24 and UI sound off persisted after reload",
+        "Original settings restored: music on at 22 percent, UI sound on at 30 percent",
+        "Stir audio played range changed from zero to about 2.53 seconds during a 2.6-second hold; release paused and reset time to zero"
+      ],
+      "console_errors_captured": 0,
+      "limits": [
+        "Not a subjective listening or cross-device quality guarantee",
+        "Not a new full-day or participant playtest",
+        "Full music-loop endpoints inspected as samples, not replayed end-to-end in this Chrome session"
+      ]
+    },
+    {
+      "id": "G",
+      "runtime_commit": "80abc37a46546cc6f20e2c557cf92977f6610644",
+      "type": "Assistant-operated Chrome wardrobe and desktop layout checks",
+      "before_fix_runtime": "45aec5b63bbd166eec8a5810678bc3042cce2a9c",
+      "observations": {
+        "method": "Assistant-operated published desktop Chrome, actual visible controls",
+        "hat": [
+          "Idle placement retained",
+          "Yawn inspected",
+          "Stretch follows lowered head instead of floating",
+          "Nuzzle rotates with the cat"
+        ],
+        "scarf": [
+          "Idle placement retained",
+          "Yawn inspected",
+          "Stretch follows lowered neck instead of floating",
+          "Nuzzle follows neck and shared rotation"
+        ],
+        "paired_layers": {
+          "sampled_cat_and_outfit_frames_match": true,
+          "sampled_opacity_targets_match": true,
+          "computed_transform_matches": true,
+          "computed_transform_origin_matches": true,
+          "scope": "Samples during reactions; full 20-frame state sequence covered by VM, not claimed as an exhaustive browser frame review"
+        },
+        "free_owned_outfit_switch": [
+          {
+            "action": "Wear owned scarf",
+            "coins": 5,
+            "outfit": "outfit-scarf"
+          },
+          {
+            "action": "Take off",
+            "coins": 5,
+            "outfit": ""
+          },
+          {
+            "action": "Rewear scarf",
+            "coins": 5,
+            "outfit": "outfit-scarf"
+          }
+        ],
+        "persistence": [
+          "Scarf retained after Craft -> Shop",
+          "Scarf retained after refresh; 2 outfit layers",
+          "Hat retained after refresh; 2 outfit layers",
+          "Wardrobe after refresh: hat wearing, scarf owned, coins 5"
+        ],
+        "layout": [
+          {
+            "viewport": [
+              1024,
+              768
+            ],
+            "scene": "wardrobe dialog",
+            "all_action_buttons_inside": true
+          },
+          {
+            "viewport": [
+              1024,
+              768
+            ],
+            "scene": "shop",
+            "result": "Full interface visible with worn hat"
+          }
+        ],
+        "console_errors_captured": 0,
+        "normal_day_transition": "Day 3 expired during QA and opened its ledger; Start day 4 resumed normally. This is not a fresh complete three-day playtest.",
+        "viewport_restored": true
+      },
+      "limits": [
+        "No new independent participant playtest",
+        "User-reported camera success is separate from assistant checks",
+        "No mobile or exhaustive performance certification"
+      ]
+    }
+  ],
+  "participant_test": {
+    "status": "not_performed",
+    "responsibility": "Team will conduct and record actual results",
+    "result": null
   },
   "limits": [
-    "No independent participant full-day playtest recorded",
-    "No live-camera verification in this publication",
-    "Node/mocked DOM checks are not browser visual verification"
+    "Automated checks, assistant browser actions and project-author reports are recorded separately; no independent participant result is invented",
+    "Camera/gesture success is author-reported; no broad device certification",
+    "Desktop layout checks cover 1366x768 wardrobe and 1024x768 wardrobe/workbench/cabinet/town; not mobile/touch or exhaustive performance coverage",
+    "No new full three-day browser playthrough or participant score"
+  ],
+  "historical_quota_release": {
+    "baseline": "262c905b78b96d170d63db8dc94b654d622d3dee",
+    "scope": "Ordinary-bottle quota fix and source/distribution alignment",
+    "distribution": {
+      "sha256": "71fc66a841f1dba114365af4dcfe23008aa1ce806823c1cc7badc5d88b85ba64",
+      "bytes": 25736857,
+      "source_rebuild_matches": true,
+      "packaged_scripts_parse": 9,
+      "runtime_Han_characters": 0
+    },
+    "browser_smoke": {
+      "type": "Assistant-run desktop Chrome, not participant playtest",
+      "html_commit": "16d4c11607c90df7cd0fb112804fd0d5031ba2cb",
+      "ordinary_sale_progress": [
+        "0/2",
+        "1/2",
+        "2/2"
+      ],
+      "settlement": {
+        "income": 8,
+        "subsidy": 8,
+        "rent": 5,
+        "fine": 0,
+        "net": 11
+      },
+      "next_day": {
+        "day": 2,
+        "coins": 53,
+        "warmth": 62,
+        "bottles": 3,
+        "quotaSales": 0
+      },
+      "reload_preserved_progress": true,
+      "not_covered": [
+        "Independent player comprehension",
+        "Live camera",
+        "Full real-time day expiry",
+        "Full browser crafting flow"
+      ]
+    }
+  },
+  "gameplay_base_commit": "06eb99b5e7f97fb2324eb2c854e7c3db704ce8cf",
+  "audio_base_commit": "45aec5b63bbd166eec8a5810678bc3042cce2a9c",
+  "historical_audio_validation": {
+    "date": "2026-12-05",
+    "files": [
+      {
+        "file": "src/BGM.MP3",
+        "duration_seconds": 106.66700680272109,
+        "peak": 0.7204511761665344,
+        "rms_dbfs": -23.489173889160156,
+        "loop_boundary_jump": 0.0008263288764283061,
+        "clipped_samples": 0,
+        "decoded": true
+      },
+      {
+        "file": "src/garden.MP3",
+        "duration_seconds": 156.0,
+        "peak": 0.4568648338317871,
+        "rms_dbfs": -23.441631317138672,
+        "loop_boundary_jump": 0.00027271261205896735,
+        "clipped_samples": 0,
+        "decoded": true
+      },
+      {
+        "file": "src/UI.MP3",
+        "duration_seconds": 0.2100453514739229,
+        "peak": 0.43872493505477905,
+        "rms_dbfs": -26.13734245300293,
+        "loop_boundary_jump": 0.0020876845810562372,
+        "clipped_samples": 0,
+        "sha256": "742274979ac5304438c6e4457163dc09b514d04d327ce03d19d902b0e6fdd54b",
+        "bytes": 3699,
+        "decoded": true
+      },
+      {
+        "file": "src/bottle.MP3",
+        "duration_seconds": 6.0,
+        "peak": 0.3318837583065033,
+        "rms_dbfs": -23.2216854095459,
+        "loop_boundary_jump": 0.006426610983908176,
+        "clipped_samples": 0,
+        "sha256": "1065307a5181d15ed3a7bfa5827def60d15f834c47245922c6c0543ca5fbee37",
+        "bytes": 72977,
+        "decoded": true
+      }
+    ],
+    "music_source": "https://opengameart.org/content/4-music-box-tracks",
+    "music_licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "effects_source": "src/tools/make_sound_effects.py",
+    "gameplay_and_audio_controls_unchanged": true,
+    "limits": [
+      "Not an independent participant test",
+      "No subjective listening or broad device reliability claim",
+      "Sample-boundary measurements do not certify perceptually seamless looping"
+    ],
+    "deployed_html_sha256": "4ab3105484daf1fadc3c3c75548a548d7d1a6ed6a0b57cad5334e109b44582d7",
+    "deployed_html_matches_source_build": true
+  },
+  "wardrobe_and_layout_validation": {
+    "baseline_main": "b4c597b90999e4cae99babd9f04fa064f1d299e9",
+    "baseline_runtime": "45aec5b63bbd166eec8a5810678bc3042cce2a9c",
+    "date": "2026-12-05",
+    "method": "Assistant-operated desktop Chrome using actual visible controls",
+    "before_fix": {
+      "purchases": [
+        {
+          "item": "Pointed hat",
+          "coins_before": 38,
+          "price": 20,
+          "coins_after": 18
+        },
+        {
+          "item": "Green scarf",
+          "coins_before": 18,
+          "price": 16,
+          "coins_after": 2
+        }
+      ],
+      "scarf_reload": {
+        "coins": 2,
+        "dom_class": "outfit-scarf",
+        "visible": true
+      },
+      "confirmed_bug": "Hat and scarf stay at the sitting-pose location during the Stretch sequence while the cat head moves left and down; screenshots visually confirm the mismatch.",
+      "screenshots_inspected": [
+        "Shop idle hat",
+        "Hat Yawn",
+        "Hat Stretch",
+        "Scarf idle after reload",
+        "Scarf Stretch",
+        "Wardrobe 1366x768",
+        "Wardrobe 1024x768",
+        "Workbench 1024x768",
+        "Cabinet 1024x768",
+        "Town 1024x768"
+      ]
+    },
+    "layout_checks": [
+      {
+        "viewport": [
+          1295,
+          720
+        ],
+        "scene": "shop",
+        "result": "Hat and scarf visible at idle; normal top and bottom controls visible"
+      },
+      {
+        "viewport": [
+          1366,
+          768
+        ],
+        "scene": "wardrobe dialog",
+        "dialog_rect": {
+          "left": 288,
+          "top": 122.7421875,
+          "right": 1078,
+          "bottom": 645.25
+        },
+        "result": "Dialog and four action buttons inside viewport"
+      },
+      {
+        "viewport": [
+          1024,
+          768
+        ],
+        "scene": "wardrobe dialog",
+        "dialog_rect": {
+          "left": 117,
+          "top": 122.7421875,
+          "right": 907,
+          "bottom": 645.25
+        },
+        "result": "Close and all action buttons inside viewport"
+      },
+      {
+        "viewport": [
+          1024,
+          768
+        ],
+        "scene": "workbench",
+        "order_rect": {
+          "left": 146.6667,
+          "top": 170.6667,
+          "right": 297.9917,
+          "bottom": 212.2667
+        },
+        "hint_rect": {
+          "left": 946.1334,
+          "top": 171.7333,
+          "right": 986.6667,
+          "bottom": 204.8
+        },
+        "result": "Recipe book, kettle, bottle, order card, top controls and navigation visible; no observed overlap"
+      },
+      {
+        "viewport": [
+          1024,
+          768
+        ],
+        "scene": "cabinet",
+        "shelf_buttons_inside": 6,
+        "result": "All six ingredients visible and inside viewport; order and navigation visible"
+      },
+      {
+        "viewport": [
+          1024,
+          768
+        ],
+        "scene": "town",
+        "broken_visible_images": 0,
+        "buttons_outside_viewport": 0,
+        "result": "Map, residents and navigation visible"
+      }
+    ],
+    "after_fix": {
+      "method": "Assistant-operated published desktop Chrome, actual visible controls",
+      "hat": [
+        "Idle placement retained",
+        "Yawn inspected",
+        "Stretch follows lowered head instead of floating",
+        "Nuzzle rotates with the cat"
+      ],
+      "scarf": [
+        "Idle placement retained",
+        "Yawn inspected",
+        "Stretch follows lowered neck instead of floating",
+        "Nuzzle follows neck and shared rotation"
+      ],
+      "paired_layers": {
+        "sampled_cat_and_outfit_frames_match": true,
+        "sampled_opacity_targets_match": true,
+        "computed_transform_matches": true,
+        "computed_transform_origin_matches": true,
+        "scope": "Samples during reactions; full 20-frame state sequence covered by VM, not claimed as an exhaustive browser frame review"
+      },
+      "free_owned_outfit_switch": [
+        {
+          "action": "Wear owned scarf",
+          "coins": 5,
+          "outfit": "outfit-scarf"
+        },
+        {
+          "action": "Take off",
+          "coins": 5,
+          "outfit": ""
+        },
+        {
+          "action": "Rewear scarf",
+          "coins": 5,
+          "outfit": "outfit-scarf"
+        }
+      ],
+      "persistence": [
+        "Scarf retained after Craft -> Shop",
+        "Scarf retained after refresh; 2 outfit layers",
+        "Hat retained after refresh; 2 outfit layers",
+        "Wardrobe after refresh: hat wearing, scarf owned, coins 5"
+      ],
+      "layout": [
+        {
+          "viewport": [
+            1024,
+            768
+          ],
+          "scene": "wardrobe dialog",
+          "all_action_buttons_inside": true
+        },
+        {
+          "viewport": [
+            1024,
+            768
+          ],
+          "scene": "shop",
+          "result": "Full interface visible with worn hat"
+        }
+      ],
+      "console_errors_captured": 0,
+      "normal_day_transition": "Day 3 expired during QA and opened its ledger; Start day 4 resumed normally. This is not a fresh complete three-day playtest.",
+      "viewport_restored": true
+    },
+    "author_report": {
+      "feature": "camera and gestures",
+      "status": "reported_working",
+      "reported_on": "2026-12-05",
+      "device": null,
+      "browser": null,
+      "tested_runtime": null,
+      "individual_actions": null
+    },
+    "limits": [
+      "No new independent participant playtest",
+      "User-reported camera success is separate from assistant checks",
+      "No mobile or exhaustive performance certification"
+    ],
+    "runtime_commit": "80abc37a46546cc6f20e2c557cf92977f6610644"
+  },
+  "author_reports": [
+    {
+      "type": "project_author_report",
+      "feature": "live_camera_and_gestures",
+      "status": "reported_working",
+      "reported_on": "2026-12-05",
+      "device": null,
+      "browser": null,
+      "tested_runtime": null,
+      "exact_actions": null,
+      "note": "Author reports camera and gestures working without issues; not an assistant-reproduced camera test or independent full-day participant session"
+    }
   ]
 }
