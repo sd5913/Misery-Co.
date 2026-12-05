@@ -1,6 +1,6 @@
 # Misery & Co.
 
-**[▶ Play online — desktop Chrome](https://sd5913.github.io/Misery-Co./)** · [Download the playable HTML](https://github.com/sd5913/Misery-Co./raw/refs/heads/main/Start-Game.html) · [Browse source](src/)
+**[▶ Play online — desktop Chrome](https://sd5913.github.io/Misery-Co./)** · [Source code — for developers](src/)
 
 **Current release: 5 December 2026 — timer persistence and workbench order fixes.**
 
@@ -15,27 +15,26 @@ Reload preserves remaining business time, customer patience, partial crafting an
 
 ## 1. Play the game
 
-### Play online
+**[Click here to play Misery & Co.](https://sd5913.github.io/Misery-Co./)**
 
-Open **[the online game](https://sd5913.github.io/Misery-Co./)** in desktop Chrome. The public Pages entry was opened and the current workbench order card was observed on 5 December 2026. This was an entry check, not a complete online playthrough or camera test. The deployment follows `main` and may take time to refresh after a change.
+Open this link in desktop Chrome. Share this same link with teammates and playtesters. No download or local-server command is needed for online play. Camera permission and network access are needed only if you enable gesture gardening.
 
-### Download — single-file build
+If a page shows `<!doctype html>` and code, you opened the raw source file. Use the online-play link above to run the game.
 
-**[Download `Start-Game.html`](https://github.com/sd5913/Misery-Co./raw/refs/heads/main/Start-Game.html)** and open it in desktop Chrome — no installation or server needed. GitHub's file preview does not run HTML, so use **Download raw file** first.
+<details>
+<summary>Optional: download a copy for offline play</summary>
 
-This is the current build, generated from [`src/`](src/). It includes the day clock, customer patience, full daily economy, cat wardrobe, music, and the gesture garden. Camera access and an internet connection are only needed for the gesture garden; the core shop game works offline in the browser.
+1. Open the [Start-Game.html file page](https://github.com/sd5913/Misery-Co./blob/main/Start-Game.html).
+2. Use the file toolbar's **Download raw file** control to save it.
+3. Open the downloaded `Start-Game.html` from your Downloads folder in desktop Chrome. The core shop game works offline; the camera engine/model still need the network.
 
-### Editable source
+Opening a `raw.githubusercontent.com` URL in the browser can display source text instead of running or downloading the game. The file download and the online-play link serve different purposes.
 
-To inspect or modify the code, start a local server from the repository root:
+</details>
 
-```sh
-python3 -m http.server 8776 --bind 127.0.0.1 --directory src
-```
+Editable source and local-server setup are for developers; see [Run editable source](#5-run-editable-source). A `localhost` address works only on the computer where the local server is running. It is not the public game link.
 
-Open **http://localhost:8776/** in Chrome. A local server is also required if you want to open the gesture garden from the source version.
-
-> Earlier downloads and their source packages are retained in [Git history](https://github.com/sd5913/Misery-Co./tree/a1bfee26f58ba911dbebfd08a66a9e1aeae53a00/archive). They have been removed from the current file tree so there is one presentation entry point: `Start-Game.html`.
+Earlier builds remain in [Git history](https://github.com/sd5913/Misery-Co./tree/a1bfee26f58ba911dbebfd08a66a9e1aeae53a00/archive). The current entry is `Start-Game.html`.
 
 ---
 
@@ -115,7 +114,7 @@ cd misery-co
 python3 -m http.server 8776 --bind 127.0.0.1 --directory src
 ```
 
-Open **http://localhost:8776/** in Chrome. HTTPS or localhost is recommended for camera use. Camera permission and model loading are separate from the core shop game.
+After the server starts, open `http://localhost:8776/` in Chrome on that same computer. This address is for development, not sharing. HTTPS or localhost is recommended for camera use. Camera permission and model loading are separate from the core shop game.
 
 ---
 
