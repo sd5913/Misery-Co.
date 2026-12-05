@@ -161,7 +161,7 @@ The project author reports that camera and gesture controls worked without issue
 
 ## E. Participant playtest — team to conduct
 
-**Status: not performed / no result recorded.** The team will arrange and report it; assistant-run sessions above are not participant evidence.
+The team’s [playtest feedback and screenshots](../PLAYTEST_FEEDBACK.md) are in the repository root. An independent, uncoached session covering the full checklist below is still pending.
 
 Record actual date, tester role (an anonymous participant ID is sufficient), device/browser, runtime commit, steps, observations, assistance given, problems and next action. Do not prefill a pass or a satisfaction score.
 
