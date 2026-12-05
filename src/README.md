@@ -25,4 +25,6 @@ Open http://localhost:8776/ in desktop Chrome. Camera tracking needs permission 
 
 Run all included checks with `node tools/verify.cjs`, `node tools/verify-garden.cjs`, `node tools/verify-bridge.cjs` and `node tools/verify-presentation.cjs`.
 
-The generated `field/garden-standalone.html` is a build artifact; edit `field/index.html`, `field/app.mjs`, `field/engine.mjs`, `field/recognition.mjs` and `field/style.css` instead. The main downloadable game is `4-LATEST-Start-Game.html` at the build output path `dist/4-LATEST-Start-Game.html` (published as root `Start-Game.html`). The English edition keeps the existing save key and gameplay rules.
+The generated `field/garden-standalone.html` is a build artifact; edit `field/index.html`, `field/app.mjs`, `field/engine.mjs`, `field/recognition.mjs` and `field/style.css` instead. The main downloadable game is `4-LATEST-Start-Game.html` at the build output path `dist/4-LATEST-Start-Game.html` (published as root `Start-Game.html`). The current quota revision keeps the existing save key and inventory. Ordinary bottles now count toward the public quota; warm products and wrong gifts do not.
+
+Current release: **5 December 2026**. `tools/package_complete.py` also writes root `Start-Game.html`. Run `node tools/verify-quota.cjs` for the corrected rules and `python3 tools/verify-release.py` to compare the published HTML with a source rebuild.
