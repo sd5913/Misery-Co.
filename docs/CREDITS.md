@@ -1,25 +1,32 @@
 # Assets and dependencies
 
-## Audio sources — checked 5 December 2026
+## Audio sources — replaced 5 December 2026
 
-The team reports that the music was obtained from **Jianying (剪映)** and selected as commercially usable material. This records the team's source statement; track titles, creators, material IDs and item-specific licence evidence have not yet been identified.
+The background music is by **Aureolus_Omicron**, from the author's [4 Music Box Tracks](https://opengameart.org/content/4-music-box-tracks), released under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/). The original page states that credit is not required; the project retains this attribution. CC0 permits copying, modification and redistribution, including the audio files in this public repository and the standalone HTML game.
 
-| Repository file | Actual game use | Source information currently available | Still to identify |
-| --- | --- | --- | --- |
-| [BGM.MP3](../src/BGM.MP3) | Looping background music outside the orchard | Jianying, according to the team's music-source statement | Exact track, creator, material link/ID and permission for this use |
-| [garden.MP3](../src/garden.MP3) | Looping orchard background music | Jianying, according to the team's music-source statement; per-file catalogue match pending | Exact track, creator, material link/ID and permission for this use |
-| [UI.MP3](../src/UI.MP3) | Click sound for interactive elements | Sound-effect provenance not separately confirmed | Original effect, creator, platform and permission |
-| [bottle.MP3](../src/bottle.MP3) | Loop during kettle stirring | Sound-effect provenance not separately confirmed | Original effect, creator, platform and permission |
+| Repository file | Game use | Source |
+| --- | --- | --- |
+| [BGM.MP3](../src/BGM.MP3) | Shop, workbench and town background loop | Aureolus_Omicron — `musicbox1_spooky_waltz.ogg`, CC0 |
+| [garden.MP3](../src/garden.MP3) | Orchard background loop | Aureolus_Omicron — `musicbox3_sad_tune.ogg`, CC0 |
+| [UI.MP3](../src/UI.MP3) | Interactive-element click | Procedurally synthesized 90 ms wooden tap, CC0 |
+| [bottle.MP3](../src/bottle.MP3) | Kettle-stirring loop | Procedurally synthesized 6-second liquid/small-bubble loop, CC0 |
 
-File roles were checked against [audio.js](../src/audio.js). All four MP3 ID3 headers contain an encoder tag but no track-title or artist field. A public search using the older repository audio filename did not identify a reliable matching catalogue item. No unrelated search result is used as an attribution.
+### Music download and processing
 
-### Scope of the source check
+Original attachment: [4_music_box_tracks_ogg.zip](https://opengameart.org/sites/default/files/4_music_box_tracks_ogg.zip). Downloaded archive SHA-256: `93b451f01ea4d530ee41b2239ae23f9be7d5a3b55354bb9893c736a4bd193b2f`.
 
-The [official Jianying materials agreement](https://sf1-cdn-tos.douyinstatic.com/obj/ies-hotsoon-draft/vco/f72e9cd9-cc19-4db7-ba74-0794833ce854.html) distinguishes permitted uses and includes restrictions for some materials, standalone distribution and extractable assets. A commercial-use label alone is therefore not treated here as evidence of permission to embed these particular audio files in a public web game and source repository. That item-specific scope remains to be confirmed.
+| Original file | SHA-256 before processing |
+| --- | --- |
+| `musicbox1_spooky_waltz.ogg` | `942fa53fd72dc52cd4d9beae79854d1f111fba6e3d8891b0c95ad70a000e7070` |
+| `musicbox3_sad_tune.ogg` | `4f1ca828a308aee091d900eaac55330dc1eb8890d2de5e103bfbf13d3e888fa2` |
 
-The teammate who selected/exported the audio should recover the material page or original project record, note the title/creator/material ID, and retain the applicable permission evidence. If this use is not covered, the team can obtain appropriate permission or choose replacement audio with suitable terms; no replacement is made by this documentation update.
+Both tracks were converted to 128 kbps, 44.1 kHz stereo MP3, with a mild 6500 Hz low-pass filter, level matching and 8 ms fades at each end to reduce loop clicks. Melody and playback speed were unchanged. These measures do not guarantee perceptually seamless looping; no listening pass or broad device validation is claimed here.
 
-The project does not claim authorship of third-party music or sound effects. No blanket redistribution licence is granted for the bundled audio by this document.
+### Generated sound effects and replacement scope
+
+[make_sound_effects.py](../src/tools/make_sound_effects.py) synthesizes the two sound effects without third-party samples, with Codex assistance. The generated effects are released under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/).
+
+All four earlier audio files of unconfirmed provenance have been replaced in the current source and packaged game. The new package contains none of those earlier files; their previous revisions remain in Git history. The team does not claim authorship of Aureolus_Omicron's music.
 
 
 ## Visual assets and AI assistance
