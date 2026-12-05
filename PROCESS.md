@@ -40,3 +40,10 @@ The baseline integrated source is `717a03884ec370228ab5fe8ab14f7b573658282e` on 
 ## AI assistance
 
 ChatGPT/Codex assisted with implementation, translation, packaging, automated checks and this documentation under the author's direction. Supplied references and feedback determined the visual constraints and revisions. Automated checks and author approval are recorded without claiming a participant test or inventing individual contribution records.
+
+
+## Repository cleanup — 5 December 2026
+
+Removed duplicate historical builds, source ZIPs and copied assets from the current `archive/` folder. The exact pre-cleanup files remain in [Git history](https://github.com/sd5913/Misery-Co./tree/a1bfee26f58ba911dbebfd08a66a9e1aeae53a00/archive). Removed obsolete `package.py` / `package_github.py`, an unused translation lookup, and the superseded source validation note; the source README now links the shared test record. Current game code, assets, audio, character design sheets, screenshots, storyboard, workflow, Pages redirect and playable HTML are retained. No gameplay change is included.
+
+Validation: existing four Node checks and `package_complete.py` passed on the cleaned source snapshot. This was source/build validation, not a new browser or participant playtest. The deployed `Start-Game.html` is unchanged.
