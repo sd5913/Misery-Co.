@@ -1,6 +1,26 @@
 # Development process
 
-## Current delivery — 26 November 2026
+## Current delivery — 06eb99b, 5 December 2026
+
+The runtime is **timer persistence and workbench order fixes**, following the ordinary-bottle quota correction. [Play online](https://sd5913.github.io/Misery-Co./) · [current tests](docs/TEST_RECORDS.md) · [feature status](docs/FEATURE_STATUS.md) · [release details](src/PLAYTEST_FIXES.md).
+
+| Observed issue | Decision and change | Evidence / next action |
+| --- | --- | --- |
+| Assistant three-day run found refresh restoring a full day | Save day time, patience, scene, crafting presentation and ledger state | Current UI lifecycle suite and focused Chrome reload/settlement observations; no claim of a new post-fix three-day run |
+| Workbench hid the current customer's order | Add compact order reference in workbench/cabinet and departure notice | Chrome observed replacement order and checked spacing |
+| Homepage omitted an existing live deployment | Put Pages link at top; retain download and source entry | Pages loaded current order card in Chrome on 5 December |
+| Different documents described different releases/check counts | Align README, feature table, test index, player/source guides and JSON to runtime 06eb99b | This is documentation-only; game code/build unchanged |
+| Automated/assistant checks do not establish player motivation | Leave participant test explicitly pending | Team will conduct the real-player test and record actual results |
+
+Current next actions:
+- Team: conduct the independent full-day playtest and decide the actual facilitator/tester; existing board assignments can be used or confirmed by the team.
+- Team: record genuine tutor feedback, participant observations and follow-up owners in the linked board/process record; no new feedback is invented here.
+- Developers: respond to reproducible findings and rerun affected checks.
+- Camera/device testing and asset-source confirmation remain separate pending work.
+
+The sections below preserve earlier dates and decisions. Their references to a deliveries-only quota, an unmatched build or pending browser work describe earlier versions.
+
+## Historical delivery — 26 November 2026
 
 The author requested the approved English team preview on `main`, with editable source and clear reviewer entry points. No new branch is created for this delivery. Earlier experiments remain on `demo/orchard-animation`.
 
@@ -26,7 +46,7 @@ Playtesting on 28–30 November produced a run of changes to the day loop. They 
 | The Town Hall task was free money and duplicated the quota | Remove accept/claim and fold the reward into the quota subsidy | `claimTask` and both task fields deleted; tests updated |
 | The published `Start-Game.html` no longer matches `src/` | Leave the distribution alone while iterating, but record the drift in the README and feature status | Rebuild and republish before the next review |
 
-## Next team actions
+## Next team actions recorded at the earlier delivery
 
 - Project lead: assign an independent playtest facilitator and tester on the [team board](https://github.com/orgs/sd5913/projects/30/views/1). No owner has been assigned by this publication.
 - Assigned facilitator: run the scenarios in [TEST_RECORDS.md](docs/TEST_RECORDS.md), record actual observations and the tested commit.
