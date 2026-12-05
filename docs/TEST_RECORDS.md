@@ -54,3 +54,8 @@ Ask someone who did not build the game to play one whole day without guidance. R
 13. Buy and wear each cat outfit and check that it sits on the cat rather than floating.
 
 No tester identity, satisfaction score, browser pass, live-camera success or team contribution is invented in this record. Teacher Issue #2 remains open until evidence supports its playtest questions.
+
+
+## Cleanup check — 5 December 2026
+
+Baseline: `a1bfee26f58ba911dbebfd08a66a9e1aeae53a00`. A local source copy excluding the obsolete files passed `verify.cjs`, `verify-garden.cjs`, `verify-bridge.cjs`, `verify-presentation.cjs` and `package_complete.py`. All copied runtime assets were hash-matched to the baseline. These checks validate the cleanup/build only; no gameplay fix, new browser pass or participant result is claimed. Root `Start-Game.html` and all runtime source/assets are retained without changes.
