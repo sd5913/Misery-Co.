@@ -1,6 +1,6 @@
 # Misery & Co. — English presentation source
 
-This is the integrated garden prototype localized for the class presentation. See [PLAY_GUIDE_EN.md](PLAY_GUIDE_EN.md) for controls and [VALIDATION.md](VALIDATION.md) for the scope of checks.
+This is the integrated garden prototype localized for the class presentation. See [PLAY_GUIDE_EN.md](PLAY_GUIDE_EN.md) for controls and [the shared test record](../docs/TEST_RECORDS.md) for the scope of checks.
 
 ## Run source
 
