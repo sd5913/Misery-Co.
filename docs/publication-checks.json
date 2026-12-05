@@ -1,79 +1,214 @@
 {
   "date": "2026-12-05",
-  "baseline": "262c905b78b96d170d63db8dc94b654d622d3dee",
-  "scope": "Ordinary-bottle quota fix and source/distribution alignment",
+  "timezone": "Asia/Hong_Kong",
+  "release": "Timer persistence and workbench order fixes",
+  "runtime_commit": "06eb99b5e7f97fb2324eb2c854e7c3db704ce8cf",
+  "source": "src/",
+  "playable": "Start-Game.html",
+  "online_url": "https://sd5913.github.io/Misery-Co./",
+  "documentation_scope": "Documentation reconciliation only; no runtime/build changes in this publication",
   "checks": [
     {
       "command": "node src/tools/verify.cjs",
       "pass": true,
-      "output": "PASS: three raw-ingredient recipes, each ingredient x1, wrong recipe consumption, coins, tips, customer preferences, warmth spending, ordinary-bottle quota, harvest/day reset, persistent intermediates, return materials, max batch, malformed save, daily quota and fines, customer rotation and walk-aways, patience tip.\n"
-    },
-    {
-      "command": "node src/tools/verify-quota.cjs",
-      "pass": true,
-      "output": "PASS: warm and wrong gifts excluded, ordinary quota credit, subsidy/rent, repeat fines, reset, save migration, achievable late-day quota\n"
+      "output": "PASS: three raw-ingredient recipes, each ingredient x1, wrong recipe consumption, coins, tips, customer preferences, warmth spending, ordinary-bottle quota, harvest/day reset, persistent intermediates, return materials, max batch, malformed save, daily quota and fines, customer rotation and walk-aways, patience tip.\n",
+      "stderr": ""
     },
     {
       "command": "node src/tools/verify-garden.cjs",
       "pass": true,
-      "output": "PASS: garden -> stock -> crafting -> customer -> municipal task -> next day; replay protection, full-stock pending, restore and old saves\n"
+      "output": "PASS: garden -> stock -> crafting -> customer -> municipal task -> next day; replay protection, full-stock pending, restore and old saves\n",
+      "stderr": ""
     },
     {
       "command": "node src/tools/verify-bridge.cjs",
       "pass": true,
-      "output": "PASS: iframe handshake, source validation, inventory sync, duplicate messages, save-and-return, DOM order\n"
+      "output": "PASS: iframe handshake, source validation, inventory sync, duplicate messages, save-and-return, DOM order\n",
+      "stderr": ""
     },
     {
       "command": "node src/tools/verify-presentation.cjs",
       "pass": true,
-      "output": "PASS: English runtime text, feather viewport rule, discrete walk frames, stable collecting pose, cancel-to-idle, unchanged inventory\n"
+      "output": "PASS: English runtime text, feather viewport rule, discrete walk frames, stable collecting pose, cancel-to-idle, unchanged inventory\n",
+      "stderr": ""
+    },
+    {
+      "command": "node src/tools/verify-quota.cjs",
+      "pass": true,
+      "output": "PASS: warm and wrong gifts excluded, ordinary quota credit, subsidy/rent, repeat fines, reset, save migration, achievable late-day quota\n",
+      "stderr": ""
+    },
+    {
+      "command": "node src/tools/verify-session.cjs",
+      "pass": true,
+      "output": "PASS: passive timer saves, reload, patience, customer change, partial stir/pour, funnel, finished/sludge, expired ledger, one-time settlement, legacy migration, order card and pauses\n",
+      "stderr": ""
     },
     {
       "command": "python3 src/tools/verify-release.py",
       "pass": true,
-      "output": "Packaged root Start-Game.html, matching dist HTML, guide, editable source and ZIP.\nPASS: published Start-Game.html matches source rebuild byte for byte\n"
+      "output": "Packaged root Start-Game.html, matching dist HTML, guide, editable source and ZIP.\nPASS: published Start-Game.html matches source rebuild byte for byte\n",
+      "stderr": ""
     }
   ],
   "distribution": {
-    "sha256": "71fc66a841f1dba114365af4dcfe23008aa1ce806823c1cc7badc5d88b85ba64",
-    "bytes": 25736857,
-    "source_rebuild_matches": true,
-    "packaged_scripts_parse": 9,
-    "runtime_Han_characters": 0
+    "sha256": "6abd514bd6bc270a0bddbcbea18daf891843e2b30c9e2f4f83069d49f93ab6cc",
+    "git_blob_sha": "b7a2dff73a775eca3b48aa13c36e9f43d3cdeea7",
+    "bytes": 25740268,
+    "source_rebuild_matches": true
+  },
+  "browser_sessions": [
+    {
+      "id": "A",
+      "runtime_commit": "1f0c1cd9184e45859e4734572022eb1a983d31c8",
+      "type": "Assistant-operated desktop Chrome, pre-fix three-day run",
+      "day_end_methods": [
+        "automatic expiry",
+        "automatic expiry",
+        "Close Shop"
+      ],
+      "day4_opened_for_deduction_only": true,
+      "days": [
+        {
+          "day": 1,
+          "ordinary_sales": 2,
+          "warm_deliveries": 0,
+          "crafted": 1,
+          "failed": 0,
+          "income": 15,
+          "subsidy": 8,
+          "rent": 5,
+          "fine": 0,
+          "next_day_coins": 60
+        },
+        {
+          "day": 2,
+          "ordinary_sales": 0,
+          "warm_deliveries": 1,
+          "crafted": 3,
+          "failed": 1,
+          "income": 17,
+          "subsidy": 0,
+          "rent": 5,
+          "fine": 6,
+          "next_day_coins": 66
+        },
+        {
+          "day": 3,
+          "ordinary_sales": 0,
+          "warm_deliveries": 2,
+          "crafted": 1,
+          "failed": 0,
+          "income": 20,
+          "subsidy": 0,
+          "rent": 5,
+          "fine": 10,
+          "next_day_coins": 71
+        }
+      ],
+      "limits": [
+        "Day 3 intentionally refreshed and was extended by the then-existing timer bug",
+        "Not a participant session or post-fix three-day pass"
+      ],
+      "findings": [
+        "Reload reset remaining day time",
+        "Workbench did not show the current order"
+      ]
+    },
+    {
+      "id": "B",
+      "runtime_commit": "06eb99b5e7f97fb2324eb2c854e7c3db704ce8cf",
+      "type": "Assistant-operated local Chrome, focused post-fix regression before publication",
+      "observations": [
+        "Clock 2:46 to 2:44 across refresh; patience 78% to 74%",
+        "Partial stirring retained 0.375",
+        "Continued recipe produced one product, coins 42 to 48",
+        "Finished product, coins and scene survived refresh",
+        "Herald departure and Grandma/Moonlit Rest order displayed",
+        "Ledger survived refresh; next-day rent applied once, 48 to 43",
+        "Order card and cabinet/tea rectangles did not overlap"
+      ],
+      "console_errors_captured": 0,
+      "limits": [
+        "Post-fix natural expiry covered by UI lifecycle test, not a fresh full timed browser run",
+        "Partial pour/funnel/legacy/malformed session covered by automated lifecycle tests"
+      ]
+    },
+    {
+      "id": "C",
+      "runtime_commit": "1f0c1cd9184e45859e4734572022eb1a983d31c8",
+      "type": "Assistant-operated Chrome, unchanged wardrobe code",
+      "observations": [
+        "Red collar cost 12, coins 71 to 59",
+        "Visible collar and worn/owned state persisted on refresh"
+      ],
+      "limits": [
+        "Hat and scarf not both visually tested",
+        "No food or feeding feature in current runtime"
+      ]
+    },
+    {
+      "id": "D",
+      "type": "Assistant-operated Chrome, public Pages entry check",
+      "observations": [
+        "Root redirected to /Misery-Co./Start-Game.html",
+        "HUD loaded and current workbench order card appeared"
+      ],
+      "limits": [
+        "No full online route or live-camera claim",
+        "Exact deployed blob was not hash-verified during entry check"
+      ]
+    }
+  ],
+  "participant_test": {
+    "status": "not_performed",
+    "responsibility": "Team will conduct and record actual results",
+    "result": null
   },
   "limits": [
-    "State/mocked-interface checks and syntax validation are not a browser playtest",
-    "Independent full-day participant test not performed",
-    "Live camera and real-time pacing not certified"
+    "Automated state/mock checks and assistant browser actions are not independent participant evidence",
+    "Live camera, mobile/touch, every harvest/drag route, all outfits and performance not certified",
+    "No new participant score, identity or tutor feedback invented"
   ],
-  "browser_smoke": {
-    "type": "Assistant-run desktop Chrome, not participant playtest",
-    "html_commit": "16d4c11607c90df7cd0fb112804fd0d5031ba2cb",
-    "ordinary_sale_progress": [
-      "0/2",
-      "1/2",
-      "2/2"
-    ],
-    "settlement": {
-      "income": 8,
-      "subsidy": 8,
-      "rent": 5,
-      "fine": 0,
-      "net": 11
+  "historical_quota_release": {
+    "baseline": "262c905b78b96d170d63db8dc94b654d622d3dee",
+    "scope": "Ordinary-bottle quota fix and source/distribution alignment",
+    "distribution": {
+      "sha256": "71fc66a841f1dba114365af4dcfe23008aa1ce806823c1cc7badc5d88b85ba64",
+      "bytes": 25736857,
+      "source_rebuild_matches": true,
+      "packaged_scripts_parse": 9,
+      "runtime_Han_characters": 0
     },
-    "next_day": {
-      "day": 2,
-      "coins": 53,
-      "warmth": 62,
-      "bottles": 3,
-      "quotaSales": 0
-    },
-    "reload_preserved_progress": true,
-    "not_covered": [
-      "Independent player comprehension",
-      "Live camera",
-      "Full real-time day expiry",
-      "Full browser crafting flow"
-    ]
+    "browser_smoke": {
+      "type": "Assistant-run desktop Chrome, not participant playtest",
+      "html_commit": "16d4c11607c90df7cd0fb112804fd0d5031ba2cb",
+      "ordinary_sale_progress": [
+        "0/2",
+        "1/2",
+        "2/2"
+      ],
+      "settlement": {
+        "income": 8,
+        "subsidy": 8,
+        "rent": 5,
+        "fine": 0,
+        "net": 11
+      },
+      "next_day": {
+        "day": 2,
+        "coins": 53,
+        "warmth": 62,
+        "bottles": 3,
+        "quotaSales": 0
+      },
+      "reload_preserved_progress": true,
+      "not_covered": [
+        "Independent player comprehension",
+        "Live camera",
+        "Full real-time day expiry",
+        "Full browser crafting flow"
+      ]
+    }
   }
 }
