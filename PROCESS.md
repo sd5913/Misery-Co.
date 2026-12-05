@@ -4,7 +4,7 @@
 
 The team could not recover reliable identities and permissions for the earlier audio and requested replacements matching the rainy dark-fairytale setting. We selected two music-box loops by Aureolus_Omicron under CC0: *Spooky Waltz* for the shop/workbench/town and *Sad Tune* for the orchard. Short click and liquid-stir effects were synthesized with Codex assistance, without third-party samples. [Sources and licence](docs/CREDITS.md).
 
-All four source MP3s were replaced and the standalone HTML rebuilt. Volume matching, a mild low-pass filter and short edge fades were applied to the music. Existing sound controls, scene switching, save data and gameplay code were retained. Six Node suites, decoding/peak checks and source/build comparison passed; this does not establish subjective listening quality or cross-device reliability. [Current validation](docs/TEST_RECORDS.md#audio-refresh--5-december-2026).
+All four source MP3s were replaced and the standalone HTML rebuilt. Volume matching, a mild low-pass filter and short edge fades were applied to the music. Existing sound controls, scene switching, save data and gameplay code were retained. Six Node suites, decoding/peak checks and source/build comparison passed. A focused published Chrome check then verified shop/orchard switching, mute, settings persistence and stir playback/stop; this does not establish subjective listening quality or cross-device reliability. [Current validation](docs/TEST_RECORDS.md#audio-refresh--5-december-2026).
 
 ## Gameplay baseline — 06eb99b, 5 December 2026
 

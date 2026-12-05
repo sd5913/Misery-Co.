@@ -10,7 +10,7 @@ Current runtime: [`45aec5b`](https://github.com/sd5913/Misery-Co./commit/45aec5b
 | B — fix regression | `06eb99b` timer/order release; gameplay unchanged in the audio refresh | Six Node suites + rebuild comparison; focused assistant-operated Chrome | Saved time/patience, partial stirring, finished bottle, order change, ledger reload and one-time settlement |
 | C — cat wardrobe | Same pre-fix runtime as A; wardrobe code unchanged in current release | Assistant-operated desktop Chrome | Red collar purchase, visible wear and saved ownership; not all outfits |
 | D — online entry | Timer/order Pages build, observed 5 December before the audio refresh | Assistant-operated desktop Chrome | Public entry loaded and current workbench order card appeared; entry check, not a full online route |
-| F — audio refresh | `45aec5b` | MP3 decoding/peak inspection, six Node suites and rebuilt-file comparison | Four replacements decode; no clipped samples; standalone embeds the exact source audio. Does not establish subjective quality or cross-device playback |
+| F — audio refresh | `45aec5b` | MP3 decoding/peak inspection, six Node suites, rebuilt-file comparison and assistant-operated published Chrome | Four replacements decode; source/package match; shop/orchard switching, mute, saved settings and stir start/stop observed. Does not establish subjective quality or cross-device playback |
 | E — independent player session | To be selected by team | **Not performed / no result recorded** | Team will test comprehension, motivation and unaided failure recovery |
 
 A and B are different sessions/versions: the three-day run must not be presented as a new three-day pass after the fix. No camera success, participant identity, satisfaction score or tutor meeting is invented.
@@ -94,6 +94,14 @@ Replaced four unidentified audio assets with two documented CC0 music-box tracks
 | bottle.MP3 | 6.000 s | 0.3319 | -23.22 dBFS | 0.00643 |
 
 The UI sound contains a 90 ms tap followed by short silence for reliable MP3 decoding. Sample-boundary measurements do not establish perceptually seamless looping. The effects can be regenerated with `python3 src/tools/make_sound_effects.py --output-dir /tmp/misery-sfx`; MP3 conversion requires FFmpeg separately. No third-party audio samples are used by that script.
+
+Published desktop Chrome checks on 5 December (audio runtime `45aec5b`):
+
+- The new shop track decoded as 106.667 seconds and played after interaction; orchard track decoded as 156 seconds. All four audio elements had no media errors.
+- Entering Old Orchard paused the shop track and played the orchard track; returning to the workshop/cabinet reversed this.
+- Turning music off paused and muted it. Music level 22% → 24% and UI sound off survived reload; music was then restored to 22%, UI sound on at its original 30%.
+- The click sound completed playback. Holding Stir for 2.6 seconds changed the stirring sound from no played range to about 2.53 seconds played; releasing paused it and reset its time to zero. Its loop flag remained enabled.
+- No error-level console entries were captured at final inspection. This was a focused audio-control check, not a new full-day or independent participant test.
 
 Six existing Node suites and `verify-release.py` passed again. Embedded MP3 data matches all four source files exactly. The gameplay JavaScript, audio controls and main source HTML were compared with the previous main snapshot and are unchanged. No independent-player or live-camera result is added by this update.
 

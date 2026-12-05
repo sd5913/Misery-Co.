@@ -27,7 +27,7 @@ Evidence types are separate: automated state/mock tests, assistant-operated Chro
 | Cat food / feeding | Not implemented | No food exchange or feeding action in current menu/model |
 | Six-bed gesture garden / inventory bridge | Implemented | State and mocked bridge checks cover deposits, duplicates and overflow. Browser demo reached growth/harvest and did not add real stock |
 | Live camera hand tracking | Implemented, device-dependent | Not verified in these sessions; team must check camera/model loading, recognition and shutdown on their device |
-| Music and sound controls | Implemented; audio replaced | Two documented CC0 music-box tracks and procedural click/stir effects. Four MP3s decode, with no clipped samples; packaged audio matches source. Controls retain their existing implementation. Broad device/listening review is not certified |
+| Music and sound controls | Implemented; audio replaced | Two documented CC0 music-box tracks and procedural click/stir effects. Four MP3s decode, with no clipped samples; packaged audio matches source. Published Chrome verified shop/orchard switching, mute, saved settings and stirring playback/stop. Broad device/listening review is not certified |
 | English runtime | Implemented | Runtime text scan passes; supplied illustrated assets retained |
 | Source/build match | Verified for current runtime | Six Node suites and source rebuild comparison pass; playable blob SHA recorded in JSON |
 | Online entry | Available | Pages redirected to Start-Game.html, loaded HUD and current order card in Chrome; no full online-route/camera claim |

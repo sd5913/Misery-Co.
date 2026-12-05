@@ -159,6 +159,24 @@
         "No full online route or live-camera claim",
         "Exact deployed blob was not hash-verified during entry check"
       ]
+    },
+    {
+      "id": "F",
+      "runtime_commit": "45aec5b63bbd166eec8a5810678bc3042cce2a9c",
+      "type": "Assistant-operated desktop Chrome, published Pages audio check",
+      "observations": [
+        "Four replacement MP3s decoded with no media errors; shop 106.667s and orchard 156s",
+        "Shop track played after interaction; orchard paused shop and played its own track; workshop restored shop track",
+        "Music off paused and muted playback; volume setting 24 and UI sound off persisted after reload",
+        "Original settings restored: music on at 22 percent, UI sound on at 30 percent",
+        "Stir audio played range changed from zero to about 2.53 seconds during a 2.6-second hold; release paused and reset time to zero"
+      ],
+      "console_errors_captured": 0,
+      "limits": [
+        "Not a subjective listening or cross-device quality guarantee",
+        "Not a new full-day or participant playtest",
+        "Full music-loop endpoints inspected as samples, not replayed end-to-end in this Chrome session"
+      ]
     }
   ],
   "participant_test": {
@@ -265,6 +283,8 @@
       "Not an independent participant test",
       "No subjective listening or broad device reliability claim",
       "Sample-boundary measurements do not certify perceptually seamless looping"
-    ]
+    ],
+    "deployed_html_sha256": "4ab3105484daf1fadc3c3c75548a548d7d1a6ed6a0b57cad5334e109b44582d7",
+    "deployed_html_matches_source_build": true
   }
 }
