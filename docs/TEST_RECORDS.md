@@ -73,3 +73,16 @@ No tester identity, satisfaction score, browser pass, live-camera success or tea
 ## Cleanup check — 5 December 2026
 
 Baseline: `a1bfee26f58ba911dbebfd08a66a9e1aeae53a00`. A local source copy excluding the obsolete files passed `verify.cjs`, `verify-garden.cjs`, `verify-bridge.cjs`, `verify-presentation.cjs` and `package_complete.py`. All copied runtime assets were hash-matched to the baseline. These checks validate the cleanup/build only; no gameplay fix, new browser pass or participant result is claimed. Root `Start-Game.html` and all runtime source/assets are retained without changes.
+
+
+## Assistant browser check — 5 December 2026
+
+Executed in desktop Chrome against the published HTML at commit `16d4c11607c90df7cd0fb112804fd0d5031ba2cb` (same HTML blob as the completed release).
+
+- Initial observed state: day 1, 42 coins, warmth 65%, three ordinary bottles, quota 0/2.
+- First ordinary sale: 46 coins, two bottles remaining, quota 1/2.
+- Second sale and Close Shop: ordinary bottles 2, quota 2/2 met, income +8, subsidy +8, rent -5, no fine, net income +11.
+- Start day 2: 53 coins, warmth 62%, three ordinary bottles, quota reset to 0/2.
+- Browser reload retained day 2, 53 coins and the restored inventory/quota display.
+
+This is a focused assistant-run browser smoke check, not an independent player session, a full three-minute timing test, a camera test or complete crafting-input coverage. Correct/wrong product quota exclusion and late-day reachability are covered by the automated state tests, not claimed as browser-played here.
