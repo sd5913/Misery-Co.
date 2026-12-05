@@ -1,4 +1,18 @@
-# Test record — 26 November 2026
+# Current tests — 5 December 2026 quota release
+
+Current source: `src/`. Distribution: root `Start-Game.html`. Baseline: `262c905b78b96d170d63db8dc94b654d622d3dee` (after repository cleanup).
+
+## Current automated acceptance
+
+Five Node suites and the release comparison are recorded in [publication-checks.json](publication-checks.json). Regression scenarios cover ordinary sales, correct warm orders, wrong gifts, subsidy/rent, repeated missed-day fines, next-day reset, existing saves and an achievable quota through day 100. The published HTML must match a fresh source rebuild byte for byte. Packaged scripts are syntax-checked separately.
+
+These checks do not certify independent participant understanding, live-camera behavior or real-time pacing. The teacher-prioritized external-player full-day session remains pending. Browser observations, if recorded below, are assistant-run and separate from participant evidence.
+
+## Historical test records
+
+The sections below belong to their original dates and source versions. Their deliveries-only rules and distribution-drift statements have been superseded by the 5 December ordinary-bottle release above. The current evidence JSON no longer represents the old 26 November build; its historical copy remains in Git history.
+
+### Test record — 26 November 2026
 
 Build under review: English Iteration 04, feather-fixed standalone distribution. Baseline source: `demo/orchard-animation@717a03884ec370228ab5fe8ab14f7b573658282e`. Test commands below run against the published `src/` snapshot; source and distribution are linked by the build/hash checks.
 
