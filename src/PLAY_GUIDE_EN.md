@@ -1,6 +1,6 @@
 # Misery & Co. — English Garden Edition
 
-Open `4-LATEST-Start-Game.html` in desktop Chrome. It contains the game code, styles and artwork; the camera model/engine still need a network connection. Camera video is processed locally.
+Open `Start-Game.html` in desktop Chrome. It contains the game code, styles and artwork; the camera model/engine still need a network connection. Camera video is processed locally.
 
 ## Play one day
 
@@ -10,7 +10,7 @@ Open `4-LATEST-Start-Game.html` in desktop Chrome. It contains the game code, st
 4. Light the burner. When warm, hold the stir control. Then hold the pour control, or drag the kettle toward the receiving bottle.
 5. A finished product appears automatically after pouring. The green return control goes to the counter. Click the finished product to deliver it.
 6. The rain-bottle sale control sells a traditional bottle for four coins, up to three per day.
-7. Town Hall shows today's quota. Only custom deliveries count toward it, so meet the quota for an +8 coin subsidy; miss it and pay a fine. Close the shop for the ledger, then start the next day.
+7. Town Hall shows today's ordinary-bottle quota. Sell ordinary rain bottles for quota credit and a possible +8 subsidy; requested warm products raise warmth instead. Wrong gifts cannot satisfy the quota. Close the shop for the ledger, then start the next day.
 
 Recipes: **Evening Bellflower + Collected Rainwater → Blooming Shower**; **Spotted Mushroom + Raven Feather → Moonlit Rest**; **Lantern Berries + Rust Maple Leaf + Collected Rainwater → Butterfly Lantern**. Incorrect combinations consume their ingredients and produce green sludge.
 
@@ -20,7 +20,7 @@ A day lasts **3:00**. The clock in the top bar pauses while a dialog is open, wh
 
 Each customer waits **50 seconds**. The top bar shows a face and a percentage: 🙂 from 100% down to 60%, 😐 down to 30%, 😠 below that. When it reaches zero the customer leaves and the next one steps in. A customer who leaves counts as no sale and no quota credit. Delivering the item they asked for while the face is still 🙂 pays **2 extra coins**.
 
-The ledger lists income, items sold, custom deliveries, **municipal quota**, **municipal subsidy**, **daily rent**, **quota fine** and the net purse. The quota counts **custom deliveries only** — traditional rain bottles pay 4 coins each but do not count. Meeting the quota pays **+8 coins**; missing it costs **6**, or **10** after a day you also missed (day one is free). Rent is **5 coins** every day.
+The ledger lists income, items sold, custom deliveries, **municipal quota**, **municipal subsidy**, **daily rent**, **quota fine** and the net purse. The quota counts **ordinary rain bottles only**: each sale pays 4 coins and adds one quota credit. Sell 2 on days 1–4, then 3 each day. Three restock every morning, so the quota stays achievable. Requested warm products raise warmth; neither warm products nor wrong gifts count toward the public quota. Meeting the quota pays **+8 coins**; missing it costs **6**, or **10** after a day you also missed (day one is free). Rent is **5 coins** every day.
 
 ## Warmth, tea and the wardrobe
 
@@ -52,3 +52,5 @@ The **✿** entry in town, orchard or cabinet opens the six-bed garden. Enable t
 **30 November 2026 — daily economy.** Added the 3:00 day clock and closing curtain, customer patience with walk-aways, the deliveries-only quota with subsidy and fines, daily rent, warmth as spendable currency with overnight decay, the tea item, the lantern night bonus and the cat wardrobe. The old opt-in municipal task was removed: its reward is now the quota subsidy. Save data from earlier builds still loads; new counters default to zero.
 
 Still not implemented: a narrative campaign, weekly suspicion or shop-closure rules, and any ending state.
+
+**5 December 2026 — current release.** Ordinary-bottle quota restored and capped at daily supply; warm and wrong gifts never count toward that quota. Root Start-Game.html is regenerated from current source. Existing inventory, coins, warmth and garden saves are retained; ordinary sales in an existing day are inferred from the remaining daily bottles.
