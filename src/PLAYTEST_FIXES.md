@@ -1,5 +1,7 @@
 # Playtest fixes — 5 December 2026
 
+Current runtime: [`06eb99b`](https://github.com/sd5913/Misery-Co./commit/06eb99b5e7f97fb2324eb2c854e7c3db704ce8cf). [Play online](https://sd5913.github.io/Misery-Co./) · [Canonical test/version index](../docs/TEST_RECORDS.md) · [Feature status](../docs/FEATURE_STATUS.md). Later documentation-only commits do not change this runtime version.
+
 This release follows the quota build tested from main commit `1f0c1cd9184e45859e4734572022eb1a983d31c8`. The reward design, recipes, income and quota rules are unchanged.
 
 ## Changes
@@ -27,4 +29,4 @@ Existing suites `verify.cjs`, `verify-garden.cjs`, `verify-bridge.cjs`, `verify-
 
 ## Limits
 
-Natural timer expiry/legacy migration/corrupt session handling were covered by the UI lifecycle test; a new complete three-day Chrome run was not repeated. Camera recognition, mobile layout and human-player enjoyment were not retested. The old three-day playtest remains separate evidence.
+Natural timer expiry/legacy migration/corrupt session handling were covered by the UI lifecycle test; a new complete three-day Chrome run was not repeated. Camera recognition, mobile layout and human-player enjoyment were not retested. The pre-fix three-day run, its findings, the later wardrobe/online checks and the pending team participant session are indexed separately in [TEST_RECORDS.md](../docs/TEST_RECORDS.md). The team will perform the participant test; no result is recorded yet.
