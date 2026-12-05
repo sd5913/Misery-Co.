@@ -62,13 +62,20 @@
 /* The cat's wardrobe: a small shop button plus three CSS-drawn outfits. */
 #catShopBtn{font-size:20px;padding:12px 14px}
 #catOutfit{position:absolute;inset:0;pointer-events:none}
-#catOutfit::before,#catOutfit::after{content:'';position:absolute}
-#catOutfit.outfit-collar::before{left:62px;top:104px;width:70px;height:14px;border-radius:8px;background:linear-gradient(#d9544a,#a6322c);box-shadow:0 1px 3px #0006}
-#catOutfit.outfit-collar::after{left:92px;top:114px;width:12px;height:12px;border-radius:50%;background:#e8c46a;box-shadow:0 1px 3px #0006}
-#catOutfit.outfit-hat::before{left:58px;top:0;width:0;height:0;border-left:36px solid transparent;border-right:36px solid transparent;border-bottom:46px solid #3c4c5c;transform:rotate(-5deg)}
-#catOutfit.outfit-hat::after{left:50px;top:44px;width:94px;height:12px;border-radius:50%;background:#2c3a47}
-#catOutfit.outfit-scarf::before{left:60px;top:100px;width:76px;height:16px;border-radius:9px;background:linear-gradient(#7fa06a,#4e6f44)}
-#catOutfit.outfit-scarf::after{left:104px;top:112px;width:16px;height:52px;border-radius:6px;background:linear-gradient(#7fa06a,#4e6f44);transform:rotate(6deg)}
+/* Two pose layers follow the two cat atlas layers during their crossfade. The
+   inner +5/+10 compensates the sprite's -5/-10 offset, retaining idle placement. */
+.cat-outfit-layer{position:absolute;left:-5px;top:-10px;width:200px;height:250px;opacity:0;pointer-events:none;transition:opacity .12s ease-in-out;transform-origin:50% 96%}
+.cat-outfit-shape{position:absolute;left:5px;top:10px;width:190px;height:230px;pointer-events:none}
+.cat-outfit-shape::before,.cat-outfit-shape::after{content:'';position:absolute}
+#catOutfit.outfit-hat .cat-outfit-shape{transform-origin:97px 50px;transform:translate(var(--head-x,0px),var(--head-y,0px)) rotate(var(--head-turn,0deg)) scale(var(--head-size,1))}
+#catOutfit.outfit-collar .cat-outfit-shape,#catOutfit.outfit-scarf .cat-outfit-shape{transform-origin:98px 108px;transform:translate(var(--neck-x,0px),var(--neck-y,0px)) rotate(var(--neck-turn,0deg)) scale(var(--neck-size,1))}
+#catOutfit.outfit-collar .cat-outfit-shape::before{left:62px;top:104px;width:70px;height:14px;border-radius:8px;background:linear-gradient(#d9544a,#a6322c);box-shadow:0 1px 3px #0006}
+#catOutfit.outfit-collar .cat-outfit-shape::after{left:92px;top:114px;width:12px;height:12px;border-radius:50%;background:#e8c46a;box-shadow:0 1px 3px #0006}
+#catOutfit.outfit-hat .cat-outfit-shape::before{left:58px;top:0;width:0;height:0;border-left:36px solid transparent;border-right:36px solid transparent;border-bottom:46px solid #3c4c5c;transform:rotate(-5deg)}
+#catOutfit.outfit-hat .cat-outfit-shape::after{left:50px;top:44px;width:94px;height:12px;border-radius:50%;background:#2c3a47}
+#catOutfit.outfit-scarf .cat-outfit-shape::before{left:60px;top:100px;width:76px;height:16px;border-radius:9px;background:linear-gradient(#7fa06a,#4e6f44)}
+#catOutfit.outfit-scarf .cat-outfit-shape::after{left:104px;top:112px;width:16px;height:52px;border-radius:6px;background:linear-gradient(#7fa06a,#4e6f44);transform:rotate(6deg)}
+
 /* Reference characters split into overlapping transparent layers. */
 #shopPuppets{position:absolute;inset:0;pointer-events:none;z-index:1;--gaze-x:0px;--gaze-y:0px;--tilt:0deg}.puppet{position:absolute;inset:0;background:var(--image-2) 0 0/1920px 1080px no-repeat;will-change:transform}.girl-body{clip-path:polygon(43.5% 57.7%,48% 58.2%,52.5% 58%,56.8% 53.2%,58.1% 53.4%,58.4% 61%,59% 69%,58% 72.7%,52% 73.8%,46% 73%,41.2% 72.7%,41.3% 66.4%);transform-origin:50% 74%;animation:body-breath 4.5s ease-in-out infinite}.girl-head-group{position:absolute;inset:0;transform-origin:51% 59%;transform:translate(var(--gaze-x),var(--gaze-y)) rotate(var(--tilt));transition:transform .35s ease-out;will-change:transform}.girl-head{clip-path:polygon(38.6% 48%,38.7% 43%,40.4% 39%,42.3% 38.3%,44.1% 34.9%,46.6% 36.8%,47.4% 40.8%,51.3% 38.5%,55% 39.6%,57.8% 44%,59.5% 50%,58.8% 56.2%,56.5% 59%,52% 60.5%,48% 60.4%,45.3% 60.3%,43% 58.5%,40.6% 60%,39% 56.5%);transform-origin:51% 59%;animation:head-breathe 4.5s ease-in-out infinite}.bow{clip-path:polygon(42% 38.7%,44.2% 34.8%,46.8% 37%,47.9% 42.1%,45.1% 45.4%,43.1% 59.5%,41.6% 57%,42.5% 47.5%,39.5% 43%);transform-origin:44% 44%;animation:bow-sway 5s ease-in-out infinite}.bird-body{clip-path:polygon(84.7% 51.2%,89.8% 52%,93.2% 57.5%,94.8% 67%,95.2% 81%,98.6% 100%,75.6% 100%,78% 77%,73.5% 61.8%,79.6% 58.6%,82.1% 60%);transform-origin:87% 100%;animation:customer-breathe 5.5s ease-in-out infinite}.bird-head{clip-path:polygon(77.3% 40.6%,80.7% 41.6%,82.3% 29.5%,88.9% 31.7%,88% 40.8%,91.6% 45.8%,89% 48.8%,88.2% 53.4%,85.7% 55.7%,81.8% 51.6%,75.2% 59%,75.5% 54.9%);transform-origin:86.5% 55%;animation:customer-listen 6.3s ease-in-out infinite}.cat-group{position:absolute;inset:0;transform-origin:65.3% 72%;animation:cat-breathe 3.6s ease-in-out infinite}.cat-body{clip-path:polygon(62.5% 60.6%,62.2% 56.8%,63.3% 58%,64.6% 60%,66.7% 60%,68.5% 55.7%,68.6% 61.4%,69.5% 64%,68.9% 67%,68.9% 72.4%,62.9% 72.2%,63.5% 66.5%,62.3% 64.5%)}.live-eye{position:absolute;border:3px solid #24211e;background:#f7edd1;border-radius:50%;overflow:hidden;animation:blink 5.8s infinite;transform-origin:center}.eye-left{left:963px;top:518px;width:49px;height:51px;transform:rotate(10deg)}.eye-right{left:1051px;top:507px;width:42px;height:46px;transform:rotate(-9deg)}.live-eye i{position:absolute;background:#171b19;width:36px;height:44px;border-radius:50%;left:10px;top:0;transform:translate(var(--pupil-x,0px),var(--pupil-y,0px));transition:transform .3s ease-out}.eye-right i{width:31px;height:40px;left:8px}.responding .girl-head{animation:nod .85s ease-in-out 2,head-breathe 4.5s ease-in-out infinite}.rain-collect{position:absolute;left:80px;bottom:145px;border:3px double #98774b;border-radius:11px;background:#25312ddd;color:#edd3a6;display:flex;align-items:center;gap:10px;padding:9px 14px;font-size:18px;z-index:5}.rain-collect img{width:35px;height:53px;object-fit:contain}.rain-collect:not(:disabled) img{animation:water-bob 3s ease-in-out infinite}.order{z-index:5;top:165px;left:65px;width:315px;padding:22px}.order h2{font-size:27px}.order p{font-size:22px;min-height:0;margin:13px 0}.order #orderArt{margin:12px 0;font-size:20px}.order #orderArt img{height:75px}.order small{font-size:13px}.sales-panel{z-index:5;bottom:138px;left:495px}.sales-panel h2{font-size:21px}.sales-panel .empty{font-size:18px}#customerReply{min-height:0;font-size:18px}.town-note{width:250px;padding:17px;top:160px}.town-note h2{font-size:22px}.town-note p{font-size:18px}.pantry-intro{width:650px;padding:20px 30px}.pantry-intro h2{font-size:29px;margin:16px 0}.pantry-intro p{font-size:20px}.bench-note{font-size:23px;background:#1a2c28c9;left:900px}.station-caption{font-size:17px}#saveStatus{opacity:.5}#toast{font-size:20px;left:690px;right:690px;padding:11px 15px;bottom:134px}.scene-buttons .paper{font-size:19px}
 /* The orchard is an environmental scene, with small world-space interaction markers. */
@@ -136,9 +143,9 @@
 @media(prefers-reduced-motion:reduce){.rain-lines,#catchRain{animation:none!important}}
 /* Shop figures share a believable head scale; adults are framed from the thighs up. */
 #shopCustomer{left:1060px;top:265px;width:1130px;height:1130px;transform-origin:50% 60%}
-#shopCat{left:1430px;top:590px}#shopCat:before{bottom:0;left:15px;width:145px;height:12px}#catSprite,#catBlend{position:absolute;left:-5px;top:-10px;width:200px;height:250px;background-repeat:no-repeat;background-size:500% 400%;pointer-events:none;transition:opacity .12s ease-in-out;transform-origin:50% 96%}#catBlend{opacity:0}#shopCat.affection #catSprite,#shopCat.affection #catBlend{animation:cat-nuzzle 1s ease-in-out 2}#catHearts{left:80px;top:-15px}
+#shopCat{left:1430px;top:590px}#shopCat:before{bottom:0;left:15px;width:145px;height:12px}#catSprite,#catBlend{position:absolute;left:-5px;top:-10px;width:200px;height:250px;background-repeat:no-repeat;background-size:500% 400%;pointer-events:none;transition:opacity .12s ease-in-out;transform-origin:50% 96%}#catBlend{opacity:0}#shopCat.affection #catSprite,#shopCat.affection #catBlend,#shopCat.affection .cat-outfit-layer{animation:cat-nuzzle 1s ease-in-out 2}#catHearts{left:80px;top:-15px}
 .order{display:none}#vnDialogue{position:absolute;left:420px;right:90px;bottom:120px;height:140px;z-index:8;display:flex;align-items:center;gap:24px;padding:15px 25px 15px 210px;background:linear-gradient(115deg,#e7cfa6f5,#d1b183f5);border:6px double #6c5135;border-radius:15px 6px 18px 5px;color:#3c3025;box-shadow:0 8px 22px #0d191b66}#vnDialogue:after{content:'❧';position:absolute;left:49%;top:-17px;font-size:30px;color:#73573a;pointer-events:none}.vn-portrait{position:absolute;left:12px;bottom:12px;width:175px;height:180px;overflow:hidden;border:3px double #927143;border-radius:45% 45% 8px 8px;background:linear-gradient(#a8895e,#e4c99d)}#vnFace{position:absolute;width:475px;height:475px;left:-145px;top:-12px}.vn-copy{flex:1}.vn-copy h2{font-size:25px;margin:0 0 7px;letter-spacing:2px}.vn-copy p{margin:0;font-size:25px;line-height:1.4}.vn-order{display:flex;align-items:center;gap:10px;font-size:24px}.vn-order img{width:60px;height:87px;object-fit:contain}.vn-accept{width:70px;height:60px;font-size:32px;padding:0}.sales-panel{left:65px;bottom:122px;width:320px;height:143px;padding:8px;display:flex;align-items:center;gap:10px}#saleProducts{padding:0;width:180px;flex-wrap:wrap;gap:4px}#saleProducts .paper{padding:4px;min-width:65px;font-size:17px}#saleProducts img{width:32px;height:42px}#saleProducts button span .ink-icon{display:none}.traditional{right:10px;top:45px;padding:5px!important;gap:3px}.traditional img{width:24px}.traditional .ink-icon{width:18px}.traditional span{font-size:17px}.empty{margin:auto}
-@media(prefers-reduced-motion:reduce){#catSprite,#catBlend{transition:none}}
+@media(prefers-reduced-motion:reduce){#catSprite,#catBlend,.cat-outfit-layer{transition:none;animation:none!important}}
 /* Keep pointer targets on their buttons while progress redraws the icon. */
 .ink-icon,.ink-icon *,#benchHint span{pointer-events:none}
 /* Workbench alignment: centres 400 / 960 / 1520, on a 1920px stage. */
@@ -192,7 +199,7 @@
 <main id="stage" data-scene="shop">
 <img id="background" data-asset="assets/backgrounds/shop-clean.jpg" alt="Hand-drawn alchemy shop in a rainy European town" draggable="false"><div class="vignette"></div><div id="englishShopSign" aria-hidden="true">THE RAINY-DAY SHOP</div>
 <header id="header"><div class="brand"><small>MISERY &amp; CO.</small><h1 id="sceneTitle">The Rainy-Day Shop</h1></div><div id="hud"></div><div id="dayClock" role="timer" aria-label="Time left today">3:00</div><div id="patienceHud" aria-label="Customer patience"><span id="patienceFace" aria-hidden="true">🙂</span><span id="patiencePct">100%</span></div><div class="sound-wrap"><button class="paper" id="bgmToggle" aria-label="Sound settings" title="Sound settings" aria-expanded="false">♪</button><div id="soundPanel" hidden aria-label="Sound settings"><button class="sound-close" id="soundPanelClose" aria-label="Close">×</button><h3>SOUND</h3><div class="sound-row"><div class="sound-row-top"><button class="sound-switch" id="bgmSwitch" aria-pressed="true">♫ Music</button><span id="bgmValue">22%</span></div><input type="range" id="bgmVolume" min="0" max="100" value="22" aria-label="Music volume"></div><div class="sound-row"><div class="sound-row-top"><button class="sound-switch" id="sfxSwitch" aria-pressed="true">♬ UI Sounds</button><span id="sfxValue">30%</span></div><input type="range" id="sfxVolume" min="0" max="100" value="30" aria-label="UI sound volume"></div></div></div><button class="paper" id="catShopBtn" data-action="catshop" aria-label="Dress the shop cat" title="Cat wardrobe">🐈‍⬛</button><button class="paper" data-action="help">?</button><button class="paper" data-action="settle">Close Shop</button></header>
-<section id="shopScene" class="scene"><div id="shopPuppets" aria-hidden="true"><div class="puppet bird-body"></div><div class="puppet bird-head"></div><div class="puppet girl-body"></div><div class="girl-head-group"><div class="puppet girl-head"></div><span class="soft-blink"></span><span class="soft-blink blink-right"></span></div><div class="cat-group"><div class="puppet cat-body"></div></div><div class="puppet bow"></div></div><button class="rain-collect" data-action="rain" aria-label="Collect rainwater"><img data-asset="assets/sprites/bottle-empty.png" alt=""><span>Rainwater +3</span></button><aside class="parchment order"><small>Customer  <span id="orderNumber">1</span>  </small><h2 id="customerName"></h2><p id="customerText"></p><div id="orderArt"></div><button class="paper" data-action="toCraft" aria-label="Go to workbench">Go to workbench →</button><div id="customerReply" role="status"></div></aside><div id="shopCustomer" class="resident-sprite" aria-hidden="true"></div><button id="shopCat" aria-label="Pet the black cat" ><span id="catSprite"></span><span id="catBlend" aria-hidden="true"></span><span id="catOutfit" aria-hidden="true"></span><span id="catHearts" aria-hidden="true">♡</span></button><div id="catStatus" role="status" aria-live="polite"></div><aside id="vnDialogue" aria-label="Customer dialogue"><div class="vn-portrait"><div id="vnFace" class="resident-sprite"></div></div><div class="vn-copy"><h2 id="vnSpeaker"></h2><p id="vnLine"></p></div><div class="vn-order" id="vnOrder"></div><button class="paper vn-accept" data-action="toCraft" aria-label="Craft for customer" title="Craft">→</button></aside><div class="shop-lamp"></div><aside class="sales-panel"><h2>Ready to deliver</h2><div id="saleProducts"></div><button class="paper traditional" data-action="traditional"></button></aside></section>
+<section id="shopScene" class="scene"><div id="shopPuppets" aria-hidden="true"><div class="puppet bird-body"></div><div class="puppet bird-head"></div><div class="puppet girl-body"></div><div class="girl-head-group"><div class="puppet girl-head"></div><span class="soft-blink"></span><span class="soft-blink blink-right"></span></div><div class="cat-group"><div class="puppet cat-body"></div></div><div class="puppet bow"></div></div><button class="rain-collect" data-action="rain" aria-label="Collect rainwater"><img data-asset="assets/sprites/bottle-empty.png" alt=""><span>Rainwater +3</span></button><aside class="parchment order"><small>Customer  <span id="orderNumber">1</span>  </small><h2 id="customerName"></h2><p id="customerText"></p><div id="orderArt"></div><button class="paper" data-action="toCraft" aria-label="Go to workbench">Go to workbench →</button><div id="customerReply" role="status"></div></aside><div id="shopCustomer" class="resident-sprite" aria-hidden="true"></div><button id="shopCat" aria-label="Pet the black cat" ><span id="catSprite"></span><span id="catBlend" aria-hidden="true"></span><span id="catOutfit" aria-hidden="true"><span id="catOutfitA" class="cat-outfit-layer"><span class="cat-outfit-shape"></span></span><span id="catOutfitB" class="cat-outfit-layer"><span class="cat-outfit-shape"></span></span></span><span id="catHearts" aria-hidden="true">♡</span></button><div id="catStatus" role="status" aria-live="polite"></div><aside id="vnDialogue" aria-label="Customer dialogue"><div class="vn-portrait"><div id="vnFace" class="resident-sprite"></div></div><div class="vn-copy"><h2 id="vnSpeaker"></h2><p id="vnLine"></p></div><div class="vn-order" id="vnOrder"></div><button class="paper vn-accept" data-action="toCraft" aria-label="Craft for customer" title="Craft">→</button></aside><div class="shop-lamp"></div><aside class="sales-panel"><h2>Ready to deliver</h2><div id="saleProducts"></div><button class="paper traditional" data-action="traditional"></button></aside></section>
 <section id="craftScene" class="scene" hidden>
 <button class="bench-note" id="benchHint" aria-label="Crafting hint" disabled></button><button class="paper cabinet-link" data-action="pantry">Cabinet</button><button class="paper tea-btn" data-action="serveTea" aria-label="Give the customer a cup of tea">Tea ×0</button>
 <div class="recipe-book"><img data-asset="assets/sprites/book-open.png" alt="Illustrated recipe book" draggable="false"><button class="paper" data-action="recipes">Recipes</button></div>
@@ -463,10 +470,52 @@ Orchard.init();if(s.batch.volume>=1)seal();setScene(resumed.scene);if(dayEnded)s
  $('#shopCustomer').style.backgroundImage=`url("${asset('assets/sprites/shop-portraits.png')}")`;sheet($('#collector'));
  $('#vnFace').style.backgroundImage=`url("${asset('assets/sprites/shop-portraits.png')}")`;
  const cat=$('#shopCat'),layers=[$('#catSprite'),$('#catBlend')];
+ const outfitLayers=[$('#catOutfitA'),$('#catOutfitB')];
+ // Landmarks in each displayed 200 x 250 atlas cell: [x, y, degrees, scale].
+ // Even idle frames have small drawing offsets. Head/neck need separate anchors
+ // when stretching; the collar cannot be attached to the forehead's movement.
+ const catPoses=[
+  {head:[102,60,0,1],neck:[103,118,0,1]}, // 0: sitting
+  {head:[100,60,0,1],neck:[101,118,0,1]},
+  {head:[97,60,0,1],neck:[98,118,0,1]},
+  {head:[92,60,0,1],neck:[93,118,0,1]},
+  {head:[85,60,0,1],neck:[86,118,0,1]},
+  {head:[104,57,0,1],neck:[105,115,0,1]}, // 5: yawn
+  {head:[102,57,0,1],neck:[103,117,0,1]},
+  {head:[99,54,0,1],neck:[104,120,0,1]},
+  {head:[94,57,0,1],neck:[95,118,0,1]},
+  {head:[87,56,0,1],neck:[88,114,0,1]},
+  {head:[101,51,0,1],neck:[102,109,0,1]}, // 10: stretch
+  {head:[84,114,6,.96],neck:[90,168,-10,.94]},
+  {head:[70,148,14,.92],neck:[98,191,-18,.88]},
+  {head:[77,112,9,.96],neck:[90,165,-12,.94]},
+  {head:[87,51,0,1],neck:[88,109,0,1]},
+  {head:[107,55,8,1],neck:[106,120,8,1]}, // 15: nuzzle
+  {head:[102,52,17,1],neck:[104,119,15,1]},
+  {head:[105,51,25,1],neck:[100,122,22,1]},
+  {head:[106,58,16,1],neck:[106,121,14,1]},
+  {head:[88,50,0,1],neck:[89,108,0,1]}
+ ];
+ function dressFrame(el,n){
+  const pose=catPoses[n];el.dataset.frame=n;
+  for(const part of ['head','neck']){
+   const [x,y,turn,size]=pose[part],base=catPoses[0][part];
+   el.style.setProperty('--'+part+'-x',(x-base[0])+'px');
+   el.style.setProperty('--'+part+'-y',(y-base[1])+'px');
+   el.style.setProperty('--'+part+'-turn',turn+'deg');
+   el.style.setProperty('--'+part+'-size',size);
+  }
+ }
  layers.forEach(el=>el.style.backgroundImage=`url("${asset('assets/sprites/cat-smooth.png')}")`);
  let busyUntil=0,catTurn=0,catTimers=[],activeLayer=0;
- function frame(n,immediate=false){const next=immediate?activeLayer:1-activeLayer;const el=layers[next];el.style.backgroundPosition=`${n%5*25}% ${Math.floor(n/5)*100/3}%`;el.dataset.frame=n;el.style.opacity='1';if(!immediate)layers[activeLayer].style.opacity='0';activeLayer=next;cat.dataset.frame=n}
- function cancelCat(){catTimers.forEach(clearTimeout);catTimers=[];cat.classList.remove('affection','stretch');busyUntil=0;frame(0,true);layers[1-activeLayer].style.opacity='0'}
+ function frame(n,immediate=false){
+  const next=immediate?activeLayer:1-activeLayer,el=layers[next],outfit=outfitLayers[next];
+  el.style.backgroundPosition=`${n%5*25}% ${Math.floor(n/5)*100/3}%`;el.dataset.frame=n;
+  dressFrame(outfit,n);el.style.opacity='1';outfit.style.opacity='1';
+  if(!immediate){layers[activeLayer].style.opacity='0';outfitLayers[activeLayer].style.opacity='0'}
+  activeLayer=next;cat.dataset.frame=n;
+ }
+ function cancelCat(){catTimers.forEach(clearTimeout);catTimers=[];cat.classList.remove('affection','stretch');busyUntil=0;frame(0,true);layers[1-activeLayer].style.opacity='0';outfitLayers[1-activeLayer].style.opacity='0'}
  const reactions=[{name:'Yawn',frames:[[0,5],[240,6],[500,7],[1550,6],[1750,8],[2050,9],[2380,0]]},{name:'Stretch',frames:[[0,10],[220,11],[520,12],[1500,13],[1810,11],[2150,14],[2450,0]]},{name:'Nuzzle',frames:[[0,15],[260,16],[550,17],[1550,18],[1900,16],[2200,19],[2500,0]]}];
  cancelCat();
  cat.addEventListener('click',()=>{if(performance.now()<busyUntil)return;const r=reactions[catTurn++%3];busyUntil=performance.now()+2800;cat.dataset.reaction=r.name;cat.classList.toggle('affection',r.name==='Nuzzle');cat.classList.toggle('stretch',r.name==='Stretch');r.frames.forEach(([t,n])=>catTimers.push(setTimeout(()=>frame(n),t)));catTimers.push(setTimeout(()=>cat.classList.remove('affection','stretch'),2800))});

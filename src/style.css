@@ -62,10 +62,16 @@
 /* The cat's wardrobe: a small shop button plus three CSS-drawn outfits. */
 #catShopBtn{font-size:20px;padding:12px 14px}
 #catOutfit{position:absolute;inset:0;pointer-events:none}
-#catOutfit::before,#catOutfit::after{content:'';position:absolute}
-#catOutfit.outfit-collar::before{left:62px;top:104px;width:70px;height:14px;border-radius:8px;background:linear-gradient(#d9544a,#a6322c);box-shadow:0 1px 3px #0006}
-#catOutfit.outfit-collar::after{left:92px;top:114px;width:12px;height:12px;border-radius:50%;background:#e8c46a;box-shadow:0 1px 3px #0006}
-#catOutfit.outfit-hat::before{left:58px;top:0;width:0;height:0;border-left:36px solid transparent;border-right:36px solid transparent;border-bottom:46px solid #3c4c5c;transform:rotate(-5deg)}
-#catOutfit.outfit-hat::after{left:50px;top:44px;width:94px;height:12px;border-radius:50%;background:#2c3a47}
-#catOutfit.outfit-scarf::before{left:60px;top:100px;width:76px;height:16px;border-radius:9px;background:linear-gradient(#7fa06a,#4e6f44)}
-#catOutfit.outfit-scarf::after{left:104px;top:112px;width:16px;height:52px;border-radius:6px;background:linear-gradient(#7fa06a,#4e6f44);transform:rotate(6deg)}
+/* Two pose layers follow the two cat atlas layers during their crossfade. The
+   inner +5/+10 compensates the sprite's -5/-10 offset, retaining idle placement. */
+.cat-outfit-layer{position:absolute;left:-5px;top:-10px;width:200px;height:250px;opacity:0;pointer-events:none;transition:opacity .12s ease-in-out;transform-origin:50% 96%}
+.cat-outfit-shape{position:absolute;left:5px;top:10px;width:190px;height:230px;pointer-events:none}
+.cat-outfit-shape::before,.cat-outfit-shape::after{content:'';position:absolute}
+#catOutfit.outfit-hat .cat-outfit-shape{transform-origin:97px 50px;transform:translate(var(--head-x,0px),var(--head-y,0px)) rotate(var(--head-turn,0deg)) scale(var(--head-size,1))}
+#catOutfit.outfit-collar .cat-outfit-shape,#catOutfit.outfit-scarf .cat-outfit-shape{transform-origin:98px 108px;transform:translate(var(--neck-x,0px),var(--neck-y,0px)) rotate(var(--neck-turn,0deg)) scale(var(--neck-size,1))}
+#catOutfit.outfit-collar .cat-outfit-shape::before{left:62px;top:104px;width:70px;height:14px;border-radius:8px;background:linear-gradient(#d9544a,#a6322c);box-shadow:0 1px 3px #0006}
+#catOutfit.outfit-collar .cat-outfit-shape::after{left:92px;top:114px;width:12px;height:12px;border-radius:50%;background:#e8c46a;box-shadow:0 1px 3px #0006}
+#catOutfit.outfit-hat .cat-outfit-shape::before{left:58px;top:0;width:0;height:0;border-left:36px solid transparent;border-right:36px solid transparent;border-bottom:46px solid #3c4c5c;transform:rotate(-5deg)}
+#catOutfit.outfit-hat .cat-outfit-shape::after{left:50px;top:44px;width:94px;height:12px;border-radius:50%;background:#2c3a47}
+#catOutfit.outfit-scarf .cat-outfit-shape::before{left:60px;top:100px;width:76px;height:16px;border-radius:9px;background:linear-gradient(#7fa06a,#4e6f44)}
+#catOutfit.outfit-scarf .cat-outfit-shape::after{left:104px;top:112px;width:16px;height:52px;border-radius:6px;background:linear-gradient(#7fa06a,#4e6f44);transform:rotate(6deg)}
