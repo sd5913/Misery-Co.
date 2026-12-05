@@ -1,6 +1,10 @@
 # Misery & Co.
 
+**[▶ Play online — desktop Chrome](https://sd5913.github.io/Misery-Co./)** · [Download the playable HTML](https://github.com/sd5913/Misery-Co./raw/refs/heads/main/Start-Game.html) · [Browse source](src/)
+
 **Current release: 5 December 2026 — timer persistence and workbench order fixes.**
+
+Runtime release: [`06eb99b`](https://github.com/sd5913/Misery-Co./commit/06eb99b5e7f97fb2324eb2c854e7c3db704ce8cf). This identifies the game code/build; later documentation-only commits do not create a new gameplay version. [Current test record](docs/TEST_RECORDS.md) · [Feature status](docs/FEATURE_STATUS.md).
 
 Reload preserves remaining business time, customer patience, partial crafting and the ledger. The workbench/cabinet now show the current order and notify customer departures. Cat rewards and quota rules are unchanged. [Fix details and test evidence](src/PLAYTEST_FIXES.md).
 > A Dark & Whimsical 2D Narrative Management Game  
@@ -11,7 +15,11 @@ Reload preserves remaining business time, customer patience, partial crafting an
 
 ## 1. Play the game
 
-### Play now — single-file build (easiest)
+### Play online
+
+Open **[the online game](https://sd5913.github.io/Misery-Co./)** in desktop Chrome. The public Pages entry was opened and the current workbench order card was observed on 5 December 2026. This was an entry check, not a complete online playthrough or camera test. The deployment follows `main` and may take time to refresh after a change.
+
+### Download — single-file build
 
 **[Download `Start-Game.html`](https://github.com/sd5913/Misery-Co./raw/refs/heads/main/Start-Game.html)** and open it in desktop Chrome — no installation or server needed. GitHub's file preview does not run HTML, so use **Download raw file** first.
 
@@ -61,15 +69,15 @@ The game utilizes mouse-based **Point-and-Click** and **Drag-and-Drop** interact
 
 ### Three Primary Views & Mechanics
 1. **Shop View**
-   * **Customer Needs:** Listen to patrons who seemingly only want standard gloomy items, and uncover what they truly long for through their stories and dialogue.
+   * **Customer Needs:** Read a short request from one of three rotating customers. Multi-day character stories remain a concept, not an implemented campaign.
    * **Sales & Daily Settlement:** Choose to sell standard disheartening goods to safely earn coins and meet Town Hall quotas, or take a risk by offering modified warm items to comfort residents. Conclude the day to synchronize operating status and proceed to the next business day.
 2. **Crafting View (First-Person Workbench)**
-   * **Recipe Book (Left):** View unlocked recipes and item modification formulas.
+   * **Recipe Book (Left):** View the three available recipes and their required ingredients.
    * **Cabinet and Ingredient Tray:** Choose ingredients from the cabinet. Each listed ingredient requires one unit; move two or three ingredients onto the tray and into the kettle.
    * **Workbench:** Add ingredients, heat, stir and pour into the right-hand bottle. A correct recipe displays the product automatically. A wrong recipe consumes the ingredients and makes green sludge; gather or take more ingredients to try again.
 3. **Town View (2.5D Isometric Map)**
    * **Town Hall (Daily Quota):** A quota counts ordinary rain-bottle sales only. Requested warm products raise warmth; wrong gifts do not count toward the quota. Meeting it pays a coin subsidy; missing it costs coins. The weekly inspection and suspicion rules from the original brief are design intent, not implemented.
-   * **Residential Area & Town Changes:** Unlock resident stories and observe visual feedback across the town as its warmth increases—transforming from a dark, cold, and isolated environment into a lively street filled with flowers, warm lights, and rekindled human bonds.
+   * **Residential Area & Town Changes:** Visit residents for brief dialogue and warmth, and spend warmth at the pavilion. Warmth-linked visual classes and a lantern overlay exist; a branching resident campaign and full narrative town transformation are not implemented.
    
 ### Game screenshots
 
@@ -125,23 +133,25 @@ node src/tools/verify-session.cjs
 python3 src/tools/verify-release.py
 ```
 
-For a deliberate rebuild after editing, run `python3 src/tools/package_complete.py`. It writes root `Start-Game.html` and identical `dist/4-LATEST-Start-Game.html`, a play guide and editable-source ZIP. `verify-release.py` compares the existing published HTML with a source rebuild; a mismatch must be reviewed before publication. Edit `src/`, then publish source and generated HTML together. [Earlier quota release checks](docs/publication-checks.json). [Current timer/order regression checks and observed Chrome results](src/PLAYTEST_FIXES.md).
+For a deliberate rebuild after editing, run `python3 src/tools/package_complete.py`. It writes root `Start-Game.html` and identical `dist/4-LATEST-Start-Game.html`, a play guide and editable-source ZIP. `verify-release.py` compares the existing published HTML with a source rebuild; a mismatch must be reviewed before publication. Edit `src/`, then publish source and generated HTML together. [Current machine-readable checks](docs/publication-checks.json) · [Tested versions, browser observations and pending team playtest](docs/TEST_RECORDS.md) · [Fix details](src/PLAYTEST_FIXES.md).
 
 ## Current scope
 
 Shop sales, inventory, three recipes, hold-to-heat/stir/pour crafting, orchard gathering, resident interactions, save/restore and a six-plot gesture garden are connected.
 
-The 30 November source also runs a complete daily economy:
+The current release includes the daily economy introduced on 30 November, the ordinary-bottle quota correction and the timer/order fixes:
 
 * **A three-minute day** with a visible clock. Opening a dialog, entering the gesture garden or hiding the tab pauses it; when it runs out the shop closes itself, the curtain falls and the day ledger appears. The next day starts only when the player presses *Start day*.
-* **Customer patience** of 50 seconds, shown in the top bar as a face plus a percentage. Happy (100–60%), flat (59–30%) and angry (29–0%); a customer who waits too long walks out and the next one steps up. Delivering while the face is happy pays 2 extra coins.
+* **Customer patience** with a 50-second base and a conditional lantern bonus, shown in the top bar as a face plus a percentage. Happy (100–60%), flat (59–30%) and angry (29–0%); a customer who waits too long walks out and the next one steps up. Delivering while the face is happy pays 2 extra coins.
 * **An ordinary-bottle quota:** sell 2 bottles on days 1–4, then 3 per day. Three bottles restock each morning. Each sale pays 4 coins and one quota credit. Meeting the quota pays an 8-coin subsidy; missing it costs 6, or 10 after a consecutive missed day, with no fine on day one. Warm deliveries and wrong gifts do not count toward the public quota.
 * **Daily rent** of 5 coins, and **warmth** as a spendable currency that fades by 3 each morning: buy tea (10) to raise the current customer's patience by 30%, cover the rent (20), or light the lanterns (15) for a festive town and 10 extra seconds of patience the following day.
-* **A cat wardrobe** in the top bar selling three outfits for coins.
+* **A cat wardrobe** in the top bar selling three outfits for coins. Red-collar purchase, wear and reload persistence were checked in Chrome; hat/scarf visual checks remain pending. Cat food/feeding is not implemented.
 
 This is a prototype, not a claim of a fully balanced final game. Automated tests exercise state and mocked interfaces; they do not establish visual quality, camera reliability, balance or first-time player understanding. In particular the ordinary-sales versus warm-products loop still needs an independent full-day playtest and balance review. See the linked status and test records.
 
 ## Iteration order
+
+Runtime release 7 is the current playable/source version; the test record identifies which older release each observation used.
 
 1. **Orchard Demo** — earlier gathering prototype.
 2. **Residents and Cat Demo** — earlier residents and cat interactions.
@@ -149,7 +159,6 @@ This is a prototype, not a claim of a fully balanced final game. Automated tests
 4. **English integrated garden demo** — earlier English runtime UI, feather viewport correction and stable collection animation.
 5. **Daily economy update** — day clock, patience, subsidy/fines, rent, warmth purchases, tea, lantern night and wardrobe; included in the current download.
 6. **5 December 2026 quota fix** — ordinary bottles complete the public quota, wrong gifts cannot; quota capped at daily supply. Source and standalone HTML are rebuilt and verified together.
-
 7. **CURRENT — 5 December 2026 playtest fixes** — reload preserves remaining day time, patience, scene and crafting presentation; ended days reopen their ledger, settlement runs once, and the workbench/cabinet show the active order and a customer-departure notice.
 
 Earlier iterations remain in [the pre-cleanup archive snapshot](https://github.com/sd5913/Misery-Co./tree/a1bfee26f58ba911dbebfd08a66a9e1aeae53a00/archive) and on the [demo/orchard-animation](https://github.com/sd5913/Misery-Co./tree/demo/orchard-animation) branch. Current source is in `src/`; the current playable file is `Start-Game.html`.
