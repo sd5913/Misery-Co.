@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "timezone": "Asia/Hong_Kong",
-  "release": "Cat outfit motion alignment and wardrobe/layout checks",
-  "runtime_commit": "80abc37a46546cc6f20e2c557cf92977f6610644",
+  "release": "First-day crafting hints after six seconds without recipe progress",
+  "runtime_commit": "e4e58c9a3636867ab66df1e982a1fd19db9d4082",
   "source": "src/",
   "playable": "Start-Game.html",
   "online_url": "https://sd5913.github.io/Misery-Co./",
-  "documentation_scope": "Wardrobe presentation fix, matched source/build, author camera report and focused UI evidence; economy, recipe, audio and camera implementations unchanged",
+  "documentation_scope": "Workbench and ingredient cabinet guidance in iteration 10. Earlier browser sessions retain their recorded builds.",
   "checks": [
     {
       "command": "node src/tools/verify.cjs",
@@ -51,6 +51,12 @@
       "stderr": ""
     },
     {
+      "command": "node src/tools/verify-guidance.cjs",
+      "pass": true,
+      "output": "Day-one workbench and cabinet hints waited six seconds, ignored irrelevant input and reset on recipe progress. Later days and other scenes stayed unhinted in the simulated DOM.",
+      "stderr": ""
+    },
+    {
       "command": "python3 src/tools/verify-release.py",
       "pass": true,
       "output": "Packaged root Start-Game.html, matching dist HTML, guide, editable source and ZIP.\nPASS: published Start-Game.html matches source rebuild byte for byte\n",
@@ -58,12 +64,13 @@
     }
   ],
   "distribution": {
-    "sha256": "3b29494e87a9b7e0bc4a8fe20fcca6988d7f9bdb4234fe460c472e1d22ee56d4",
-    "git_blob_sha": "d27bfd036be98614708980f846d63c4c434a1f01",
-    "bytes": 27091366,
+    "sha256": "3be3548d523f85befd59016ab28f344f6d7ef4bc6df1a0ec345924f3aafe213c",
+    "git_blob_sha": "69e54e55a28b1439dde3c61691401cef2790a0a6",
+    "bytes": 27093409,
     "source_rebuild_matches": true,
     "deployed_html_matches_source_build": true,
-    "deployed_html_sha256": "3b29494e87a9b7e0bc4a8fe20fcca6988d7f9bdb4234fe460c472e1d22ee56d4"
+    "deployed_html_sha256": "3be3548d523f85befd59016ab28f344f6d7ef4bc6df1a0ec345924f3aafe213c",
+    "deployment": "https://github.com/sd5913/Misery-Co./actions/runs/47629990575"
   },
   "browser_sessions": [
     {
@@ -569,7 +576,15 @@
       "User-reported camera success is separate from assistant checks",
       "No mobile or exhaustive performance certification"
     ],
-    "runtime_commit": "80abc37a46546cc6f20e2c557cf92977f6610644"
+    "runtime_commit": "80abc37a46546cc6f20e2c557cf92977f6610644",
+    "distribution": {
+      "sha256": "3b29494e87a9b7e0bc4a8fe20fcca6988d7f9bdb4234fe460c472e1d22ee56d4",
+      "git_blob_sha": "d27bfd036be98614708980f846d63c4c434a1f01",
+      "bytes": 27091366,
+      "source_rebuild_matches": true,
+      "deployed_html_matches_source_build": true,
+      "deployed_html_sha256": "3b29494e87a9b7e0bc4a8fe20fcca6988d7f9bdb4234fe460c472e1d22ee56d4"
+    }
   },
   "author_reports": [
     {

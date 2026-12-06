@@ -1,6 +1,8 @@
-# Feature status — 5 December 2026 — wardrobe motion fix (Iteration 09)
+# Feature status — 6 December 2026 — first-day progress hints (Iteration 10)
 
-Runtime source/build: [`80abc37`](https://github.com/sd5913/Misery-Co./commit/80abc37a46546cc6f20e2c557cf92977f6610644). Outfit motion is corrected; purchase/wear/save rules, PNG artwork, audio and camera code are unchanged. Audio remains [`45aec5b`](https://github.com/sd5913/Misery-Co./commit/45aec5b63bbd166eec8a5810678bc3042cce2a9c), with timer/order behavior from [`06eb99b`](https://github.com/sd5913/Misery-Co./commit/06eb99b5e7f97fb2324eb2c854e7c3db704ce8cf); editable files in [src/](../src/), playable file [Start-Game.html](../Start-Game.html), [online entry](https://sd5913.github.io/Misery-Co./). Later documentation-only commits retain this runtime identifier.
+Current update: [first-day guidance](../src/guidance.js). On day one, the next useful workbench or ingredient-cabinet control glows after **six seconds without progress on the current order**. Moving the pointer or clicking an unrelated/wrong control does not restart the delay. Useful recipe progress restarts it; hints are off after day one and outside these two views.
+
+Previous runtime baseline: [`80abc37`](https://github.com/sd5913/Misery-Co./commit/80abc37a46546cc6f20e2c557cf92977f6610644). Outfit motion is corrected; purchase/wear/save rules, PNG artwork, audio and camera code are unchanged. Audio remains [`45aec5b`](https://github.com/sd5913/Misery-Co./commit/45aec5b63bbd166eec8a5810678bc3042cce2a9c), with timer/order behavior from [`06eb99b`](https://github.com/sd5913/Misery-Co./commit/06eb99b5e7f97fb2324eb2c854e7c3db704ce8cf); editable files in [src/](../src/), playable file [Start-Game.html](../Start-Game.html), [online entry](https://sd5913.github.io/Misery-Co./). Later documentation-only commits retain this runtime identifier.
 
 Evidence types are separate: automated state/mock tests, assistant-operated Chrome checks, author reports and independent participant playtests. The team will conduct the independent full-day participant test; no participant result is claimed. See [test record](TEST_RECORDS.md), [machine-readable checks](publication-checks.json) and [release/fix notes](../src/PLAYTEST_FIXES.md).
 
@@ -9,6 +11,7 @@ Evidence types are separate: automated state/mock tests, assistant-operated Chro
 | Shop/workbench/cabinet/town/orchard navigation | Implemented | Assistant used the connected route in the three-day pre-fix run; workbench/cabinet and saved scene also checked after the fix |
 | Ordinary sales and quota | Implemented | 4 coins and one quota credit each; quota 2 on days 1–4, then 3. Automated tests include late days; Chrome run checked 2/2 and missed quotas |
 | Three recipes, each ingredient ×1 | Implemented | All three made through the browser in the pre-fix run; state tests pass |
+| First-day progress hints | Implemented in workbench and cabinet | Six-second delay, recipe-aware targets and wrong-click behavior have automated timing/input coverage in `verify-guidance.cjs`; this uses simulated interfaces, not participant evidence. [Current check scope](TEST_RECORDS.md#i-first-day-progress-hints--6-december-2026) |
 | Heat, stir and pour | Implemented | Browser hold controls completed recipes; post-fix partial stir persisted at 37.5%. Every drag route and mobile input are not certified |
 | Failed recipe and recovery | Implemented | Flower + mushroom made sludge and consumed materials; clearing allowed another craft without refund. Independent-player recovery remains to test |
 | Automatic finished-bottle display / return to counter | Implemented | Browser checked automatic product art and navigation; post-fix finished art survived reload |
@@ -30,7 +33,7 @@ Evidence types are separate: automated state/mock tests, assistant-operated Chro
 | Live camera hand tracking | Implemented; author-reported check passed | The project author reports camera and gesture controls working without issues. Device, browser, exact build and individual actions were not specified. Not independently reproduced by the assistant or certified across devices |
 | Music and sound controls | Implemented; audio replaced | Two documented CC0 music-box tracks and procedural click/stir effects. Four MP3s decode, with no clipped samples; packaged audio matches source. Published Chrome verified shop/orchard switching, mute, saved settings and stirring playback/stop. Broad device/listening review is not certified |
 | English runtime | Implemented | Runtime text scan passes; supplied illustrated assets retained |
-| Source/build match | Verified for current runtime | Seven Node suites, including `verify-cat-outfits.cjs`, and source rebuild comparison pass; playable blob SHA recorded in JSON |
+| Source/build match | Release verification | The Iteration 9 baseline passed seven Node suites and source/build comparison. The current update adds `verify-guidance.cjs`; its release checks are recorded in [TEST_RECORDS.md](TEST_RECORDS.md#i-first-day-progress-hints--6-december-2026) and [publication-checks.json](publication-checks.json) |
 | Online entry | Available | Pages redirected to Start-Game.html, loaded HUD and current order card in Chrome; no full online-route/camera claim |
 | Quota/warmth choice understood by a new player | Pending team participant test | Assistant checks cannot establish motivation, comprehension or enjoyment |
 | Campaign, endings, weekly suspicion/enforcement | Not implemented | Remain concept scope; not required additions from the teacher feedback |

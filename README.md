@@ -2,9 +2,11 @@
 
 **[▶ Play online — desktop Chrome](https://sd5913.github.io/Misery-Co./)** · [Source code — for developers](src/)
 
-**Current release: 5 December 2026 — wardrobe motion fix (Iteration 09).**
+**Current release: 6 December 2026 — first-day progress hints (Iteration 10).** [`e4e58c9`](https://github.com/sd5913/Misery-Co./commit/e4e58c9a3636867ab66df1e982a1fd19db9d4082)
 
-Runtime release: [`80abc37`](https://github.com/sd5913/Misery-Co./commit/80abc37a46546cc6f20e2c557cf92977f6610644). Hat and scarf rendering now follows the cat's animation; purchase/wear/save rules and the original PNGs are retained. Audio remains the CC0 refresh from [`45aec5b`](https://github.com/sd5913/Misery-Co./commit/45aec5b63bbd166eec8a5810678bc3042cce2a9c), with timer/order behavior from [`06eb99b`](https://github.com/sd5913/Misery-Co./commit/06eb99b5e7f97fb2324eb2c854e7c3db704ce8cf). Later documentation-only commits do not create a new runtime version. [Current test record](docs/TEST_RECORDS.md) · [Feature status](docs/FEATURE_STATUS.md).
+On day one, the next useful workbench or ingredient-cabinet control glows after **six seconds without progress on the current order**. Moving the pointer or clicking an unrelated/wrong control does not restart the delay. Useful recipe progress restarts it; hints are off after day one and outside these two views. [Implementation](src/guidance.js) · [Hint checks](docs/TEST_RECORDS.md#i-first-day-progress-hints--6-december-2026).
+
+Previous runtime baseline: [`80abc37`](https://github.com/sd5913/Misery-Co./commit/80abc37a46546cc6f20e2c557cf92977f6610644). Hat and scarf rendering now follows the cat's animation; purchase/wear/save rules and the original PNGs are retained. Audio remains the CC0 refresh from [`45aec5b`](https://github.com/sd5913/Misery-Co./commit/45aec5b63bbd166eec8a5810678bc3042cce2a9c), with timer/order behavior from [`06eb99b`](https://github.com/sd5913/Misery-Co./commit/06eb99b5e7f97fb2324eb2c854e7c3db704ce8cf). Later documentation-only commits do not create a new runtime version. [Current test record](docs/TEST_RECORDS.md) · [Feature status](docs/FEATURE_STATUS.md).
 
 Reload preserves remaining business time, customer patience, partial crafting and the ledger. The workbench/cabinet now show the current order and notify customer departures. Cat rewards and quota rules are unchanged. [Fix details and test evidence](src/PLAYTEST_FIXES.md).
 > A Dark & Whimsical 2D Narrative Management Game  
@@ -130,6 +132,7 @@ node src/tools/verify-presentation.cjs
 node src/tools/verify-quota.cjs
 node src/tools/verify-session.cjs
 node src/tools/verify-cat-outfits.cjs
+node src/tools/verify-guidance.cjs
 python3 src/tools/verify-release.py
 ```
 
@@ -139,7 +142,7 @@ For a deliberate rebuild after editing, run `python3 src/tools/package_complete.
 
 Shop sales, inventory, three recipes, hold-to-heat/stir/pour crafting, orchard gathering, resident interactions, save/restore and a six-plot gesture garden are connected.
 
-The current release includes the daily economy introduced on 30 November, the ordinary-bottle quota correction and the timer/order fixes:
+The current release adds first-day progress hints and retains the daily economy introduced on 30 November, the ordinary-bottle quota correction and the timer/order fixes:
 
 * **A three-minute day** with a visible clock. Opening a dialog, entering the gesture garden or hiding the tab pauses it; when it runs out the shop closes itself, the curtain falls and the day ledger appears. The next day starts only when the player presses *Start day*.
 * **Customer patience** with a 50-second base and a conditional lantern bonus, shown in the top bar as a face plus a percentage. Happy (100–60%), flat (59–30%) and angry (29–0%); a customer who waits too long walks out and the next one steps up. Delivering while the face is happy pays 2 extra coins.
@@ -153,7 +156,7 @@ The project author reports that camera and gesture controls worked without issue
 
 ## Iteration order
 
-Runtime release 9 is the current playable/source version; the test record identifies which older release each observation used.
+Iteration 10 adds first-day progress hints to the Iteration 9 baseline; the test record identifies the version and method behind each observation.
 
 1. **Orchard Demo** — earlier gathering prototype.
 2. **Residents and Cat Demo** — earlier residents and cat interactions.
@@ -164,7 +167,9 @@ Runtime release 9 is the current playable/source version; the test record identi
 7. **5 December 2026 playtest fixes** — reload preserves remaining day time, patience, scene and crafting presentation; ended days reopen their ledger, settlement runs once, and the workbench/cabinet show the active order and a customer-departure notice.
 
 8. **5 December 2026 audio refresh** — replace unidentified music with two CC0 music-box loops and replace click/stir effects with procedural audio. Source and standalone HTML contain the same new files; controls, saves and gameplay are unchanged.
-9. **CURRENT — 5 December 2026 wardrobe motion fix** — anchor hats/scarves to the cat's animation frames and synchronize crossfades and Nuzzle motion. Purchase/wear/save rules, PNG artwork, audio and camera code are unchanged. Automated checks and focused post-fix Chrome regression pass; observations and limits are recorded in the test record.
+9. **5 December 2026 wardrobe motion fix** — anchor hats/scarves to the cat's animation frames and synchronize crossfades and Nuzzle motion. Purchase/wear/save rules, PNG artwork, audio and camera code are unchanged. Automated checks and focused post-fix Chrome regression pass; observations and limits are recorded in the test record.
+
+10. **CURRENT — 6 December 2026 first-day progress hints** — after six seconds without order progress, highlight the next useful workbench/cabinet control. Irrelevant clicks do not postpone the prompt; this is optional first-day guidance, with existing recipes, rewards and saves retained.
 
 Earlier iterations remain in [the pre-cleanup archive snapshot](https://github.com/sd5913/Misery-Co./tree/a1bfee26f58ba911dbebfd08a66a9e1aeae53a00/archive) and on the [demo/orchard-animation](https://github.com/sd5913/Misery-Co./tree/demo/orchard-animation) branch. Current source is in `src/`; the current playable file is `Start-Game.html`.
 

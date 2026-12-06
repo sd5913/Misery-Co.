@@ -1,6 +1,8 @@
 # Misery & Co. — English Garden Edition
 
-Current runtime: **Iteration 9 — 5 December 2026 — wardrobe motion fix**, [`80abc37`](https://github.com/sd5913/Misery-Co./commit/80abc37a46546cc6f20e2c557cf92977f6610644). The hat and scarf follow the cat's animation; purchase, wear and save rules are unchanged. Iteration 8's [CC0 audio refresh](https://github.com/sd5913/Misery-Co./commit/45aec5b63bbd166eec8a5810678bc3042cce2a9c) and the [timer/order fixes](https://github.com/sd5913/Misery-Co./commit/06eb99b5e7f97fb2324eb2c854e7c3db704ce8cf) are retained. [Play online](https://sd5913.github.io/Misery-Co./) · [Current test scope](../docs/TEST_RECORDS.md).
+Current update: **Iteration 10 — 6 December 2026 — first-day progress hints**. [Guidance source](guidance.js) · [Hint test scope](../docs/TEST_RECORDS.md#i-first-day-progress-hints--6-december-2026).
+
+Previous runtime baseline: **Iteration 9 — 5 December 2026 — wardrobe motion fix**, [`80abc37`](https://github.com/sd5913/Misery-Co./commit/80abc37a46546cc6f20e2c557cf92977f6610644). The hat and scarf follow the cat's animation; purchase, wear and save rules are unchanged. Iteration 8's [CC0 audio refresh](https://github.com/sd5913/Misery-Co./commit/45aec5b63bbd166eec8a5810678bc3042cce2a9c) and the [timer/order fixes](https://github.com/sd5913/Misery-Co./commit/06eb99b5e7f97fb2324eb2c854e7c3db704ce8cf) are retained. [Play online](https://sd5913.github.io/Misery-Co./) · [Current test scope](../docs/TEST_RECORDS.md).
 
 Open `Start-Game.html` in desktop Chrome. It contains the game code, styles and artwork; the camera model/engine still need a network connection. Camera video is processed locally.
 
@@ -13,6 +15,8 @@ Open `Start-Game.html` in desktop Chrome. It contains the game code, styles and 
 5. A finished product appears automatically after pouring. The green return control goes to the counter. Click the finished product to deliver it.
 6. The rain-bottle sale control sells a traditional bottle for four coins, up to three per day.
 7. Town Hall shows today's ordinary-bottle quota. Sell ordinary rain bottles for quota credit and a possible +8 subsidy; requested warm products raise warmth instead. Wrong gifts cannot satisfy the quota. Close the shop for the ledger, then start the next day.
+
+**Day-one help:** On day one, the next useful workbench or ingredient-cabinet control glows after **six seconds without progress on the current order**. Moving the pointer or clicking an unrelated/wrong control does not restart the delay. Useful recipe progress restarts it; hints are off after day one and outside these two views.
 
 Recipes: **Evening Bellflower + Collected Rainwater → Blooming Shower**; **Spotted Mushroom + Raven Feather → Moonlit Rest**; **Lantern Berries + Rust Maple Leaf + Collected Rainwater → Butterfly Lantern**. Incorrect combinations consume their ingredients and produce green sludge.
 
@@ -68,4 +72,4 @@ Still not implemented: a narrative campaign, weekly suspicion or shop-closure ru
 
 **Iteration 8 — 5 December 2026 — earlier audio refresh.** Replaced unidentified audio with two documented CC0 music-box tracks and procedural click/stir effects.
 
-**Iteration 9 — 5 December 2026 — current wardrobe motion fix.** Corrected hat/scarf placement as the cat stretches and nuzzles. Existing purchases, save data, artwork, sound and camera code are retained. Focused post-fix Chrome checks passed for the observed motion, wardrobe controls and persistence; this was not exhaustive frame or device testing. See [release details](PLAYTEST_FIXES.md) and the [shared test record](../docs/TEST_RECORDS.md).
+**Iteration 9 — 5 December 2026 — earlier wardrobe motion fix.** Corrected hat/scarf placement as the cat stretches and nuzzles. Existing purchases, save data, artwork, sound and camera code are retained. Focused post-fix Chrome checks passed for the observed motion, wardrobe controls and persistence; this was not exhaustive frame or device testing. See [release details](PLAYTEST_FIXES.md) and the [shared test record](../docs/TEST_RECORDS.md).

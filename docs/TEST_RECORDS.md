@@ -1,6 +1,8 @@
-# Tests — current wardrobe motion fix, 5 December 2026
+# Tests — first-day progress hints, 6 December 2026
 
-Current runtime: [`80abc37`](https://github.com/sd5913/Misery-Co./commit/80abc37a46546cc6f20e2c557cf92977f6610644), Iteration 09. Outfit motion is corrected; purchase/wear/save rules, PNG artwork, audio and camera code are unchanged. Audio remains [`45aec5b`](https://github.com/sd5913/Misery-Co./commit/45aec5b63bbd166eec8a5810678bc3042cce2a9c), with timer/order behavior from [`06eb99b`](https://github.com/sd5913/Misery-Co./commit/06eb99b5e7f97fb2324eb2c854e7c3db704ce8cf). Source: [src/](../src/); build: [Start-Game.html](../Start-Game.html); [play online](https://sd5913.github.io/Misery-Co./). Documentation-only updates do not change this runtime identifier.
+Current update: [first-day progress hints](../src/guidance.js), Iteration 10. The new guidance checks below are separate from the dated browser sessions for earlier releases.
+
+Previous runtime baseline: [`80abc37`](https://github.com/sd5913/Misery-Co./commit/80abc37a46546cc6f20e2c557cf92977f6610644), Iteration 09. Outfit motion is corrected; purchase/wear/save rules, PNG artwork, audio and camera code are unchanged. Audio remains [`45aec5b`](https://github.com/sd5913/Misery-Co./commit/45aec5b63bbd166eec8a5810678bc3042cce2a9c), with timer/order behavior from [`06eb99b`](https://github.com/sd5913/Misery-Co./commit/06eb99b5e7f97fb2324eb2c854e7c3db704ce8cf). Source: [src/](../src/); build: [Start-Game.html](../Start-Game.html); [play online](https://sd5913.github.io/Misery-Co./). Documentation-only updates do not change this runtime identifier.
 
 ## Evidence index
 
@@ -13,9 +15,20 @@ Current runtime: [`80abc37`](https://github.com/sd5913/Misery-Co./commit/80abc37
 | F — audio refresh | `45aec5b` | MP3 decoding/peak inspection, six Node suites, rebuilt-file comparison and assistant-operated published Chrome | Four replacements decode; source/package match; shop/orchard switching, mute, saved settings and stir start/stop observed. Does not establish subjective quality or cross-device playback |
 | G — wardrobe/layout | Pre-fix observations and post-fix `80abc37` regression | Assistant-operated desktop Chrome; seven Node suites and release comparison | Hat/scarf motion, free wear/remove/rewear, scene return, reload and 1024×768 layout passed focused checks; browser animation samples are not exhaustive |
 | H — author camera/gesture report | Exact tested build not specified | Project author's report | Author reports camera and gesture controls working without issues; no device/browser or per-action detail supplied |
+| I — first-day progress hints | Current [guidance source](../src/guidance.js) | Automated simulated-interface timing/input checks | Day-one workbench/cabinet targets, six-second delay, useful progress and irrelevant-click behavior; not a participant result |
 | E — independent player session | To be selected by team | **Not performed / no result recorded** | Team will test comprehension, motivation and unaided failure recovery |
 
 A and B are different sessions/versions: the three-day run must not be presented as a new three-day pass after the fix. Camera evidence is attributed separately to the project author. No participant identity, satisfaction score or tutor meeting is invented.
+
+## I. First-day progress hints — 6 December 2026
+
+On day one, the next useful workbench or ingredient-cabinet control glows after **six seconds without progress on the current order**. Moving the pointer or clicking an unrelated/wrong control does not restart the delay. Useful recipe progress restarts it; hints are off after day one and outside these two views.
+
+The helper follows the current recipe and available ingredients. It can point to a needed cabinet material, the next tray/add/heat/stir/pour control, a recovery action or the return control. It suppresses the glow while a hold/heating action, dialog or garden overlay is active, or while the document is hidden; it does not force a fixed sequence or change recipe/reward rules.
+
+`node src/tools/verify-guidance.cjs` passed with simulated DOM, input and time. It covers idle time, unrelated clicks and pointer movement, ingredient selection, heating, stirring, pouring and day-two suppression. This is automated behavior evidence, not an independent participant test or proof of visual quality.
+
+All eight Node suites passed for [`e4e58c9`](https://github.com/sd5913/Misery-Co./commit/e4e58c9a3636867ab66df1e982a1fd19db9d4082). The rebuilt single-file game matched the public GitHub Pages download byte for byte (SHA-256 `3be3548d523f85befd59016ab28f344f6d7ef4bc6df1a0ec345924f3aafe213c`). [Pages deployment](https://github.com/sd5913/Misery-Co./actions/runs/47629990575).
 
 ## A. Three-day browser run — before fix
 
