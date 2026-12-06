@@ -11,7 +11,6 @@ for name,mime in [('orchard.jpg','image/jpeg'),('flower.png','image/png')]:
 (f/'garden-standalone.html').write_text(field,encoding='utf-8')
 used={'book-open','prop-cabinet','prop-tray','prop-mortar','bottle-empty','bottle-flowers','bottle-moon','bottle-butterfly','material-rain','material-flower','material-mushroom','material-feather','material-leaf','material-berries','shop-characters','residents','cat-smooth','shop-portraits'}
 paths=sorted(q for q in (root/'assets/backgrounds').glob('*.jpg') if q.stem not in {'shop','river'})+[root/'assets/sprites'/f'{n}.png' for n in sorted(used)]
-paths.append(root/'assets/sprites/material-feather-clean.svg')
 assets={p.relative_to(root).as_posix():'data:'+('image/svg+xml' if p.suffix=='.svg' else 'image/png' if p.suffix=='.png' else 'image/jpeg')+';base64,'+base64.b64encode(p.read_bytes()).decode() for p in paths}
 css='\n'.join((root/n).read_text(encoding='utf-8') for n in ['style.css','motion.css','icons.css','garden.css'])
 keys={p:'--image-'+str(i) for i,p in enumerate(assets)}
