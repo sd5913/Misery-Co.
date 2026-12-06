@@ -1,8 +1,10 @@
-# Tests — first-day progress hints, 6 December 2026
+# Tests — town labels and material-sprite repair, 6 December 2026
 
-Current update: [first-day progress hints](../src/guidance.js), Iteration 10. The new guidance checks below are separate from the dated browser sessions for earlier releases.
+Current update: [`4a5faa9`](https://github.com/sd5913/Misery-Co./commit/4a5faa9303fa03f710c486caf37f0a962898f62c), **Iteration 11 — town labels and material-sprite repair**. This adds hover/focus action labels and restores the two isolated material PNGs. Earlier first-day hint, wardrobe and other observations below retain their original versions.
 
-Previous runtime baseline: [`80abc37`](https://github.com/sd5913/Misery-Co./commit/80abc37a46546cc6f20e2c557cf92977f6610644), Iteration 09. Outfit motion is corrected; purchase/wear/save rules, PNG artwork, audio and camera code are unchanged. Audio remains [`45aec5b`](https://github.com/sd5913/Misery-Co./commit/45aec5b63bbd166eec8a5810678bc3042cce2a9c), with timer/order behavior from [`06eb99b`](https://github.com/sd5913/Misery-Co./commit/06eb99b5e7f97fb2324eb2c854e7c3db704ce8cf). Source: [src/](../src/); build: [Start-Game.html](../Start-Game.html); [play online](https://sd5913.github.io/Misery-Co./). Documentation-only updates do not change this runtime identifier.
+Previous hint release: [`e4e58c9`](https://github.com/sd5913/Misery-Co./commit/e4e58c9a3636867ab66df1e982a1fd19db9d4082), Iteration 10. [guidance.js](../src/guidance.js) retains its first-day six-second behavior.
+
+Earlier wardrobe baseline: [`80abc37`](https://github.com/sd5913/Misery-Co./commit/80abc37a46546cc6f20e2c557cf92977f6610644), Iteration 09. Outfit motion is corrected; purchase/wear/save rules, PNG artwork, audio and camera code are unchanged. Audio remains [`45aec5b`](https://github.com/sd5913/Misery-Co./commit/45aec5b63bbd166eec8a5810678bc3042cce2a9c), with timer/order behavior from [`06eb99b`](https://github.com/sd5913/Misery-Co./commit/06eb99b5e7f97fb2324eb2c854e7c3db704ce8cf). Source: [src/](../src/); build: [Start-Game.html](../Start-Game.html); [play online](https://sd5913.github.io/Misery-Co./). Documentation-only updates do not change this runtime identifier.
 
 ## Evidence index
 
@@ -16,9 +18,20 @@ Previous runtime baseline: [`80abc37`](https://github.com/sd5913/Misery-Co./comm
 | G — wardrobe/layout | Pre-fix observations and post-fix `80abc37` regression | Assistant-operated desktop Chrome; seven Node suites and release comparison | Hat/scarf motion, free wear/remove/rewear, scene return, reload and 1024×768 layout passed focused checks; browser animation samples are not exhaustive |
 | H — author camera/gesture report | Exact tested build not specified | Project author's report | Author reports camera and gesture controls working without issues; no device/browser or per-action detail supplied |
 | I — first-day progress hints | Current [guidance source](../src/guidance.js) | Automated simulated-interface timing/input checks | Day-one workbench/cabinet targets, six-second delay, useful progress and irrelevant-click behavior; not a participant result |
+| J — town labels/material sprites | [`4a5faa9`](https://github.com/sd5913/Misery-Co./commit/4a5faa9303fa03f710c486caf37f0a962898f62c) | Simulated interaction, sprite inspection and release checks | Six building hotspots, four resident controls and the flower-field entry; isolated mushroom/full feather PNGs. No independent-player result is added |
 | E — independent player session | To be selected by team | **Not performed / no result recorded** | Team will test comprehension, motivation and unaided failure recovery |
 
 A and B are different sessions/versions: the three-day run must not be presented as a new three-day pass after the fix. Camera evidence is attributed separately to the project author. No participant identity, satisfaction score or tutor meeting is invented.
+
+## J. Town labels and material sprites — 6 December 2026
+
+Six town buildings, all four walking residents and the flower-field entry now reveal short action labels on hover or keyboard focus. Residents pause while hovered or keyboard-focused, making them easier to select.
+
+The six building hotspots are Town Hall, Grandma Martha's home, Grandpa Gardener's home, the shop, Old Orchard and the pavilion. Their existing actions remain in place. The four walking residents and the flower-field entry also have hover/focus labels; keyboard focus must give the same action information as hover.
+
+The mushroom and feather PNGs are isolated again from the original RGBA atlas: the mushroom no longer includes the neighboring feather fragment, and the feather retains its left edge and full quill without the adjacent shell. The earlier cropped SVG is no longer used. Current PNGs: [material-mushroom.png](../src/assets/sprites/material-mushroom.png) and [material-feather.png](../src/assets/sprites/material-feather.png). Source tracing and processing are recorded in [CREDITS.md](CREDITS.md#visual-assets-and-ai-assistance).
+
+All eight Node test suites passed, including the presentation and first-day guidance regressions. The town controls were checked with simulated input and inspected hover/focus styles. Both corrected PNGs were visually inspected and matched the assets embedded in the game. Rebuilding from source produced the same HTML as the public download (SHA-256 `3d6e45a8b46aa61f05514275f106e7f6f4282e02b9be80d30f5f20dc08db692f`). [Pages deployment](https://github.com/sd5913/Misery-Co./actions/runs/47635877366).
 
 ## I. First-day progress hints — 6 December 2026
 
@@ -221,7 +234,7 @@ Build under review: English Iteration 04, feather-fixed standalone distribution.
 | `node src/tools/verify.cjs` | PASS | Recipes, failure consumption, stock, coins, customer preferences, tasks, day reset and malformed-save handling |
 | `node src/tools/verify-garden.cjs` | PASS | Garden stock integration, overflow, duplicate protection and model craft/deliver/day route |
 | `node src/tools/verify-bridge.cjs` | PASS | Mocked iframe handshake, source validation, save-and-return and DOM ordering |
-| `node src/tools/verify-presentation.cjs` | PASS | English runtime scan, SVG crop reference, discrete walking cells, stable collection pose and return to idle |
+| `node src/tools/verify-presentation.cjs` | PASS | Historical check: English runtime scan, earlier SVG crop reference, discrete walking cells, stable collection pose and return to idle. The SVG is superseded by the Iteration 11 isolated PNGs |
 | Packaged inline script syntax | PASS | Each extracted script parses in Node; not browser execution |
 | ZIP integrity and playable-file comparison | PASS | Archive readable; ZIP HTML matches selected standalone HTML |
 | Source rebuild / packaged HTML comparison | See evidence JSON | Reproduction result captured during publication preparation |
@@ -245,7 +258,7 @@ Nothing above was executed in a browser by the team or a participant. Day pacing
 
 ## Observed author feedback
 
-The author reported a stray shell fragment beside the feather and collection flicker. The first CSS-only crop was rejected because the fragment remained visible. The revised intrinsic SVG crop was accepted for team preview (author: “我觉得可以”). This is author acceptance, not a new participant study or proof of all gameplay routes.
+The author reported a stray shell fragment beside the feather and collection flicker. The first CSS-only crop was rejected because the fragment remained visible. The revised intrinsic SVG crop was accepted for team preview (author: “我觉得可以”); this historical crop was later superseded by Iteration 11's complete feather PNG. This is author acceptance, not a new participant study or proof of all gameplay routes.
 
 ## Pending independent browser playtest
 

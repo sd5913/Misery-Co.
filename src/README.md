@@ -1,8 +1,10 @@
 # Misery & Co. — English presentation source
 
-Current update: **Iteration 10 — 6 December 2026 — first-day progress hints**. On day one, the next useful workbench or ingredient-cabinet control glows after **six seconds without progress on the current order**. Moving the pointer or clicking an unrelated/wrong control does not restart the delay. Useful recipe progress restarts it; hints are off after day one and outside these two views. [Implementation](guidance.js) · [Current checks](../docs/TEST_RECORDS.md#i-first-day-progress-hints--6-december-2026).
+Current update: **Iteration 11 — 6 December 2026 — town labels and material-sprite repair**, [`4a5faa9`](https://github.com/sd5913/Misery-Co./commit/4a5faa9303fa03f710c486caf37f0a962898f62c). Six town buildings, all four walking residents and the flower-field entry now reveal short action labels on hover or keyboard focus. Residents pause while hovered or keyboard-focused, making them easier to select. The mushroom and feather PNGs are isolated again from the original RGBA atlas: the mushroom no longer includes the neighboring feather fragment, and the feather retains its left edge and full quill without the adjacent shell. The earlier cropped SVG is no longer used. [Current checks](../docs/TEST_RECORDS.md#j-town-labels-and-material-sprites--6-december-2026).
 
-Previous runtime baseline: **Iteration 9 — 5 December 2026 — wardrobe motion fix**, [`80abc37`](https://github.com/sd5913/Misery-Co./commit/80abc37a46546cc6f20e2c557cf92977f6610644). The hat and scarf now follow the cat's animation. Purchase/wear/save rules, original PNGs, audio and camera code are unchanged. Iteration 8's [CC0 audio refresh](https://github.com/sd5913/Misery-Co./commit/45aec5b63bbd166eec8a5810678bc3042cce2a9c) and the [timer/order fixes](https://github.com/sd5913/Misery-Co./commit/06eb99b5e7f97fb2324eb2c854e7c3db704ce8cf) are retained. [Play online](https://sd5913.github.io/Misery-Co./).
+Retained from Iteration 10 ([`e4e58c9`](https://github.com/sd5913/Misery-Co./commit/e4e58c9a3636867ab66df1e982a1fd19db9d4082)): On day one, the next useful workbench or ingredient-cabinet control glows after **six seconds without progress on the current order**. Moving the pointer or clicking an unrelated/wrong control does not restart the delay. Useful recipe progress restarts it; hints are off after day one and outside these two views. [Implementation](guidance.js) · [Current checks](../docs/TEST_RECORDS.md#i-first-day-progress-hints--6-december-2026).
+
+Earlier wardrobe baseline: **Iteration 9 — 5 December 2026 — wardrobe motion fix**, [`80abc37`](https://github.com/sd5913/Misery-Co./commit/80abc37a46546cc6f20e2c557cf92977f6610644). The hat and scarf now follow the cat's animation. Purchase/wear/save rules, original PNGs, audio and camera code are unchanged. Iteration 8's [CC0 audio refresh](https://github.com/sd5913/Misery-Co./commit/45aec5b63bbd166eec8a5810678bc3042cce2a9c) and the [timer/order fixes](https://github.com/sd5913/Misery-Co./commit/06eb99b5e7f97fb2324eb2c854e7c3db704ce8cf) are retained. [Play online](https://sd5913.github.io/Misery-Co./).
 
 This is the integrated garden prototype localized for the class presentation. See [PLAY_GUIDE_EN.md](PLAY_GUIDE_EN.md) for controls and [the shared test record](../docs/TEST_RECORDS.md) for the scope of checks.
 
@@ -23,7 +25,7 @@ Open http://localhost:8776/ in desktop Chrome. Camera tracking needs permission 
 - `ui.js`, `icons.js`, `index.html`, CSS: main interface.
 - `guidance.js`: first-day, six-second workbench/cabinet guidance based on order progress.
 - `orchard.js`: orchard movement and gathering; full-cell collector animation.
-- `residents.js`: town residents and the shop cat.
+- `residents.js`: town residents, hover/focus selection pause and the shop cat.
 - `garden-bridge.js`: shared inventory and garden messaging.
 - `field/*.mjs`: garden state, gestures and camera loading.
 - `audio.js`: scene music, click/stir effects and saved sound controls.

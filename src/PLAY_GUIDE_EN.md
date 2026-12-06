@@ -1,8 +1,10 @@
 # Misery & Co. — English Garden Edition
 
-Current update: **Iteration 10 — 6 December 2026 — first-day progress hints**. [Guidance source](guidance.js) · [Hint test scope](../docs/TEST_RECORDS.md#i-first-day-progress-hints--6-december-2026).
+Current update: **Iteration 11 — 6 December 2026 — town labels and material-sprite repair**, [`4a5faa9`](https://github.com/sd5913/Misery-Co./commit/4a5faa9303fa03f710c486caf37f0a962898f62c). Six town buildings, all four walking residents and the flower-field entry now reveal short action labels on hover or keyboard focus. Residents pause while hovered or keyboard-focused, making them easier to select. [Current check scope](../docs/TEST_RECORDS.md#j-town-labels-and-material-sprites--6-december-2026).
 
-Previous runtime baseline: **Iteration 9 — 5 December 2026 — wardrobe motion fix**, [`80abc37`](https://github.com/sd5913/Misery-Co./commit/80abc37a46546cc6f20e2c557cf92977f6610644). The hat and scarf follow the cat's animation; purchase, wear and save rules are unchanged. Iteration 8's [CC0 audio refresh](https://github.com/sd5913/Misery-Co./commit/45aec5b63bbd166eec8a5810678bc3042cce2a9c) and the [timer/order fixes](https://github.com/sd5913/Misery-Co./commit/06eb99b5e7f97fb2324eb2c854e7c3db704ce8cf) are retained. [Play online](https://sd5913.github.io/Misery-Co./) · [Current test scope](../docs/TEST_RECORDS.md).
+Iteration 10's first-day progress hints are retained. [Guidance source](guidance.js) · [Earlier hint test scope](../docs/TEST_RECORDS.md#i-first-day-progress-hints--6-december-2026).
+
+Earlier wardrobe baseline: **Iteration 9 — 5 December 2026 — wardrobe motion fix**, [`80abc37`](https://github.com/sd5913/Misery-Co./commit/80abc37a46546cc6f20e2c557cf92977f6610644). The hat and scarf follow the cat's animation; purchase, wear and save rules are unchanged. Iteration 8's [CC0 audio refresh](https://github.com/sd5913/Misery-Co./commit/45aec5b63bbd166eec8a5810678bc3042cce2a9c) and the [timer/order fixes](https://github.com/sd5913/Misery-Co./commit/06eb99b5e7f97fb2324eb2c854e7c3db704ce8cf) are retained. [Play online](https://sd5913.github.io/Misery-Co./) · [Current test scope](../docs/TEST_RECORDS.md).
 
 Open `Start-Game.html` in desktop Chrome. It contains the game code, styles and artwork; the camera model/engine still need a network connection. Camera video is processed locally.
 
@@ -42,7 +44,7 @@ The **🐈‍⬛ button** in the top bar opens the cat's wardrobe: a red collar 
 
 ## Orchard and garden
 
-In town, select the orchard. Click a resource and the girl walks toward it. Snip three flowers, pick and deposit ripe berries, or brush leaves aside to reveal mushrooms. Feathers and fallen leaves are gathered on arrival. Click the orchard sky to catch rain in a bottle. Resources replenish on the next game day.
+In town, hover or use Tab to focus a building, resident or the flower-field entry to see its action. Click or press Enter to activate it. Residents pause while hovered or keyboard-focused. Select the orchard to gather ingredients. Click a resource and the girl walks toward it. Snip three flowers, pick and deposit ripe berries, or brush leaves aside to reveal mushrooms. Feathers and fallen leaves are gathered on arrival. Click the orchard sky to catch rain in a bottle. Resources replenish on the next game day.
 
 The **✿** entry in town, orchard or cabinet opens the six-bed garden. Enable the camera and let one complete hand enter its view. Point at a bed and pause to select it; pinch and release to sow, open your palm to water, lift to accelerate growth, then pinch and lift to harvest. Relax your hand before switching beds. Each harvest adds three bellflowers to the shared cabinet. Stock above the cabinet cap is retained. Watered plants also grow while the garden page is running; there is no growth while away.
 
@@ -57,7 +59,7 @@ Cat food/feeding is not implemented. The three clothing purchases are the curren
 ## Earlier revision notes
 
 - English interface, customer dialogue, instructions, tooltips, accessible names, settlement and camera messages.
-- Feather viewport masks the stray neighboring shell fragment while preserving the feather outline.
+- The earlier feather-viewport correction was superseded in Iteration 11 by the complete, isolated feather PNG.
 - Orchard animation now selects whole sprite cells explicitly; collecting holds a stable pose with a subtle breath, with no sliding atlas offsets or brightness pulse.
 - Mechanics, recipe requirements and save key remain compatible with the previous integrated demo.
 
@@ -73,3 +75,5 @@ Still not implemented: a narrative campaign, weekly suspicion or shop-closure ru
 **Iteration 8 — 5 December 2026 — earlier audio refresh.** Replaced unidentified audio with two documented CC0 music-box tracks and procedural click/stir effects.
 
 **Iteration 9 — 5 December 2026 — earlier wardrobe motion fix.** Corrected hat/scarf placement as the cat stretches and nuzzles. Existing purchases, save data, artwork, sound and camera code are retained. Focused post-fix Chrome checks passed for the observed motion, wardrobe controls and persistence; this was not exhaustive frame or device testing. See [release details](PLAYTEST_FIXES.md) and the [shared test record](../docs/TEST_RECORDS.md).
+
+**Iteration 11 — 6 December 2026 — town labels and material-sprite repair.** The mushroom and feather PNGs are isolated again from the original RGBA atlas: the mushroom no longer includes the neighboring feather fragment, and the feather retains its left edge and full quill without the adjacent shell. The earlier cropped SVG is no longer used. The six building actions, resident visits and flower-field entry keep their existing rules; the new labels explain these interactions without persistent extra text.

@@ -1,12 +1,12 @@
 {
   "date": "2026-12-06",
   "timezone": "Asia/Hong_Kong",
-  "release": "First-day crafting hints after six seconds without recipe progress",
-  "runtime_commit": "e4e58c9a3636867ab66df1e982a1fd19db9d4082",
+  "release": "Town hover and focus labels and corrected mushroom and feather sprites",
+  "runtime_commit": "4a5faa9303fa03f710c486caf37f0a962898f62c",
   "source": "src/",
   "playable": "Start-Game.html",
   "online_url": "https://sd5913.github.io/Misery-Co./",
-  "documentation_scope": "Workbench and ingredient cabinet guidance in iteration 10. Earlier browser sessions retain their recorded builds.",
+  "documentation_scope": "Iteration 11 tests and distribution. Earlier sessions retain their recorded builds.",
   "checks": [
     {
       "command": "node src/tools/verify.cjs",
@@ -15,21 +15,15 @@
       "stderr": ""
     },
     {
-      "command": "node src/tools/verify-garden.cjs",
+      "command": "node src/tools/verify-guidance.cjs",
       "pass": true,
-      "output": "PASS: garden -> stock -> crafting -> customer -> municipal task -> next day; replay protection, full-stock pending, restore and old saves\n",
-      "stderr": ""
-    },
-    {
-      "command": "node src/tools/verify-bridge.cjs",
-      "pass": true,
-      "output": "PASS: iframe handshake, source validation, inventory sync, duplicate messages, save-and-return, DOM order\n",
+      "output": "PASS: day-one craft/cabinet hints wait six seconds; irrelevant clicks, movement, keys and wheel do not renew the wait; correct ingredients, selection, addition, scene transitions and heat/stir/pour restart it; later days and other scenes stay unhinted. VM DOM/timer behavior only, not visual or device certification.\n",
       "stderr": ""
     },
     {
       "command": "node src/tools/verify-presentation.cjs",
       "pass": true,
-      "output": "PASS: English runtime text, feather viewport rule, discrete walk frames, stable collecting pose, cancel-to-idle, unchanged inventory\n",
+      "output": "PASS: English runtime text, isolated mushroom and complete feather assets, discrete walk frames, stable collecting pose, cancel-to-idle, unchanged inventory\n",
       "stderr": ""
     },
     {
@@ -51,9 +45,15 @@
       "stderr": ""
     },
     {
-      "command": "node src/tools/verify-guidance.cjs",
+      "command": "node src/tools/verify-garden.cjs",
       "pass": true,
-      "output": "Day-one workbench and cabinet hints waited six seconds, ignored irrelevant input and reset on recipe progress. Later days and other scenes stayed unhinted in the simulated DOM.",
+      "output": "PASS: garden -> stock -> crafting -> customer -> municipal task -> next day; replay protection, full-stock pending, restore and old saves\n",
+      "stderr": ""
+    },
+    {
+      "command": "node src/tools/verify-bridge.cjs",
+      "pass": true,
+      "output": "PASS: iframe handshake, source validation, inventory sync, duplicate messages, save-and-return, DOM order\n",
       "stderr": ""
     },
     {
@@ -64,13 +64,13 @@
     }
   ],
   "distribution": {
-    "sha256": "3be3548d523f85befd59016ab28f344f6d7ef4bc6df1a0ec345924f3aafe213c",
-    "git_blob_sha": "69e54e55a28b1439dde3c61691401cef2790a0a6",
-    "bytes": 27093409,
+    "sha256": "3d6e45a8b46aa61f05514275f106e7f6f4282e02b9be80d30f5f20dc08db692f",
+    "git_blob_sha": "de34a764cc1d8bc6a62b45b89f1491f84faed29c",
+    "bytes": 26976878,
     "source_rebuild_matches": true,
     "deployed_html_matches_source_build": true,
-    "deployed_html_sha256": "3be3548d523f85befd59016ab28f344f6d7ef4bc6df1a0ec345924f3aafe213c",
-    "deployment": "https://github.com/sd5913/Misery-Co./actions/runs/47629990575"
+    "deployed_html_sha256": "3d6e45a8b46aa61f05514275f106e7f6f4282e02b9be80d30f5f20dc08db692f",
+    "deployment": "https://github.com/sd5913/Misery-Co./actions/runs/47635877366"
   },
   "browser_sessions": [
     {
@@ -598,5 +598,17 @@
       "exact_actions": null,
       "note": "Author reports camera and gestures working without issues; not an assistant-reproduced camera test or independent full-day participant session"
     }
-  ]
+  ],
+  "historical_first_day_hints": {
+    "runtime_commit": "e4e58c9a3636867ab66df1e982a1fd19db9d4082",
+    "distribution": {
+      "sha256": "3be3548d523f85befd59016ab28f344f6d7ef4bc6df1a0ec345924f3aafe213c",
+      "git_blob_sha": "69e54e55a28b1439dde3c61691401cef2790a0a6",
+      "bytes": 27093409,
+      "source_rebuild_matches": true,
+      "deployed_html_matches_source_build": true,
+      "deployed_html_sha256": "3be3548d523f85befd59016ab28f344f6d7ef4bc6df1a0ec345924f3aafe213c",
+      "deployment": "https://github.com/sd5913/Misery-Co./actions/runs/47629990575"
+    }
+  }
 }
