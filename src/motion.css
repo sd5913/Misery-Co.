@@ -26,8 +26,7 @@
 .resident-town{position:absolute;width:112px;height:132px;transform:translate(-50%,-100%) scale(var(--size,1));transform-origin:50% 100%;background:none;border:0;padding:0;pointer-events:auto;cursor:pointer}
 .resident-town>.resident-sprite{position:absolute;inset:0;width:132px;height:132px;left:-10px;transform:scaleX(var(--face,1));filter:brightness(.88) saturate(.8);pointer-events:none}
 .resident-shadow{position:absolute;bottom:5px;left:27px;width:57px;height:12px;border-radius:50%;background:#16211a66;filter:blur(3px)}
-.resident-name{position:absolute;bottom:140px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#23302ce8;color:#e8d0a6;border:1px solid #a3875d;padding:5px 10px;border-radius:5px;font-size:16px;opacity:0;pointer-events:none}
-.resident-town:hover .resident-name,.resident-town:focus-visible .resident-name{opacity:1}
+
 .resident-town:focus-visible{outline:2px dashed #d3af77;border-radius:30px}
 .town-note h2,.town-note small{display:none}.town-note{padding:12px 17px}.town-note p{margin:0}
 .order #customerText{display:none}.order{width:290px}.order h2{margin:12px 0}

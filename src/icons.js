@@ -32,7 +32,6 @@ function iconsInit(){
  put('.pantry-intro [data-action="craft"]','arrow','To workbench');put('.pantry-intro [data-action="gather"]','tree','To orchard');put('[data-action="putBack"]','back','Return to cabinet');
  document.querySelector('#rainSky span').innerHTML=icon('cloud');
  document.querySelector('#rainSky').addEventListener('click',openRain);
- document.querySelectorAll('.town-hotspot').forEach(e=>{const map={hall:'scroll',martha:'person',post:'person',shop:'shop',gather:'tree',gazebo:'fire'};e.querySelector('span:last-child').innerHTML=icon(map[e.dataset.building]);});
  renderHud();
 }
 let rainCatchFrame=0;

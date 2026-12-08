@@ -1,5 +1,5 @@
 .ink-icon{width:36px;height:36px;vertical-align:middle;flex:none;filter:drop-shadow(0 1px 0 #0002)}
-#hud{gap:25px;padding:12px 20px}#hud span{display:flex;align-items:center;gap:10px;font-size:25px}#hud .ink-icon{color:#dfba78}#header>.paper{width:62px;height:62px;padding:10px}
+#hud{gap:12px;padding:12px 20px;flex:none;width:340px}#hud span{display:flex;align-items:center;justify-content:center;gap:6px;flex:0 0 92px;width:92px;overflow:hidden;font-size:25px;font-variant-numeric:tabular-nums}#hud .ink-icon{color:#dfba78}#header>.paper{width:62px;height:62px;padding:10px}
 .brand{visibility:hidden}.brand small{display:none}#saveStatus{font-size:0}#saveStatus:after{content:'✓';font-size:17px}
 #mainNav{left:580px;right:580px;gap:28px}#mainNav button{padding:14px 20px}#mainNav .ink-icon{width:43px;height:43px}
 #shopCat{left:1420px;top:616px;width:190px;height:230px}#catSprite{top:-30px}#shopCat:before{content:'';position:absolute;bottom:20px;left:25px;width:140px;height:16px;background:#27241a66;border-radius:50%;filter:blur(4px)}#catStatus{display:none!important}
@@ -14,7 +14,7 @@
 /* The spout is drawn on the left. Mirror the vessel, then tip it toward the bottle on the RIGHT. */
 .pouring .kettle{transform:translate(275px,-110px) rotate(48deg) scaleX(-1);z-index:8}.pour-stream{left:61px;top:138px;height:165px;transform:rotate(-12deg)}
 .graphic-recipe{gap:9px!important;justify-content:center}.graphic-recipe figure{margin:0;text-align:center;min-width:68px}.graphic-recipe figcaption{font-size:19px}.graphic-recipe img{width:70px!important;height:90px!important}.graphic-recipe figcaption .ink-icon{width:20px;height:20px}.graphic-recipe b{font-size:24px}.recipe-flow{display:flex;align-items:center;justify-content:center;gap:13px;margin:20px 0}.recipe-flow .ink-icon{width:38px;height:38px}.recipe-flow span{font-size:22px}dialog h2:has(.ink-icon){text-align:center}
-.town-hotspot>span:last-child{padding:9px 13px;min-width:59px}.town-hotspot .ink-icon{width:31px;height:31px}
+.town-hotspot>.town-pin{padding:9px 13px;min-width:59px}.town-hotspot .ink-icon{width:31px;height:31px}
 #orchardHint{display:none}.orchard-help .paper{padding:12px}.orchard-help{bottom:151px}.node-label{display:none}.node-ring:after{font-size:18px}
 #rainSky{position:absolute;left:870px;top:126px;width:455px;height:220px;background:none;border:0;z-index:6;color:#e1c294;cursor:pointer;border-radius:50%}#rainSky>span{position:absolute;left:200px;top:45px;opacity:.65;filter:drop-shadow(0 3px 5px #142827)}#rainSky .ink-icon{width:50px;height:50px}#rainSky:hover>span,#rainSky:focus-visible>span{opacity:1}
 .rain-title{text-align:center;font-size:24px}.rain-popup{height:360px;position:relative;overflow:hidden;background:radial-gradient(ellipse,#53706c66,transparent 75%);border-radius:15px}#catchRain{position:absolute;left:50%;top:80px;transform:translateX(-50%);width:170px;height:235px;background:transparent;border:0;opacity:1;--catch:0}#catchRain:not(:disabled){animation:bottle-invite 2.5s ease-in-out infinite;cursor:pointer}.rain-vessel{position:absolute;bottom:9px;left:15px;width:140px;height:167px;border:5px solid #45392b;border-radius:30% 30% 18% 18%;box-shadow:inset 0 0 0 3px #f2e4b080;background:linear-gradient(110deg,#e5e9d344,transparent 40%,#d6e4dd55);isolation:isolate}.rain-vessel:after{content:'';position:absolute;left:15px;top:35px;width:8px;height:50px;background:#fff3c999;border-radius:50%}.rain-neck{position:absolute;width:59px;height:40px;left:35px;top:-37px;border:5px solid #45392b;border-bottom:0;background:#afc4ba44;border-radius:6px 6px 0 0}.rain-fill{position:absolute;bottom:5px;left:5px;right:5px;height:calc(136px * var(--catch));border-radius:20% 20% 12px 12px;background:linear-gradient(#9fbfbe99,#597e8199);border-top:3px solid #d5e5d199;transition:height .1s}.rain-lines{position:absolute;left:32%;right:32%;top:0;height:180px;background:repeating-linear-gradient(105deg,transparent 0,transparent 23px,#7c9f9caa 24px,#7c9f9caa 26px,transparent 27px,transparent 49px);mask-image:linear-gradient(transparent,#000,transparent);animation:rainfall .65s linear infinite}.rain-popup.caught .rain-lines{opacity:0}#rainReward{position:absolute;bottom:0;left:0;right:0;text-align:center;color:#3e5b49;display:flex;justify-content:center;align-items:center;gap:10px;font-size:25px}#rainReward img{width:50px;height:45px;object-fit:contain}.rain-popup.caught #catchRain{--catch:1!important}
@@ -22,9 +22,9 @@
 @media(prefers-reduced-motion:reduce){.rain-lines,#catchRain{animation:none!important}}
 /* Shop figures share a believable head scale; adults are framed from the thighs up. */
 #shopCustomer{left:1060px;top:265px;width:1130px;height:1130px;transform-origin:50% 60%}
-#shopCat{left:1430px;top:590px}#shopCat:before{bottom:0;left:15px;width:145px;height:12px}#catSprite,#catBlend{position:absolute;left:-5px;top:-10px;width:200px;height:250px;background-repeat:no-repeat;background-size:500% 400%;pointer-events:none;transition:opacity .12s ease-in-out;transform-origin:50% 96%}#catBlend{opacity:0}#shopCat.affection #catSprite,#shopCat.affection #catBlend{animation:cat-nuzzle 1s ease-in-out 2}#catHearts{left:80px;top:-15px}
+#shopCat{left:1430px;top:590px}#shopCat:before{bottom:0;left:15px;width:145px;height:12px}#catSprite,#catBlend{position:absolute;left:-5px;top:-10px;width:200px;height:250px;background-repeat:no-repeat;background-size:500% 400%;pointer-events:none;transition:opacity .12s ease-in-out;transform-origin:50% 96%}#catBlend{opacity:0}#shopCat.affection #catSprite,#shopCat.affection #catBlend,#shopCat.affection .cat-outfit-layer{animation:cat-nuzzle 1s ease-in-out 2}#catHearts{left:80px;top:-15px}
 .order{display:none}#vnDialogue{position:absolute;left:420px;right:90px;bottom:120px;height:140px;z-index:8;display:flex;align-items:center;gap:24px;padding:15px 25px 15px 210px;background:linear-gradient(115deg,#e7cfa6f5,#d1b183f5);border:6px double #6c5135;border-radius:15px 6px 18px 5px;color:#3c3025;box-shadow:0 8px 22px #0d191b66}#vnDialogue:after{content:'❧';position:absolute;left:49%;top:-17px;font-size:30px;color:#73573a;pointer-events:none}.vn-portrait{position:absolute;left:12px;bottom:12px;width:175px;height:180px;overflow:hidden;border:3px double #927143;border-radius:45% 45% 8px 8px;background:linear-gradient(#a8895e,#e4c99d)}#vnFace{position:absolute;width:475px;height:475px;left:-145px;top:-12px}.vn-copy{flex:1}.vn-copy h2{font-size:25px;margin:0 0 7px;letter-spacing:2px}.vn-copy p{margin:0;font-size:25px;line-height:1.4}.vn-order{display:flex;align-items:center;gap:10px;font-size:24px}.vn-order img{width:60px;height:87px;object-fit:contain}.vn-accept{width:70px;height:60px;font-size:32px;padding:0}.sales-panel{left:65px;bottom:122px;width:320px;height:143px;padding:8px;display:flex;align-items:center;gap:10px}#saleProducts{padding:0;width:180px;flex-wrap:wrap;gap:4px}#saleProducts .paper{padding:4px;min-width:65px;font-size:17px}#saleProducts img{width:32px;height:42px}#saleProducts button span .ink-icon{display:none}.traditional{right:10px;top:45px;padding:5px!important;gap:3px}.traditional img{width:24px}.traditional .ink-icon{width:18px}.traditional span{font-size:17px}.empty{margin:auto}
-@media(prefers-reduced-motion:reduce){#catSprite,#catBlend{transition:none}}
+@media(prefers-reduced-motion:reduce){#catSprite,#catBlend,.cat-outfit-layer{transition:none;animation:none!important}}
 /* Keep pointer targets on their buttons while progress redraws the icon. */
 .ink-icon,.ink-icon *,#benchHint span{pointer-events:none}
 /* Workbench alignment: centres 400 / 960 / 1520, on a 1920px stage. */
@@ -65,3 +65,48 @@
 .station-caption{font-size:16px}.bench-note{font-size:18px}.town-note p{font-size:17px}
 #vnSpeaker{font-size:25px}#vnLine{font-size:23px}
 .pantry-intro .garden-entry{font-size:20px}.orchard-help{max-width:1100px}.orchard-help>span{font-size:18px}
+
+/* Compact order reference stays above the workbench/cabinet without covering tools. */
+#workOrder{display:none;position:absolute;left:275px;top:140px;z-index:12;align-items:center;gap:16px;padding:8px 18px;background:#24332eea;border:3px double #b99867;border-radius:9px;color:#edd6ab;pointer-events:none}
+#stage[data-scene="craft"] #workOrder,#stage[data-scene="pantry"] #workOrder{display:flex}
+#workOrderName{font-size:22px}#workOrderProduct{display:flex;align-items:center;gap:7px;font-size:22px}#workOrderProduct img{width:39px;height:56px;object-fit:contain}
+#orderNotice{position:absolute;left:50%;top:130px;transform:translateX(-50%);z-index:25;display:flex;align-items:center;gap:12px;padding:10px 20px;color:#392d22;background:#ead0a5f5;border:4px double #795c3a;border-radius:9px;font-size:22px;pointer-events:none}
+#orderNotice img{width:40px;height:58px;object-fit:contain}
+
+/* Keep map icons quiet until the player points to a destination or tabs to it. */
+#townScene button[aria-label]::after,
+#stage[data-scene="town"] :is(#mainNav button, #header > .paper, #bgmToggle)[aria-label]::after {
+  content: attr(aria-label);
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  width: max-content;
+  max-width: 300px;
+  padding: 8px 13px;
+  border: 2px solid #b89a67;
+  border-radius: 6px;
+  background: #22312e;
+  box-shadow: 0 3px 8px #10191bcc;
+  color: #ffebc6;
+  font: 22px/1.2 Georgia, serif;
+  letter-spacing: normal;
+  text-align: center;
+  text-shadow: none;
+  pointer-events: none;
+  visibility: hidden;
+}
+#townScene button:is(:hover, :focus-visible)::after,
+#stage[data-scene="town"] :is(#mainNav button, #header > .paper, #bgmToggle):is(:hover, :focus-visible)::after {
+  visibility: visible;
+}
+.town-hotspot::after { top: calc(var(--pin-y,23%) + 32px); }
+#townScene .town-hotspot[data-building="gather"]::after,
+#townScene button.town-garden::after { left: auto; right: 0; transform: none; }
+.town-garden::after { top: calc(100% + 5px); }
+.resident-town::after { bottom: 100%; }
+.town-hotspot:is(:hover, :focus-visible) { z-index: 5; }
+#stage[data-scene="town"] :is(#mainNav button, #header > .paper, #bgmToggle) { position: relative; }
+#stage[data-scene="town"] #mainNav button::after { bottom: calc(100% + 5px); }
+#stage[data-scene="town"] :is(#header > .paper, #bgmToggle)::after { top: calc(100% + 5px); }
+#stage[data-scene="town"] #header > .paper:last-child::after { left: auto; right: 0; transform: none; }

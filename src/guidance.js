@@ -1,35 +1,93 @@
-/* Optional, delayed visual guidance. No hint appears until ten seconds of inactivity. */
-(()=>{
- const delay=10000;
- let lastInput=performance.now(),lastScene=scene,current=null;
- function clear(){document.querySelectorAll('.next-step-glow').forEach(e=>e.classList.remove('next-step-glow'));current=null}
- function reset(){lastInput=performance.now();clear()}
- for(const event of ['pointermove','pointerdown','keydown','wheel'])document.addEventListener(event,reset,{passive:true});
- addEventListener('blur',reset);document.addEventListener('visibilitychange',reset);
- function nextTarget(){
-  if(scene==='pantry'){
-   const required=recipes[game.customer().want].items;
-   const missing=required.find(id=>!s.tray.some(x=>x.id===id)&&!s.batch.items.some(x=>x.id===id));
-   if(!missing)return document.querySelector('.pantry-intro [data-action="craft"]');
-   return document.querySelector(s.stock[missing]>0?`#shelf [data-take="${missing}"]`:'.pantry-intro [data-action="gather"]');
+/* First-day workbench hints follow recipe progress, including drag and keyboard input. */
+(() => {
+  const delay = 6000;
+  const cabinet = '.cabinet-link';
+  const workbench = '.pantry-intro [data-action="craft"]';
+  const putBack = '[data-action="putBack"]';
+  const clearBatch = '[data-action="clear"]';
+  let previous = null;
+  let dueAt = 0;
+  let glowing = null;
+
+  function highlight(element) {
+    if (element === glowing) return;
+    if (glowing) glowing.classList.remove('next-step-glow');
+    glowing = element;
+    if (glowing) glowing.classList.add('next-step-glow');
   }
-  if(scene!=='craft')return null;
-  if(finished)return document.querySelector('#benchHint');
-  const b=s.batch;
-  if(b.stir>=1)return document.querySelector('#pourButton');
-  if(b.heat>=1)return document.querySelector('#stir');
-  const wanted=recipes[game.customer().want].items;const missingWanted=b.items.every(x=>wanted.includes(x.id))&&b.items.length<wanted.length;
-  if(b.items.length>=2&&!missingWanted)return document.querySelector('#heatButton');
-  if(s.tray.some(x=>x.uid===selected))return document.querySelector('[data-action="add"]');
-  if(s.tray.length){const desired=recipes[game.customer().want].items;const item=s.tray.find(x=>desired.includes(x.id)&&!b.items.some(i=>i.id===x.id))||s.tray[0];return document.querySelector(`#tray [data-uid="${item.uid}"]`)}
-  return document.querySelector('.cabinet-link');
- }
- setInterval(()=>{
-  if(scene!==lastScene){lastScene=scene;reset()}
-  if(!['craft','pantry'].includes(scene)||document.hidden||document.querySelector('#modal').open||heating||activeHold||drag){reset();return}
-  if(performance.now()-lastInput<delay)return;
-  const target=nextTarget();
-  if(target?.disabled||!target||target.getClientRects().length===0){clear();return}
-  if(current!==target){clear();current=target;target.classList.add('next-step-glow')}
- },180);
+
+  function step() {
+    const batch = s.batch;
+    const wanted = recipes[game.customer().want].items;
+    const inKettle = new Set(batch.items.map(item => item.id));
+    const available = new Set([...inKettle, ...s.tray.map(item => item.id)]);
+    const needed = id => wanted.includes(id) && !inKettle.has(id);
+    const chosen = s.tray.find(item => item.uid === selected && needed(item.id));
+    const progress = {
+      scene, order: s.customer, collected: wanted.filter(id => available.has(id)).length,
+      added: wanted.filter(id => inKettle.has(id)).length, chosen: chosen?.id,
+      heat: batch.heat, stir: batch.stir, volume: batch.volume, finished
+    };
+    let target;
+    if (scene === 'pantry') {
+      const missing = wanted.filter(id => !available.has(id));
+      const stocked = missing.find(id => s.stock[id] > 0);
+      if (!missing.length) target = workbench;
+      else if (s.tray.length >= 8) {
+        const extra = s.tray.find(item => item.form === 'raw' && (!needed(item.id) ||
+          s.tray.some(other => other.id === item.id && other.uid !== item.uid)));
+        if (extra) target = selected === extra.uid ? putBack : `#pantryTray [data-uid="${extra.uid}"]`;
+        else target = workbench;
+      } else target = stocked ? `#shelf [data-take="${stocked}"]` : '.pantry-intro [data-action="gather"]';
+    } else if (finished) target = '#benchHint';
+    else if (batch.volume >= 1) target = '#cork';
+    else if (batch.stir >= 1) target = '#pourButton';
+    else if (batch.heat >= 1) target = '#stir';
+    else if (batch.items.length > inKettle.size || batch.items.some(item => !wanted.includes(item.id))) target = clearBatch;
+    else if (wanted.every(id => inKettle.has(id))) target = '#heatButton';
+    else if (chosen) target = '[data-action="add"]';
+    else {
+      const item = s.tray.find(item => needed(item.id));
+      target = item ? `#tray [data-uid="${item.uid}"]` : cabinet;
+    }
+    return { ...progress, target };
+  }
+
+  function update() {
+    if (s.day !== 1 || dayEnded || (scene !== 'craft' && scene !== 'pantry') || document.hidden) {
+      previous = null;
+      highlight(null);
+      return;
+    }
+    const now = performance.now();
+    const next = step();
+    const enteredCorrectScene = previous && previous.scene !== scene &&
+      ((scene === 'pantry' && previous.target === cabinet) || (scene === 'craft' && previous.target === workbench));
+    if (!previous || previous.order !== next.order || enteredCorrectScene ||
+        next.collected > previous.collected || next.added > previous.added ||
+        (next.chosen && next.chosen !== previous.chosen && scene === 'craft') ||
+        next.heat > previous.heat || next.stir > previous.stir || next.volume > previous.volume ||
+        (next.finished && next.finished !== previous.finished) ||
+        (previous.target === clearBatch && next.target !== clearBatch && !s.batch.items.length) ||
+        (next.target === putBack && previous.target !== putBack) ||
+        (previous.target === putBack && next.target !== putBack && s.tray.length < 8)) {
+      dueAt = now + delay;
+    }
+    previous = next;
+
+    if (now < dueAt || heating || activeHold || document.querySelector('#modal').open ||
+        !document.querySelector('#gardenOverlay').hidden) {
+      highlight(null);
+      return;
+    }
+    const element = document.querySelector(next.target);
+    highlight(element && !element.disabled && element.getClientRects().length ? element : null);
+  }
+
+  // Game handlers run first. Irrelevant clicks leave the deadline untouched.
+  for (const event of ['click', 'pointerdown', 'pointerup', 'keydown', 'keyup', 'visibilitychange']) {
+    document.addEventListener(event, update);
+  }
+  update();
+  setInterval(update, 100);
 })();
